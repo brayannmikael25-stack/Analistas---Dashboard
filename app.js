@@ -316,6 +316,7 @@ window.escapeHtml = escapeHtml;
 // Função Universal de Troca de Abas com Transição Suave
 function switchTab(tabName, optFilter) {
   if (!tabName) return;
+  if (window.hideSidebarTooltip) window.hideSidebarTooltip();
   if (optFilter && tabName === 'tarefas') {
     state.taskFilter = optFilter;
   }
@@ -4564,16 +4565,64 @@ function _renderLogoSvgLegacy(heightClass = "h-10", isDarkTheme = null) {
         box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
       }
     }
-    /* Sidebar Recolhida + Animação de Drawer Lateral */
+    /* Sidebar Recolhida + Tooltip Flutuante Fixed + Animação de Drawer Lateral */
     .panze-sidebar-collapsed {
       width: 64px !important;
       min-width: 64px !important;
       max-width: 64px !important;
-      overflow-x: visible !important;
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+      overflow-x: hidden !important;
+    }
+    .panze-sidebar-collapsed .nav-item-wrapper {
+      width: 100% !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
     }
     .panze-sidebar-collapsed .panze-nav-item {
-      justify-content: center !important;
+      width: 42px !important;
+      height: 42px !important;
+      min-width: 42px !important;
+      max-width: 42px !important;
       padding: 0 !important;
+      justify-content: center !important;
+      align-items: center !important;
+      margin: 0 auto !important;
+    }
+    .sidebar-tooltip {
+      display: none !important;
+    }
+    #sidebar-floating-tooltip {
+      position: fixed;
+      z-index: 999999;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+      padding: 7px 11px;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-50%) translateX(-4px);
+      transition: opacity 140ms cubic-bezier(0.16, 1, 0.3, 1), transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #sidebar-floating-tooltip.visible {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+    #sidebar-floating-tooltip::before {
+      content: '';
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 5px;
+      border-style: solid;
+      border-color: transparent #0F172A transparent transparent;
     }
     @keyframes drawerSlideInRight {
       0% {
@@ -4592,6 +4641,27 @@ function _renderLogoSvgLegacy(heightClass = "h-10", isDarkTheme = null) {
   `;
   document.head.appendChild(style);
 })();
+
+// Tooltip flutuante global (position: fixed) para a sidebar minimizada (imune a overflow-y e cache do HTML)
+window.showSidebarTooltip = (el, text) => {
+  if (!state.sidebarCollapsed || !el || !text) return;
+  let tip = document.getElementById('sidebar-floating-tooltip');
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.id = 'sidebar-floating-tooltip';
+    document.body.appendChild(tip);
+  }
+  const rect = el.getBoundingClientRect();
+  tip.textContent = text;
+  tip.style.left = `${Math.round(rect.right + 12)}px`;
+  tip.style.top = `${Math.round(rect.top + rect.height / 2)}px`;
+  tip.classList.add('visible');
+};
+
+window.hideSidebarTooltip = () => {
+  const tip = document.getElementById('sidebar-floating-tooltip');
+  if (tip) tip.classList.remove('visible');
+};
 
 // Disparador de Confetes Leve e Elegante com Fallback Canvas Puro
 function triggerCelebrationConfetti() {
@@ -5123,7 +5193,7 @@ function render() {
       <div class="flex-1 flex min-w-0" style="background-color: var(--bg-main);">
         
         <!-- SIDEBAR LATERAL RETRÁTIL UNIFICADA (EXPANDIDA: 248px | MINIMIZADA: 64px) -->
-        <aside class="panze-sidebar ${state.sidebarCollapsed ? 'panze-sidebar-collapsed w-16 px-2' : 'w-[248px] px-3.5'} hidden md:flex flex-col justify-between py-4 shrink-0 sticky top-[57px] h-[calc(100vh-57px)] select-none bg-white dark:bg-[#1C2434] border-r border-[#E2E8F0] dark:border-strokedark overflow-y-auto ${state.sidebarCollapsed ? 'overflow-x-visible' : 'overflow-x-hidden'} transition-all duration-200 ease-out z-30">
+        <aside onscroll="window.hideSidebarTooltip()" class="panze-sidebar ${state.sidebarCollapsed ? 'panze-sidebar-collapsed w-16 px-2' : 'w-[248px] px-3.5'} hidden md:flex flex-col justify-between py-4 shrink-0 sticky top-[57px] h-[calc(100vh-57px)] select-none bg-white dark:bg-[#1C2434] border-r border-[#E2E8F0] dark:border-strokedark overflow-y-auto overflow-x-hidden transition-all duration-200 ease-out z-30">
           <div class="space-y-4">
             
             <!-- 1. BLOCO SUPERIOR UNIFICADO: BOTÃO DE EXPANSÃO + LOGOMARCA EM DESTAQUE -->
@@ -5173,8 +5243,10 @@ function render() {
               <button
                 type="button"
                 data-tab="empresas"
-                onclick="switchTab('empresas')"
-                class="tab-btn ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full px-3.5 py-2.5 justify-start gap-3'} flex items-center rounded-xl bg-[#F97316] hover:bg-[#ea580c] active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-[#F97316]/20 transition cursor-pointer select-none text-left ${state.activeTab === 'empresas' ? 'ring-2 ring-[#F97316]/40 ring-offset-2 dark:ring-offset-[#1C2434]' : ''}"
+                onclick="window.hideSidebarTooltip(); switchTab('empresas')"
+                onmouseenter="window.showSidebarTooltip(this, 'Empresas (${state.companies.length})')"
+                onmouseleave="window.hideSidebarTooltip()"
+                class="tab-btn ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center shrink-0' : 'w-full px-3.5 py-2.5 justify-start gap-3'} flex items-center rounded-xl bg-[#F97316] hover:bg-[#ea580c] active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-[#F97316]/20 transition cursor-pointer select-none text-left ${state.activeTab === 'empresas' ? 'ring-2 ring-[#F97316]/40 ring-offset-2 dark:ring-offset-[#1C2434]' : ''}"
               >
                 <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-5 h-5'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
@@ -5191,11 +5263,6 @@ function render() {
                   <span class="text-[11px] font-black bg-white/95 text-[#F97316] px-2.5 py-0.5 rounded-full ml-auto shadow-2xs">${state.companies.length}</span>
                 ` : ''}
               </button>
-              ${state.sidebarCollapsed ? `
-                <div class="sidebar-tooltip">
-                  Empresas (${state.companies.length})
-                </div>
-              ` : ''}
             </div>
 
             <!-- 3. ESTRUTURA LIMPA DE MÓDULOS (SEM BORDA EXTERNA E SEM LINHA VERTICAL LARANJA) -->
@@ -5213,21 +5280,24 @@ function render() {
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="dashboard"
-                      onclick="switchTab('dashboard')"
+                      onclick="window.hideSidebarTooltip(); switchTab('dashboard')"
+                      onmouseenter="window.showSidebarTooltip(this, 'Dashboard')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'dashboard' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'dashboard' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Dashboard</span>' : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">Dashboard</div>' : ''}
                   </div>
 
                   <!-- Tarefas -->
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="tarefas"
-                      onclick="switchTab('tarefas')"
+                      onclick="window.hideSidebarTooltip(); switchTab('tarefas')"
+                      onmouseenter="window.showSidebarTooltip(this, 'Tarefas (${pendingTasksCount})')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'tarefas' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'tarefas' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
@@ -5237,21 +5307,21 @@ function render() {
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 ml-auto shrink-0">${pendingTasksCount}</span>
                       ` : ''}
                     </div>
-                    ${state.sidebarCollapsed ? `<div class="sidebar-tooltip">Tarefas (${pendingTasksCount})</div>` : ''}
                   </div>
 
                   <!-- Calendário -->
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="calendario"
-                      onclick="switchTab('calendario')"
+                      onclick="window.hideSidebarTooltip(); switchTab('calendario')"
+                      onmouseenter="window.showSidebarTooltip(this, 'Calendário')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'calendario' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'calendario' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Calendário</span>' : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">Calendário</div>' : ''}
                   </div>
                 </div>
               </div>
@@ -5269,70 +5339,75 @@ function render() {
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="fechamentos"
-                      onclick="switchTab('fechamentos')"
+                      onclick="window.hideSidebarTooltip(); switchTab('fechamentos')"
+                      onmouseenter="window.showSidebarTooltip(this, 'Fechamento')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'fechamentos' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'fechamentos' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Fechamento</span>' : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">Fechamento</div>' : ''}
                   </div>
 
                   <!-- PIS / COFINS -->
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="piscofins"
-                      onclick="switchTab('piscofins')"
+                      onclick="window.hideSidebarTooltip(); switchTab('piscofins')"
+                      onmouseenter="window.showSidebarTooltip(this, 'PIS / COFINS')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'piscofins' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'piscofins' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">PIS / COFINS</span>' : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">PIS / COFINS</div>' : ''}
                   </div>
 
                   <!-- LR Mensal -->
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="irpj_mensal"
-                      onclick="switchTab('irpj_mensal')"
+                      onclick="window.hideSidebarTooltip(); switchTab('irpj_mensal')"
+                      onmouseenter="window.showSidebarTooltip(this, 'LR Mensal')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'irpj_mensal' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'irpj_mensal' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">LR Mensal</span>' : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">LR Mensal</div>' : ''}
                   </div>
 
                   <!-- LR Trimestral -->
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="irpj_trim"
-                      onclick="switchTab('irpj_trim')"
+                      onclick="window.hideSidebarTooltip(); switchTab('irpj_trim')"
+                      onmouseenter="window.showSidebarTooltip(this, 'LR Trimestral')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'irpj_trim' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'irpj_trim' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">LR Trimestral</span>' : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">LR Trimestral</div>' : ''}
                   </div>
 
                   <!-- ECD / ECF -->
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="ecd_ecf"
-                      onclick="switchTab('ecd_ecf')"
+                      onclick="window.hideSidebarTooltip(); switchTab('ecd_ecf')"
+                      onmouseenter="window.showSidebarTooltip(this, 'ECD / ECF')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'ecd_ecf' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'ecd_ecf' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">ECD / ECF</span>' : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">ECD / ECF</div>' : ''}
                   </div>
                 </div>
               </div>
@@ -5351,7 +5426,9 @@ function render() {
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="fechamento_ia"
-                      onclick="switchTab('fechamento_ia')"
+                      onclick="window.hideSidebarTooltip(); switchTab('fechamento_ia')"
+                      onmouseenter="window.showSidebarTooltip(this, 'Fechamento IA')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'fechamento_ia' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'fechamento_ia' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
@@ -5361,7 +5438,6 @@ function render() {
                         <span class="bg-[#10B981]/15 text-[#10B981] text-[9.5px] font-bold px-2 py-0.5 rounded-md font-mono ml-auto shrink-0">NEW</span>
                       ` : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">Fechamento IA</div>' : ''}
                   </div>
                   ` : ''}
 
@@ -5369,7 +5445,9 @@ function render() {
                   <div class="nav-item-wrapper relative flex items-center justify-center">
                     <div
                       data-tab="obsidian"
-                      onclick="switchTab('obsidian')"
+                      onclick="window.hideSidebarTooltip(); switchTab('obsidian')"
+                      onmouseenter="window.showSidebarTooltip(this, 'Obsidian')"
+                      onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'obsidian' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'obsidian' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
@@ -5379,7 +5457,6 @@ function render() {
                         <span class="bg-purple-500/15 text-purple-600 dark:text-purple-400 text-[9.5px] font-bold px-2 py-0.5 rounded-md font-mono border border-purple-500/20 ml-auto shrink-0">BRAIN</span>
                       ` : ''}
                     </div>
-                    ${state.sidebarCollapsed ? '<div class="sidebar-tooltip">Obsidian</div>' : ''}
                   </div>
                 </div>
               </div>
@@ -5389,7 +5466,11 @@ function render() {
 
           <!-- 4. RODAPÉ FIXO DO USUÁRIO -->
           <div class="pt-2 border-t border-gray-200/80 dark:border-gray-800 flex items-center ${state.sidebarCollapsed ? 'justify-center flex-col gap-2 p-1' : 'justify-between p-1.5'} rounded-xl bg-gray-50/70 dark:bg-white/5 mt-2">
-            <div class="nav-item-wrapper relative flex items-center ${state.sidebarCollapsed ? 'justify-center' : 'gap-2'} min-w-0">
+            <div
+              onmouseenter="window.showSidebarTooltip(this, '${escapeHtml(state.userProfile?.firstName ? `${state.userProfile.firstName} ${state.userProfile.lastName || ''}`.trim() : 'Brayann Mikael')} (Dep. Contábil)')"
+              onmouseleave="window.hideSidebarTooltip()"
+              class="nav-item-wrapper relative flex items-center ${state.sidebarCollapsed ? 'justify-center' : 'gap-2'} min-w-0"
+            >
               <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#80CAEE] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
                 ${(state.userProfile?.firstName ? state.userProfile.firstName.substring(0, 2) : (state.user ? state.user.substring(0, 2) : 'BM')).toUpperCase()}
               </div>
@@ -5399,11 +5480,6 @@ function render() {
                     ${state.userProfile?.firstName ? `${state.userProfile.firstName} ${state.userProfile.lastName || ''}` : 'Brayann Mikael'}
                   </div>
                   <div class="text-[10px] text-gray-500 dark:text-gray-400 truncate">Dep. Contábil</div>
-                </div>
-              ` : ''}
-              ${state.sidebarCollapsed ? `
-                <div class="sidebar-tooltip">
-                  👤 ${state.userProfile?.firstName ? `${state.userProfile.firstName} ${state.userProfile.lastName || ''}` : 'Brayann Mikael'} (Dep. Contábil)
                 </div>
               ` : ''}
             </div>
@@ -20580,6 +20656,7 @@ function renderCompanySummaryDrawer() {
 
 // Helper para alternar estado da Sidebar (Expandida / Recolhida)
 window.toggleSidebar = () => {
+  if (window.hideSidebarTooltip) window.hideSidebarTooltip();
   state.sidebarCollapsed = !state.sidebarCollapsed;
   localStorage.setItem('control_sidebar_collapsed', state.sidebarCollapsed ? 'true' : 'false');
   render();
