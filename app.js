@@ -1688,6 +1688,10 @@ const state = {
   fechamentoSearch: '',
   fechamentoColabFilter: 'todos',
   fechamentoRegimeFilter: 'todos',
+  fechamentoOnlyMine: false,
+  fechamentoSortByPriority: true,
+  empresasSearch: '',
+  empresasOnlyMine: false,
   welcomeModalOpen: false, // Modal inteligente de boas-vindas e vencimentos pós-login
   welcomeModalDismissed: false,
   // Filtros dedicados da tela de CRUD de Empresas
@@ -2431,15 +2435,54 @@ function updateSyncIndicator() {
 
 function getFechamentoStatus(mesStr) {
   const current = getAutoCompetencies();
-  if (!mesStr) return { status: 'critico', label: 'Sem Registro', color: 'red', css: 'bg-rose-500/10 text-rose-400 border border-rose-500/30' };
+  if (!mesStr) {
+    return {
+      status: 'critico',
+      label: 'Sem registro',
+      shortLabel: 'Sem registro',
+      monthsLate: 99,
+      priority: 999,
+      color: 'red',
+      dot: 'bg-rose-500',
+      css: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/90 dark:border-rose-500/30'
+    };
+  }
   const [fYear, fMonth] = mesStr.split('-').map(Number);
   const diff = (current.currentYear - fYear) * 12 + (current.currentMonth - fMonth);
+  const monthsLate = Math.max(0, diff - 1);
   if (diff <= 1) {
-    return { status: 'em_dia', label: `Em Dia (${current.monthlyComp})`, color: 'green', css: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' };
+    return {
+      status: 'em_dia',
+      label: 'Em dia',
+      shortLabel: 'Em dia',
+      monthsLate: 0,
+      priority: 0,
+      color: 'green',
+      dot: 'bg-emerald-500',
+      css: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/90 dark:border-emerald-500/30'
+    };
   } else if (diff <= 2) {
-    return { status: 'atencao', label: '1 a 2 meses atraso', color: 'yellow', css: 'bg-amber-500/10 text-amber-400 border border-amber-500/30' };
+    return {
+      status: 'atencao',
+      label: '1m atraso',
+      shortLabel: '1m atraso',
+      monthsLate: 1,
+      priority: 10,
+      color: 'yellow',
+      dot: 'bg-amber-500',
+      css: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200/90 dark:border-amber-500/35'
+    };
   } else {
-    return { status: 'critico', label: 'Mais de 2 meses atraso', color: 'red', css: 'bg-rose-500/10 text-rose-400 border border-rose-500/30' };
+    return {
+      status: 'critico',
+      label: `${monthsLate}m atraso`,
+      shortLabel: `${monthsLate}m atraso`,
+      monthsLate,
+      priority: 100 + monthsLate,
+      color: 'red',
+      dot: 'bg-rose-500',
+      css: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/90 dark:border-rose-500/35'
+    };
   }
 }
 
@@ -3383,10 +3426,19 @@ function injectDesignSystemStyles() {
       z-index: 2;
     }
 
-    /* 6. Filtros Flutuantes & Dropdowns com Desfoque de Fundo */
-    select option {
-      background-color: #171825 !important;
-      color: #FFFFFF !important;
+    /* 6. Filtros Flutuantes & Dropdowns com Desfoque de Fundo e Contraste Light/Dark */
+    html.dark select option {
+      background-color: #0F172A !important;
+      color: #F8FAFC !important;
+    }
+    html:not(.dark) select option {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+    }
+
+    /* Conforto Visual no Modo Claro: escurece textos dourados claros para âmbar legível (#B45309) */
+    html:not(.dark) .text-\\[\\#ECBD56\\] {
+      color: #B45309 !important;
     }
 
     .backdrop-blur-md,
@@ -4161,23 +4213,27 @@ window.dismissWelcomeModal = () => {
   render();
 };
 
-// ---------------- EXIBIÇÃO: RAZÃO SOCIAL EM CIMA EM DESTAQUE E GRUPO EMBAIXO COM BADGE TÉCNICO ----------------
+// ---------------- EXIBIÇÃO: RAZÃO SOCIAL CLICÁVEL (RESUMO UNIVERSAL) + CNPJ + GRUPO ----------------
 function renderCompanyCell(c) {
-  const grupo = c.grupo && c.grupo !== '-' ? c.grupo : 'GERAL';
+  const grupo = c.grupo && c.grupo !== '-' ? c.grupo : '';
   return `
-    <div class="flex flex-col group/cell">
-      <div class="font-extrabold text-[13.5px] text-gray-900 dark:text-white leading-snug tracking-[-0.015em] group-hover/cell:text-[#F58220] dark:group-hover/cell:text-[#ECBD56] transition-colors">
-        ${c.nome}
-      </div>
-      <div class="mt-1 flex items-center gap-1.5 flex-wrap">
-        <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider bg-gray-100 dark:bg-white/[0.05] text-gray-500 dark:text-gray-400 border border-gray-200/70 dark:border-white/[0.06]">
-          Grp: <strong class="ml-1 font-bold text-gray-700 dark:text-gray-200">${grupo}</strong>
-        </span>
-        ${c.cnpj ? `
-          <span class="font-mono text-[11px] tabular-nums tracking-tight text-gray-500 dark:text-slate-400 bg-gray-50 dark:bg-[#11121C] px-1.5 py-0.5 rounded-md border border-gray-200/60 dark:border-gray-800/80">
-            ${c.cnpj}
-          </span>
-        ` : ''}
+    <div class="flex flex-col group/cell min-w-0">
+      <button
+        type="button"
+        onclick="event.stopPropagation(); openCompanySummaryDrawer(${c.id})"
+        class="group/empname inline-flex items-center gap-1.5 font-bold text-[13px] text-slate-900 dark:text-white hover:text-[#3C50E0] dark:hover:text-[#80CAEE] leading-snug tracking-[-0.015em] transition-colors cursor-pointer text-left max-w-[280px]"
+        title="Clique para abrir o Resumo Geral de ${escapeHtml(c.nome)}"
+      >
+        <span class="truncate group-hover/empname:underline decoration-[#3C50E0]/50 underline-offset-2">${escapeHtml(c.nome)}</span>
+        <svg class="w-3.5 h-3.5 shrink-0 opacity-0 -translate-x-1 group-hover/empname:opacity-100 group-hover/empname:translate-x-0 text-[#3C50E0] dark:text-[#80CAEE] transition-all duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+      <div class="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 truncate">
+        ${c.cnpj ? `<span class="font-mono tabular-nums tracking-tight">${escapeHtml(c.cnpj)}</span>` : ''}
+        ${c.cnpj && grupo ? '<span class="opacity-50">&bull;</span>' : ''}
+        ${grupo ? `<span class="truncate font-medium">${escapeHtml(grupo)}</span>` : ''}
       </div>
     </div>
   `;
@@ -4331,43 +4387,27 @@ function renderSortableTh(label, colKey, extraClasses = 'py-4 px-4') {
   `;
 }
 
-// ---------------- ESTILIZAÇÃO POR CORES: REGIMES TRIBUTÁRIOS (COM GRADIENTE E GLOW DOT) ----------------
+// ---------------- ESTILIZAÇÃO LIMPA B2B: REGIMES TRIBUTÁRIOS (PILL NEUTRA + DOT SEMÂNTICO) ----------------
 function getRegimeBadge(regime) {
-  if (!regime) return '<span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-gray-500/10 text-gray-400 border border-gray-500/30">-</span>';
+  if (!regime) return '<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-white/5 text-slate-400 border border-slate-200/70 dark:border-slate-800">-</span>';
   const r = regime.toLowerCase();
-  const badgeBase = "inline-flex items-center gap-2 px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-tight border shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]";
+  const badgeBase = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-semibold tracking-tight bg-slate-100/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70 whitespace-nowrap";
 
-  // Simples Nacional: Verde
+  let dotColor = 'bg-slate-400';
   if (r.includes('simples')) {
-    return `<span class="${badgeBase} bg-gradient-to-r from-emerald-500/15 via-emerald-500/10 to-teal-500/5 text-emerald-600 dark:text-emerald-300 border-emerald-500/35">
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399]"></span>
-      ${regime}
-    </span>`;
+    dotColor = 'bg-emerald-500';
+  } else if (r.includes('presumido')) {
+    dotColor = 'bg-amber-500';
+  } else if (r.includes('real') && r.includes('trimestral')) {
+    dotColor = 'bg-blue-500';
+  } else if (r.includes('real')) {
+    dotColor = 'bg-sky-500';
   }
 
-  // Lucro Presumido: Laranja / Amarelo
-  if (r.includes('presumido')) {
-    return `<span class="${badgeBase} bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-orange-500/5 text-amber-600 dark:text-amber-300 border-amber-500/35">
-      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_#fbbf24]"></span>
-      ${regime}
-    </span>`;
-  }
-
-  // Lucro Real (Mensal ou Trimestral): Azul / Ciano com destaque e glow
-  if (r.includes('real')) {
-    const isTrim = r.includes('trimestral');
-    return `<span class="${badgeBase} ${
-      isTrim 
-        ? 'bg-gradient-to-r from-blue-500/15 via-indigo-500/10 to-blue-500/5 text-blue-600 dark:text-blue-300 border-blue-500/35' 
-        : 'bg-gradient-to-r from-cyan-500/15 via-sky-500/10 to-cyan-500/5 text-cyan-600 dark:text-cyan-300 border-cyan-500/35'
-    }">
-      <span class="w-1.5 h-1.5 rounded-full ${isTrim ? 'bg-blue-400 shadow-[0_0_6px_#60a5fa]' : 'bg-cyan-400 shadow-[0_0_6px_#22d3ee]'}"></span>
-      ${regime}
-    </span>`;
-  }
-
-  // Padrão Neutro
-  return `<span class="${badgeBase} bg-gray-500/10 text-gray-400 border-gray-500/30">${regime}</span>`;
+  return `<span class="${badgeBase}">
+    <span class="w-1.5 h-1.5 rounded-full shrink-0 ${dotColor}"></span>
+    <span>${escapeHtml(regime)}</span>
+  </span>`;
 }
 
 // Estilização das Badges por Regime Tributário estilo "With Light Background" (Design System)
@@ -7105,12 +7145,160 @@ function salvarObsidianStorage() {
   }
 }
 
+window.handleObsidianSearch = (val) => {
+  if (!state.obsidianState) return;
+  state.obsidianState.searchQuery = val || '';
+  render();
+  setTimeout(() => {
+    const inp = document.getElementById('obsidian-header-search');
+    if (inp) {
+      inp.focus();
+      const len = inp.value.length;
+      inp.setSelectionRange(len, len);
+    }
+  }, 0);
+};
+
+window.toggleObsidianSort = () => {
+  if (!state.obsidianState) return;
+  state.obsidianState.sortOrder = state.obsidianState.sortOrder === 'alpha' ? 'recent' : 'alpha';
+  render();
+};
+
+window.quickAddObsidianTag = () => {
+  const raw = prompt('Digite o nome da nova tag (ex: drive, trier, parecer):');
+  if (!raw || !raw.trim()) return;
+  const clean = raw.replace(/^#+/, '').trim().toLowerCase();
+  if (!clean) return;
+  if (!state.obsidianState.savedTags) state.obsidianState.savedTags = [];
+  if (!state.obsidianState.savedTags.includes(clean)) {
+    state.obsidianState.savedTags.push(clean);
+    salvarObsidianStorage();
+    render();
+    if (window.showToast) window.showToast(`Tag #${clean} adicionada ao Obsidian.`, 'success', 'Nova tag');
+  } else if (window.showToast) {
+    window.showToast(`A tag #${clean} já existe.`, 'info', 'Tag existente');
+  }
+};
+
+window.copyObsidianLink = (url) => {
+  if (!url) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => {
+      if (window.showToast) window.showToast('Link copiado para a área de transferência.', 'success', 'Copiado');
+    }).catch(() => {
+      if (window.showToast) window.showToast(url, 'info', 'Copie o link');
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (window.showToast) window.showToast('Link copiado para a área de transferência.', 'success', 'Copiado');
+  }
+};
+
+function renderObsidianNoteBody(rawText) {
+  const text = String(rawText || '');
+  const urlRegex = /(https?:\/\/[^\s<>"{}|\\^`[\]]+)/gi;
+  const urlsFound = [];
+  const seen = new Set();
+
+  // Constrói o HTML escapando cada trecho de texto e convertendo URLs em links clicáveis seguros
+  let linkedHtml = '';
+  let lastIndex = 0;
+  let match;
+  while ((match = urlRegex.exec(text)) !== null) {
+    const start = match.index;
+    const rawMatch = match[0];
+    const trailingMatch = rawMatch.match(/[.,;:!?)]+$/);
+    const trailing = trailingMatch ? trailingMatch[0] : '';
+    const cleanUrl = trailing ? rawMatch.slice(0, -trailing.length) : rawMatch;
+
+    linkedHtml += escapeHtml(text.slice(lastIndex, start));
+    if (cleanUrl) {
+      if (!seen.has(cleanUrl)) {
+        seen.add(cleanUrl);
+        urlsFound.push(cleanUrl);
+      }
+      const safeHref = escapeHtml(cleanUrl);
+      linkedHtml += `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline decoration-indigo-300 dark:decoration-indigo-500/50 underline-offset-2 hover:text-indigo-800 dark:hover:text-indigo-300 break-all font-medium">${safeHref}</a>${escapeHtml(trailing)}`;
+    } else {
+      linkedHtml += escapeHtml(rawMatch);
+    }
+    lastIndex = start + rawMatch.length;
+  }
+  linkedHtml += escapeHtml(text.slice(lastIndex));
+
+  // Cards clicáveis estilizados para cada URL detectada automaticamente
+  const linkCardsHtml = urlsFound.length > 0 ? `
+    <div class="mt-6 space-y-2.5">
+      <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+        Links detectados na nota (${urlsFound.length})
+      </div>
+      ${urlsFound.map(url => {
+        let hostLabel = 'Link externo';
+        try {
+          const parsed = new URL(url);
+          hostLabel = parsed.hostname.replace(/^www\./, '');
+        } catch (e) {}
+        const safeUrlAttr = url.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        return `
+          <div class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F4F7FB] dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-500/50 transition">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 shadow-2xs">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-[#1F2937] dark:text-white truncate">${escapeHtml(hostLabel)}</div>
+                <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5" title="${escapeHtml(url)}">${escapeHtml(url)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="window.copyObsidianLink('${safeUrlAttr}')"
+                class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold transition flex items-center gap-1 cursor-pointer"
+                title="Copiar endereço do link"
+              >
+                <span>📋</span>
+                <span>Copiar</span>
+              </button>
+              <a
+                href="${escapeHtml(url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition shadow-2xs flex items-center gap-1 whitespace-nowrap"
+              >
+                <span>Acessar Link</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  return `
+    <div class="text-[14.5px] leading-[1.7] text-[#374151] dark:text-slate-200 whitespace-pre-wrap break-words font-normal">${linkedHtml}</div>
+    ${linkCardsHtml}
+  `;
+}
+
 function renderObsidianTab(companies) {
   const oState = state.obsidianState;
   const notes = oState.notes || [];
   const search = (oState.searchQuery || '').toLowerCase().trim();
   const selectedTag = oState.selectedTagFilter || 'todas';
   const selectedComp = oState.selectedCompanyFilter || 'todas';
+  const sortOrder = oState.sortOrder || 'recent';
 
   // 1. Extrair todas as tags únicas existentes com contagem
   const tagCounts = {};
@@ -7145,7 +7333,7 @@ function renderObsidianTab(companies) {
   const normalizedSearch = normalizeObsidianStr(search);
 
   // 3. Filtragem das notas (por Empresa, por Tema e por Busca textual)
-  const notasFiltradas = notes.filter(n => {
+  let notasFiltradas = notes.filter(n => {
     if (selectedTag === 'sem_tag') {
       if (n.tags && n.tags.length > 0) return false;
     } else if (selectedTag !== 'todas') {
@@ -7168,12 +7356,18 @@ function renderObsidianTab(companies) {
     return true;
   });
 
+  // Ordenação da lista de notas
+  if (sortOrder === 'alpha') {
+    notasFiltradas = [...notasFiltradas].sort((a, b) => (a.titulo || '').localeCompare(b.titulo || '', 'pt-BR', { sensitivity: 'base' }));
+  }
+
   const activeFiltersCount = [
     selectedComp !== 'todas',
     selectedTag !== 'todas'
   ].filter(Boolean).length;
   const isFilterPanelOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.obsidian);
   const sortedCompaniesForFilter = (companies || []).slice().sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+  const linkedCompaniesList = (companies || []).filter(c => empresasComNotas[c.id]).sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
 
   // Nota atualmente selecionada para leitura/edição (sincronizada com o resultado filtrado)
   const activeNote = notasFiltradas.find(n => n.id === oState.selectedNoteId) || notasFiltradas[0] || null;
@@ -7212,63 +7406,82 @@ function renderObsidianTab(companies) {
     : null;
 
   return `
-    <div class="space-y-5 animate-fadeIn pb-12">
-      
-      <!-- TOPO: TÍTULO, SUBTÍTULO, FILTROS E AÇÃO DE CRIAR NOTA -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-200/80 dark:border-gray-800">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-2xl bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-lg font-black shadow-xs">
+    <div class="space-y-4 animate-fadeIn pb-10">
+
+      <!-- 1. CABEÇALHO UNIFICADO: TÍTULO À ESQUERDA + BUSCA & AÇÕES À DIREITA -->
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-base shrink-0 border border-indigo-200/70 dark:border-indigo-500/25">
               🧠
             </span>
-            <h1 class="text-xl md:text-2xl font-black text-gray-900 dark:text-white tracking-tight flex items-center gap-2">
+            <h1 class="text-xl md:text-2xl font-extrabold text-[#1F2937] dark:text-white tracking-tight flex items-center gap-2 flex-wrap">
               <span>Obsidian Contábil</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-purple-600 text-white">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white">
                 SEGUNDO CÉREBRO
               </span>
             </h1>
           </div>
-          <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
-            Base de conhecimento interconectada: notas vinculadas a empresas e ligadas em uma teia neural por temas em comum.
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            Base de conhecimento interconectada: notas vinculadas a empresas e ligadas por temas em comum.
           </p>
         </div>
 
-        <div class="flex items-center gap-2 flex-wrap">
-          <!-- Botão de Filtros (Empresa e Tema) -->
+        <!-- Controles à direita: Busca + Filtros + Grafo + Nova Nota -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Campo de Busca no Cabeçalho -->
+          <div class="relative w-full sm:w-64">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input
+              type="text"
+              id="obsidian-header-search"
+              value="${escapeHtml(oState.searchQuery || '')}"
+              oninput="window.handleObsidianSearch(this.value)"
+              placeholder="Buscar notas, empresas ou #tags..."
+              class="w-full pl-9 pr-7 py-2 rounded-xl bg-white dark:bg-[#141D2F] border border-[#E5E7EB] dark:border-slate-700/80 text-[#1F2937] dark:text-white text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 shadow-2xs"
+            />
+            ${oState.searchQuery ? `
+              <button type="button" onclick="window.handleObsidianSearch('')" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs cursor-pointer">✕</button>
+            ` : ''}
+          </div>
+
+          <!-- Botão Filtros -->
           <button
             type="button"
             onclick="window.toggleFilterPanel('obsidian')"
-            class="px-3.5 py-2 rounded-xl font-bold text-xs transition flex items-center gap-2 border shadow-xs cursor-pointer ${
+            class="px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 border cursor-pointer shrink-0 ${
               isFilterPanelOpen || activeFiltersCount > 0
-                ? 'bg-purple-600/15 border-purple-500/50 text-purple-600 dark:text-purple-300'
-                : 'bg-white dark:bg-[#151D2A] border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 hover:border-purple-500'
+                ? 'bg-indigo-50 dark:bg-indigo-500/15 border-indigo-300 dark:border-indigo-500/50 text-indigo-700 dark:text-indigo-300'
+                : 'bg-white dark:bg-[#141D2F] border-[#E5E7EB] dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
             }"
-            title="Filtrar notas por Empresa e por Tema"
+            title="Abrir seletor detalhado de Empresa e Tema"
           >
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-            </svg>
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
             <span>Filtros</span>
-            ${activeFiltersCount > 0 ? `
-              <span class="w-4 h-4 rounded-full bg-purple-600 text-white font-black text-[10px] flex items-center justify-center leading-none">
-                ${activeFiltersCount}
-              </span>
-            ` : `
-              <span class="text-[10px] text-gray-400 font-mono">${isFilterPanelOpen ? '▲' : '▼'}</span>
-            `}
+            ${activeFiltersCount > 0 ? `<span class="px-1.5 rounded-full bg-indigo-600 text-white font-mono text-[10px]">${activeFiltersCount}</span>` : ''}
           </button>
 
+          <!-- Botão Grafo de Ligações -->
           <button
+            type="button"
             onclick="state.obsidianState.viewGraph = !state.obsidianState.viewGraph; render();"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold border ${oState.viewGraph ? 'border-purple-500 bg-purple-500 text-white font-black' : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-[#151D2A] text-gray-600 dark:text-gray-300'} hover:border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+            class="px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
+              oState.viewGraph
+                ? 'border-indigo-600 bg-indigo-600 text-white'
+                : 'border-[#E5E7EB] dark:border-slate-700/80 bg-white dark:bg-[#141D2F] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+            }"
           >
             <span>🕸️</span>
-            <span>${oState.viewGraph ? 'Voltar para Lista' : 'Grafo de Ligações (Cérebro)'}</span>
+            <span class="hidden sm:inline">${oState.viewGraph ? 'Voltar para Lista' : 'Grafo de Ligações (Cérebro)'}</span>
           </button>
 
+          <!-- Botão Primário + Nova Nota -->
           <button
+            type="button"
             onclick="criarNovaNotaObsidian()"
-            class="px-4 py-2 rounded-xl font-black text-xs text-white bg-purple-600 hover:bg-purple-500 transition shadow-md shadow-purple-600/25 flex items-center gap-1.5 cursor-pointer"
+            class="px-4 py-2 rounded-xl font-bold text-xs text-white bg-purple-600 hover:bg-purple-500 transition shadow-sm shadow-purple-600/20 flex items-center gap-1.5 cursor-pointer shrink-0"
           >
             <span class="text-sm leading-none">+</span>
             <span>Nova Nota</span>
@@ -7276,19 +7489,98 @@ function renderObsidianTab(companies) {
         </div>
       </div>
 
-      <!-- PAINEL RETRÁTIL DE FILTROS DO OBSIDIAN (POR EMPRESA E POR TEMA) -->
+      <!-- 2. BARRA HORIZONTAL COMPACTA DE FILTROS (TAGS + EMPRESAS) -->
+      <div class="bg-white dark:bg-[#141D2F] border border-[#E5E7EB] dark:border-slate-800 rounded-2xl px-4 py-3 shadow-2xs space-y-2.5">
+        <!-- Linha de Tags -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
+          <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0 w-16">Tags:</span>
+          <div class="flex items-center gap-1.5 flex-nowrap">
+            <button
+              type="button"
+              onclick="state.obsidianState.selectedTagFilter = 'todas'; render();"
+              class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                selectedTag === 'todas'
+                  ? 'bg-purple-600 text-white shadow-2xs'
+                  : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+              }"
+            >
+              Todas <span class="opacity-75 font-mono text-[10px] ml-0.5">${notes.length}</span>
+            </button>
+            ${todasTags.map(tag => `
+              <button
+                type="button"
+                onclick="state.obsidianState.selectedTagFilter = '${escapeHtml(tag)}'; render();"
+                class="px-2.5 py-1 rounded-full text-[11.5px] font-mono font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                  selectedTag === tag
+                    ? 'bg-purple-600 text-white shadow-2xs'
+                    : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+                }"
+              >
+                #${escapeHtml(tag)} <span class="opacity-70 text-[10px] ml-0.5">${tagCounts[tag] || 0}</span>
+              </button>
+            `).join('')}
+            <button
+              type="button"
+              onclick="window.quickAddObsidianTag()"
+              class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-dashed border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-300 hover:border-purple-400 transition cursor-pointer whitespace-nowrap shrink-0"
+              title="Criar uma nova tag reutilizável"
+            >
+              + Adicionar tag
+            </button>
+          </div>
+        </div>
+
+        <!-- Linha de Empresas -->
+        <div class="flex items-center gap-2 overflow-x-auto pt-2 border-t border-slate-100 dark:border-slate-800/80 pb-0.5">
+          <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0 w-16">Empresas:</span>
+          <div class="flex items-center gap-1.5 flex-nowrap">
+            <button
+              type="button"
+              onclick="state.obsidianState.selectedCompanyFilter = 'todas'; render();"
+              class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                selectedComp === 'todas'
+                  ? 'bg-purple-600 text-white shadow-2xs'
+                  : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+              }"
+            >
+              Todas as Empresas <span class="opacity-75 font-mono text-[10px] ml-0.5">${notes.length}</span>
+            </button>
+            ${semEmpresaCount > 0 ? `
+              <button
+                type="button"
+                onclick="state.obsidianState.selectedCompanyFilter = 'geral'; render();"
+                class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                  selectedComp === 'geral'
+                    ? 'bg-purple-600 text-white shadow-2xs'
+                    : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+                }"
+              >
+                Geral <span class="opacity-70 font-mono text-[10px] ml-0.5">${semEmpresaCount}</span>
+              </button>
+            ` : ''}
+            ${linkedCompaniesList.map(c => `
+              <button
+                type="button"
+                onclick="state.obsidianState.selectedCompanyFilter = '${c.id}'; render();"
+                class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap shrink-0 max-w-[230px] truncate ${
+                  String(selectedComp) === String(c.id)
+                    ? 'bg-purple-600 text-white shadow-2xs'
+                    : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+                }"
+                title="${escapeHtml(c.nome)}"
+              >
+                ${escapeHtml(c.nome)} <span class="opacity-70 font-mono text-[10px] ml-0.5">${empresasComNotas[c.id]}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- PAINEL RETRÁTIL DE FILTROS AVANÇADOS (ABRE QUANDO CLICAR EM "FILTROS") -->
       ${isFilterPanelOpen ? `
-        <div class="bg-white dark:bg-[#151D2A] border border-purple-500/25 border-l-4 border-l-purple-500 rounded-2xl p-4 shadow-sm space-y-3 animate-fadeIn">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-gray-100 dark:border-gray-800/80">
-            <div class="flex items-center gap-2 text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">
-              <span class="text-purple-500">🔍</span>
-              <span>Filtrar Notas por Empresa e Tema</span>
-              ${activeFiltersCount > 0 ? `
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-500/15 text-purple-600 dark:text-purple-300">
-                  ${activeFiltersCount} ativo(s)
-                </span>
-              ` : ''}
-            </div>
+        <div class="bg-white dark:bg-[#141D2F] border border-[#E5E7EB] dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3 animate-fadeIn">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+            <span class="text-xs font-bold text-[#1F2937] dark:text-white">Filtrar por Empresa ou Tema</span>
             <div class="flex items-center gap-3">
               ${activeFiltersCount > 0 || search ? `
                 <button
@@ -7302,41 +7594,34 @@ function renderObsidianTab(companies) {
               <button
                 type="button"
                 onclick="window.toggleFilterPanel('obsidian')"
-                class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xs cursor-pointer"
-                title="Recolher painel de filtros"
+                class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs cursor-pointer"
               >
                 ✕ Fechar
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            <!-- Filtro por Empresa -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1">
-                🏢 Filtrar por Empresa
-              </label>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Empresa</label>
               <select
                 onchange="state.obsidianState.selectedCompanyFilter = this.value; render();"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500/40 cursor-pointer"
+                class="w-full px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#0F172A] border border-[#E5E7EB] dark:border-slate-700 text-[#1F2937] dark:text-white text-xs font-semibold focus:outline-none focus:border-purple-500 cursor-pointer"
               >
                 <option value="todas" ${selectedComp === 'todas' ? 'selected' : ''}>Todas as Empresas (${notes.length})</option>
                 <option value="geral" ${selectedComp === 'geral' ? 'selected' : ''}>Sem empresa vinculada / Geral (${semEmpresaCount})</option>
                 ${sortedCompaniesForFilter.map(c => {
                   const qtd = empresasComNotas[c.id] || 0;
-                  return `<option value="${c.id}" ${String(selectedComp) === String(c.id) ? 'selected' : ''}>${c.codigo ? c.codigo + ' - ' : ''}${escapeHtml(c.nome)}${qtd > 0 ? ` (${qtd} nota${qtd > 1 ? 's' : ''})` : ''}</option>`;
+                  return `<option value="${c.id}" ${String(selectedComp) === String(c.id) ? 'selected' : ''}>${c.codigo ? c.codigo + ' - ' : ''}${escapeHtml(c.nome)}${qtd > 0 ? ` (${qtd})` : ''}</option>`;
                 }).join('')}
               </select>
             </div>
 
-            <!-- Filtro por Tema / Tag -->
             <div>
-              <label class="block text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1">
-                🏷️ Filtrar por Tema / Assunto
-              </label>
+              <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Tema / Tag</label>
               <select
                 onchange="state.obsidianState.selectedTagFilter = this.value; render();"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500/40 cursor-pointer"
+                class="w-full px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#0F172A] border border-[#E5E7EB] dark:border-slate-700 text-[#1F2937] dark:text-white text-xs font-semibold focus:outline-none focus:border-purple-500 cursor-pointer"
               >
                 <option value="todas" ${selectedTag === 'todas' ? 'selected' : ''}>Todos os Temas (${notes.length})</option>
                 <option value="sem_tag" ${selectedTag === 'sem_tag' ? 'selected' : ''}>Sem tema definido (${semTagCount})</option>
@@ -7346,59 +7631,12 @@ function renderObsidianTab(companies) {
               </select>
             </div>
           </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-gray-400">
-            <span>
-              Exibindo <strong class="text-gray-800 dark:text-white">${notasFiltradas.length}</strong> de <strong class="text-gray-800 dark:text-white">${notes.length}</strong> nota(s)
-            </span>
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${selectedComp !== 'todas' ? `
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-bold text-[10.5px]">
-                  🏢 ${selectedComp === 'geral' ? 'Sem empresa (Geral)' : escapeHtml(selectedCompanyObj ? selectedCompanyObj.nome : selectedComp)}
-                  <button type="button" onclick="state.obsidianState.selectedCompanyFilter = 'todas'; render();" class="hover:text-rose-500 cursor-pointer">✕</button>
-                </span>
-              ` : ''}
-              ${selectedTag !== 'todas' ? `
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-bold font-mono text-[10.5px]">
-                  🏷️ ${selectedTag === 'sem_tag' ? 'Sem tema' : '#' + escapeHtml(selectedTag)}
-                  <button type="button" onclick="state.obsidianState.selectedTagFilter = 'todas'; render();" class="hover:text-rose-500 cursor-pointer">✕</button>
-                </span>
-              ` : ''}
-            </div>
-          </div>
-        </div>
-      ` : activeFiltersCount > 0 ? `
-        <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-purple-500/10 border border-purple-500/25 text-xs animate-fadeIn">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-bold text-purple-600 dark:text-purple-300">Filtros ativos (${notasFiltradas.length} de ${notes.length}):</span>
-            ${selectedComp !== 'todas' ? `
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-[#151D2A] text-purple-600 dark:text-purple-300 border border-purple-500/25 font-bold text-[10.5px]">
-                🏢 ${selectedComp === 'geral' ? 'Sem empresa (Geral)' : escapeHtml(selectedCompanyObj ? selectedCompanyObj.nome : selectedComp)}
-                <button type="button" onclick="state.obsidianState.selectedCompanyFilter = 'todas'; render();" class="hover:text-rose-500 cursor-pointer">✕</button>
-              </span>
-            ` : ''}
-            ${selectedTag !== 'todas' ? `
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-[#151D2A] text-purple-600 dark:text-purple-300 border border-purple-500/25 font-bold font-mono text-[10.5px]">
-                🏷️ ${selectedTag === 'sem_tag' ? 'Sem tema' : '#' + escapeHtml(selectedTag)}
-                <button type="button" onclick="state.obsidianState.selectedTagFilter = 'todas'; render();" class="hover:text-rose-500 cursor-pointer">✕</button>
-              </span>
-            ` : ''}
-          </div>
-          <button
-            type="button"
-            onclick="state.obsidianState.selectedCompanyFilter = 'todas'; state.obsidianState.selectedTagFilter = 'todas'; render();"
-            class="text-[11px] font-bold text-purple-600 dark:text-purple-300 hover:underline cursor-pointer"
-          >
-            Limpar Filtros
-          </button>
         </div>
       ` : ''}
 
       <!-- MODO GRAFO DE LIGAÇÕES INTERATIVO (CANVAS COM PONTOS VINCULADOS ESTILO OBSIDIAN) -->
       ${oState.viewGraph ? `
         <div class="bg-[#0B0F19] border border-purple-900/40 rounded-3xl p-6 shadow-2xl relative overflow-hidden animate-fadeIn">
-          
-          <!-- Top Navigation & Info -->
           <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3.5 border-b border-purple-900/30 mb-4 gap-3">
             <div>
               <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-400">
@@ -7407,7 +7645,7 @@ function renderObsidianTab(companies) {
               </div>
               <p class="text-[11px] text-gray-400 mt-0.5">Explore a teia neural de notas, empresas e temas. Clique, arraste ou aproxime para interagir.</p>
             </div>
-            
+
             <div class="flex items-center gap-2.5">
               <span class="px-3 py-1 rounded-full text-[10.5px] font-mono font-bold bg-purple-950/70 text-purple-300 border border-purple-800/40 shadow-xs">
                 ${notes.length} Notas &bull; ${todasTags.length} Temas &bull; ${Object.keys(empresasComNotas).length} Empresas
@@ -7422,11 +7660,9 @@ function renderObsidianTab(companies) {
             </div>
           </div>
 
-          <!-- Canvas Interativo e Overlays Estilo Obsidian Natural -->
           <div class="relative w-full h-[580px] rounded-2xl bg-[#070A11] border border-purple-950/80 overflow-hidden select-none">
             <canvas id="obsidian-graph-canvas" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
-            
-            <!-- Painel de Controles Flutuante Superior Esquerdo -->
+
             <div class="absolute top-4 left-4 bg-[#0F1423]/90 backdrop-blur-md p-3.5 rounded-2xl border border-purple-900/40 text-gray-300 shadow-xl space-y-2.5 w-52 pointer-events-auto">
               <div class="flex items-center justify-between border-b border-purple-900/40 pb-1.5">
                 <span class="text-[10px] font-black uppercase tracking-wider text-purple-400 flex items-center gap-1">
@@ -7434,8 +7670,6 @@ function renderObsidianTab(companies) {
                   <span>CONFIGURAÇÕES DA REDE</span>
                 </span>
               </div>
-
-              <!-- Busca rápida no grafo -->
               <div>
                 <input
                   type="text"
@@ -7444,41 +7678,20 @@ function renderObsidianTab(companies) {
                   class="w-full px-2.5 py-1 rounded-lg bg-[#070A11] border border-purple-900/50 text-[10.5px] text-white focus:outline-none focus:ring-1 focus:ring-purple-500"
                 />
               </div>
-
-              <!-- Sliders de Força e Distância -->
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-[10px]">
                   <span class="text-gray-400">Gravidade / Força:</span>
                   <span id="label-graph-gravity" class="font-mono text-purple-300">1.0</span>
                 </div>
-                <input
-                  type="range"
-                  id="slider-graph-gravity"
-                  min="0.2"
-                  max="2.5"
-                  step="0.1"
-                  value="1.0"
-                  class="w-full accent-purple-500 h-1 bg-purple-950 rounded cursor-pointer"
-                />
+                <input type="range" id="slider-graph-gravity" min="0.2" max="2.5" step="0.1" value="1.0" class="w-full accent-purple-500 h-1 bg-purple-950 rounded cursor-pointer" />
               </div>
-
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-[10px]">
                   <span class="text-gray-400">Distância das Ligações:</span>
                   <span id="label-graph-distance" class="font-mono text-purple-300">90px</span>
                 </div>
-                <input
-                  type="range"
-                  id="slider-graph-distance"
-                  min="40"
-                  max="180"
-                  step="5"
-                  value="90"
-                  class="w-full accent-purple-500 h-1 bg-purple-950 rounded cursor-pointer"
-                />
+                <input type="range" id="slider-graph-distance" min="40" max="180" step="5" value="90" class="w-full accent-purple-500 h-1 bg-purple-950 rounded cursor-pointer" />
               </div>
-
-              <!-- Toggles de Exibição -->
               <div class="pt-1.5 border-t border-purple-900/40 flex items-center justify-between text-[10px]">
                 <label class="flex items-center gap-1 cursor-pointer">
                   <input type="checkbox" id="check-graph-labels" checked class="accent-purple-500 rounded" />
@@ -7491,358 +7704,292 @@ function renderObsidianTab(companies) {
               </div>
             </div>
 
-            <!-- Controles de Câmera / Zoom Inferior Direito -->
             <div class="absolute bottom-4 right-4 flex items-center gap-1.5 bg-[#0F1423]/90 backdrop-blur-md p-1.5 rounded-xl border border-purple-900/40 text-white shadow-xl pointer-events-auto">
-              <button
-                type="button"
-                id="btn-graph-zoom-in"
-                class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-xs font-bold transition"
-                title="Aproximar (+)"
-              >
-                +
-              </button>
-              <button
-                type="button"
-                id="btn-graph-zoom-out"
-                class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-xs font-bold transition"
-                title="Afastar (-)"
-              >
-                -
-              </button>
-              <button
-                type="button"
-                id="btn-graph-reset"
-                class="px-2 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-[10.5px] font-bold transition"
-                title="Centralizar Câmera"
-              >
-                🎯 Centralizar
-              </button>
+              <button type="button" id="btn-graph-zoom-in" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-xs font-bold transition" title="Aproximar (+)">+</button>
+              <button type="button" id="btn-graph-zoom-out" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-xs font-bold transition" title="Afastar (-)">-</button>
+              <button type="button" id="btn-graph-reset" class="px-2 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-[10.5px] font-bold transition" title="Centralizar Câmera">🎯 Centralizar</button>
             </div>
 
-            <!-- Tooltip Flutuante Interativo (Hover Card) -->
-            <div
-              id="graph-hover-tooltip"
-              class="hidden absolute pointer-events-none z-50 bg-[#151D2A]/95 backdrop-blur-md p-3 rounded-xl border border-purple-500/50 shadow-2xl text-[11px] text-white max-w-xs transition-opacity duration-150"
-            >
-            </div>
+            <div id="graph-hover-tooltip" class="hidden absolute pointer-events-none z-50 bg-[#151D2A]/95 backdrop-blur-md p-3 rounded-xl border border-purple-500/50 shadow-2xl text-[11px] text-white max-w-xs transition-opacity duration-150"></div>
 
-            <!-- Legenda Compacta Inferior Esquerdo -->
             <div class="absolute bottom-4 left-4 bg-[#0F1423]/90 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-purple-900/40 text-[10.5px] text-gray-300 space-y-1.5 pointer-events-none shadow-xl">
               <div class="font-bold text-[10px] text-purple-400 uppercase tracking-wider flex items-center gap-1">
                 <span>💡</span>
                 <span>LEGENDA DA REDE</span>
               </div>
               <div class="flex flex-wrap items-center gap-3">
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#A855F7] shadow-xs shadow-purple-500"></span>
-                  <span>Tema / Assunto</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-xs shadow-cyan-400"></span>
-                  <span>Empresa</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <span class="w-2.5 h-2.5 rounded-full bg-white shadow-xs"></span>
-                  <span>Anotação</span>
-                </div>
-              </div>
-              <div class="text-[9.5px] text-gray-400">
-                🖱️ Arraste os nós para mover, use o scroll para zoom, duplo-clique para abrir a nota.
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#A855F7]"></span><span>Tema / Assunto</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span><span>Empresa</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white"></span><span>Anotação</span></div>
               </div>
             </div>
 
             ${notes.length === 0 ? `
               <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/70 backdrop-blur-xs">
-                <div class="w-16 h-16 rounded-3xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-3xl mb-3 border border-purple-500/30">
-                  🧠
-                </div>
+                <div class="w-16 h-16 rounded-3xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-3xl mb-3 border border-purple-500/30">🧠</div>
                 <h4 class="text-base font-black text-white">Seu Cérebro está vazio no momento</h4>
-                <p class="text-xs text-gray-400 max-w-sm mt-1 mb-4">
-                  Clique no botão "+ Nova Nota" acima para cadastrar a primeira anotação, selecionar a empresa e definir os temas.
-                </p>
-                <button
-                  onclick="state.obsidianState.viewGraph = false; criarNovaNotaObsidian();"
-                  class="px-5 py-2.5 rounded-xl font-black text-xs text-white bg-purple-600 hover:bg-purple-500 shadow-lg shadow-purple-600/30 transition cursor-pointer"
-                >
-                  + Criar Minha Primeira Nota
-                </button>
+                <p class="text-xs text-gray-400 max-w-sm mt-1 mb-4">Clique em "+ Nova Nota" para criar a primeira anotação.</p>
+                <button onclick="state.obsidianState.viewGraph = false; criarNovaNotaObsidian();" class="px-5 py-2.5 rounded-xl font-black text-xs text-white bg-purple-600 hover:bg-purple-500 transition cursor-pointer">+ Criar Minha Primeira Nota</button>
               </div>
             ` : ''}
           </div>
-
         </div>
       ` : ''}
 
-      <!-- LAYOUT OBSIDIAN: 3 COLUNAS FLUIDAS (TAGS/EMPRESAS | LISTA DE NOTAS | LEITURA & CONEXÕES) -->
+      <!-- 3. LAYOUT FLUIDO DE 2 COLUNAS (33% LISTA DE NOTAS | 67% LEITOR ESTILO DOCUMENTO) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        
-        <!-- COLUNA 1: NAVEGADOR & FILTROS (TAGS + EMPRESAS) (3 colunas lg) -->
-        <div class="lg:col-span-3 space-y-4">
-          
-          <!-- Filtro de Assuntos / Tags -->
-          <div class="bg-white dark:bg-[#151D2A] border border-gray-200/90 dark:border-gray-800 rounded-2xl p-4 shadow-xs space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-gray-800/80">
-              <span class="text-[11px] font-black uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-1.5">
-                <span>🏷️</span>
-                <span>Assuntos / Tags</span>
-              </span>
-              ${selectedTag !== 'todas' ? `
-                <button onclick="state.obsidianState.selectedTagFilter = 'todas'; render();" class="text-[10px] text-purple-500 font-bold hover:underline">
+
+        <!-- COLUNA ESQUERDA (4/12 = ~33%): LISTA DE NOTAS LIMPA -->
+        <div class="lg:col-span-4 space-y-3">
+          <!-- Cabeçalho da Lista: Notas (qtd) + Ordenação -->
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                Notas <span class="font-mono text-slate-400 font-semibold">(${notasFiltradas.length})</span>
+              </h2>
+              ${activeFiltersCount > 0 || search ? `
+                <button
+                  type="button"
+                  onclick="state.obsidianState.selectedCompanyFilter = 'todas'; state.obsidianState.selectedTagFilter = 'todas'; state.obsidianState.searchQuery = ''; render();"
+                  class="text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer"
+                >
                   Limpar
                 </button>
               ` : ''}
             </div>
 
-            <div class="flex flex-wrap gap-1.5">
-              <button
-                onclick="state.obsidianState.selectedTagFilter = 'todas'; render();"
-                class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${
-                  selectedTag === 'todas'
-                    ? 'bg-purple-600 text-white shadow-xs'
-                    : 'bg-gray-100 dark:bg-[#101016] text-gray-600 dark:text-gray-400 hover:border-purple-400'
-                }"
-              >
-                Todas (${notes.length})
-              </button>
-              ${todasTags.length > 0 ? todasTags.map(tag => `
-                <button
-                  onclick="state.obsidianState.selectedTagFilter = '${tag}'; render();"
-                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold font-mono transition cursor-pointer ${
-                    selectedTag === tag
-                      ? 'bg-purple-600 text-white shadow-xs'
-                      : 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 hover:bg-purple-500/20'
-                  }"
-                >
-                  #${tag} (${tagCounts[tag] || 0})
-                </button>
-              `).join('') : `
-                <span class="text-[11px] text-gray-400 italic">Nenhum tema criado ainda</span>
-              `}
-            </div>
+            <button
+              type="button"
+              onclick="window.toggleObsidianSort()"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-[#1F2937] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer"
+              title="Alterar ordenação da lista de notas"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 16 4 4 4-4"></path>
+                <path d="M7 20V4"></path>
+                <path d="m21 8-4-4-4 4"></path>
+                <path d="M17 4v16"></path>
+              </svg>
+              <span>${sortOrder === 'alpha' ? 'A–Z' : 'Recentes'}</span>
+            </button>
           </div>
 
-          <!-- Filtro por Empresa -->
-          <div class="bg-white dark:bg-[#151D2A] border border-gray-200/90 dark:border-gray-800 rounded-2xl p-4 shadow-xs space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-gray-100 dark:border-gray-800/80">
-              <span class="text-[11px] font-black uppercase tracking-wider text-gray-900 dark:text-white flex items-center gap-1.5">
-                <span>🏢</span>
-                <span>Empresas Vinculadas</span>
-              </span>
-              ${selectedComp !== 'todas' ? `
-                <button onclick="state.obsidianState.selectedCompanyFilter = 'todas'; render();" class="text-[10px] text-purple-500 font-bold hover:underline">
-                  Todas
-                </button>
-              ` : ''}
-            </div>
-
-            <div class="space-y-1 max-h-60 overflow-y-auto pr-1">
-              <button
-                onclick="state.obsidianState.selectedCompanyFilter = 'todas'; render();"
-                class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-between cursor-pointer ${
-                  selectedComp === 'todas'
-                    ? 'bg-purple-600 text-white'
-                    : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5'
-                }"
-              >
-                <span>Todas as Empresas</span>
-                <span class="text-[10px] font-mono opacity-80">${notes.length}</span>
-              </button>
-
-              ${Object.keys(empresasComNotas).length > 0 ? companies.filter(c => empresasComNotas[c.id]).map(c => `
-                <button
-                  onclick="state.obsidianState.selectedCompanyFilter = '${c.id}'; render();"
-                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center justify-between cursor-pointer ${
-                    String(selectedComp) === String(c.id)
-                      ? 'bg-purple-600 text-white'
-                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-white/5'
-                  }"
-                  title="${c.nome}"
-                >
-                  <span class="truncate flex-1 pr-2">${c.nome}</span>
-                  <span class="text-[10px] font-mono opacity-80">${empresasComNotas[c.id]}</span>
-                </button>
-              `).join('') : `
-                <div class="p-2 text-[11px] text-gray-400 italic text-center">Nenhuma empresa com nota ainda</div>
-              `}
-            </div>
-          </div>
-
-        </div>
-
-        <!-- COLUNA 2: LISTA DE NOTAS (4 colunas lg) -->
-        <div class="lg:col-span-4 space-y-3">
-          
-          <!-- Barra de Busca Rápida -->
-          <div class="relative">
-            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 text-xs">🔍</span>
-            <input
-              type="text"
-              value="${oState.searchQuery || ''}"
-              oninput="state.obsidianState.searchQuery = this.value; render();"
-              placeholder="Buscar em títulos, notas ou #tags..."
-              class="w-full pl-8 pr-3 py-2 rounded-xl bg-white dark:bg-[#151D2A] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-medium focus:outline-none focus:ring-1 focus:ring-purple-500 shadow-xs"
-            />
-          </div>
-
-          <div class="space-y-2.5 max-h-[75vh] overflow-y-auto pr-1">
+          <!-- Lista Rolável de Cards -->
+          <div class="space-y-2.5 max-h-[74vh] overflow-y-auto pr-1">
             ${notasFiltradas.length > 0 ? notasFiltradas.map(n => {
               const isSelected = activeNote && activeNote.id === n.id;
+              const previewText = (n.conteudo || '').replace(/[#*`_]/g, '').trim();
               return `
                 <div
                   onclick="selecionarNotaObsidian('${n.id}')"
-                  class="p-3.5 rounded-2xl border transition cursor-pointer flex flex-col justify-between gap-2 shadow-xs ${
+                  class="p-4 rounded-2xl border transition-all duration-150 cursor-pointer flex flex-col gap-2 ${
                     isSelected
-                      ? 'bg-purple-500/10 border-purple-500 dark:border-purple-500 ring-1 ring-purple-500'
-                      : 'bg-white dark:bg-[#151D2A] border-gray-200/90 dark:border-gray-800 hover:border-purple-300 dark:hover:border-purple-900'
+                      ? 'bg-[#F5F3FF] dark:bg-purple-500/12 border-purple-400/80 dark:border-purple-500/60 shadow-xs ring-1 ring-purple-400/30'
+                      : 'bg-white dark:bg-[#141D2F] border-[#E5E7EB] dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-xs'
                   }"
                 >
-                  <div>
-                    <div class="flex items-start justify-between gap-2">
-                      <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-purple-500/15 text-purple-600 dark:text-purple-400 truncate max-w-[180px]">
-                        🏢 ${n.empresaNome || 'Geral'}
-                      </span>
-                      <span class="text-[9.5px] font-mono text-gray-400 shrink-0">${n.dataAtualizacao || ''}</span>
+                  <!-- 1. Empresa discreta à esquerda + Data/Hora em cinza claro à direita -->
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold truncate max-w-[195px] ${
+                      isSelected
+                        ? 'bg-purple-100/90 dark:bg-purple-500/20 text-purple-800 dark:text-purple-200'
+                        : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700/70'
+                    }">
+                      <span class="truncate">${escapeHtml(n.empresaNome || 'Geral')}</span>
+                    </span>
+                    <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 shrink-0">${escapeHtml(n.dataAtualizacao || '')}</span>
+                  </div>
+
+                  <!-- 2. Título em negrito escuro -->
+                  <h4 class="font-bold text-[13.5px] text-[#1F2937] dark:text-white leading-snug line-clamp-1">
+                    ${escapeHtml(n.titulo || 'Sem título')}
+                  </h4>
+
+                  <!-- 3. Prévia limitada a 2 linhas -->
+                  <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                    ${escapeHtml(previewText || 'Sem conteúdo registrado.')}
+                  </p>
+
+                  <!-- 4. Tags no rodapé em pills discretas -->
+                  ${(n.tags || []).length > 0 ? `
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      ${(n.tags || []).map(t => `
+                        <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full ${
+                          selectedTag === t.toLowerCase().trim()
+                            ? 'bg-purple-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        }">
+                          #${escapeHtml(t)}
+                        </span>
+                      `).join('')}
                     </div>
-
-                    <h4 class="font-black text-xs text-gray-900 dark:text-white mt-1.5 line-clamp-1">
-                      ${n.titulo}
-                    </h4>
-
-                    <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1 line-clamp-2 leading-relaxed">
-                      ${(n.conteudo || '').replace(/[#*`_]/g, '')}
-                    </p>
-                  </div>
-
-                  <!-- Tags da Nota -->
-                  <div class="flex flex-wrap gap-1 mt-1">
-                    ${(n.tags || []).map(t => `
-                      <span class="text-[9.5px] font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-950/30 px-1.5 py-0.5 rounded border border-purple-500/20">
-                        #${t}
-                      </span>
-                    `).join('')}
-                  </div>
+                  ` : ''}
                 </div>
               `;
             }).join('') : `
-              <div class="p-8 text-center bg-white dark:bg-[#151D2A] border border-dashed border-gray-200 dark:border-gray-800 rounded-2xl text-xs text-gray-400">
-                Nenhuma nota cadastrada. Clique em "+ Nova Nota" para começar.
+              <div class="p-8 text-center bg-white dark:bg-[#141D2F] border border-dashed border-[#E5E7EB] dark:border-slate-800 rounded-2xl text-xs text-slate-400 space-y-2">
+                <div class="text-2xl">📝</div>
+                <div class="font-semibold text-slate-600 dark:text-slate-300">Nenhuma nota encontrada</div>
+                <p class="text-[11px]">Ajuste os filtros ou clique em "+ Nova Nota" para começar.</p>
               </div>
             `}
           </div>
-
         </div>
 
-        <!-- COLUNA 3: LEITURA & LIGAÇÕES CRUZADAS (5 colunas lg) -->
-        <div class="lg:col-span-5 space-y-4">
-          
+        <!-- COLUNA DIREITA (8/12 = ~67%): LEITOR ESTILO DOCUMENTO (SEM CAIXA CINZA EM VOLTA DO TEXTO) -->
+        <div class="lg:col-span-8">
           ${activeNote ? `
-            <div class="bg-white dark:bg-[#151D2A] border border-gray-200/90 dark:border-gray-800 rounded-2xl p-5 shadow-xs space-y-4">
-              
-              <!-- Topo da Nota com Ações -->
-              <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-800">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs font-black text-purple-600 dark:text-purple-400 font-mono truncate">
-                    ID: ${activeNote.id}
-                  </span>
-                  <span class="text-[11px] text-gray-400 shrink-0">&bull; Atualizado em ${activeNote.dataAtualizacao}</span>
-                </div>
+            <article class="bg-white dark:bg-[#141D2F] border border-[#E5E7EB] dark:border-slate-800 rounded-2xl shadow-2xs overflow-hidden">
 
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button
-                    onclick="state.obsidianState.isEditing = true; render();"
-                    class="px-3 py-1.5 rounded-lg text-xs font-bold border border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-300 hover:bg-purple-600 hover:text-white transition cursor-pointer flex items-center gap-1"
-                  >
-                    <span>✏️</span>
-                    <span>Editar</span>
-                  </button>
-                  <button
-                    onclick="excluirNotaObsidian('${activeNote.id}')"
-                    class="p-1.5 rounded-lg text-gray-400 hover:text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
-                    title="Excluir Nota"
-                  >
-                    🗑️
-                  </button>
-                </div>
-              </div>
-
-              <!-- VISUALIZAÇÃO FORMATADA DA NOTA -->
-              <div class="space-y-4">
-                <div>
-                  <h2 class="text-base font-black text-gray-900 dark:text-white leading-snug">
-                    ${escapeHtml(activeNote.titulo || 'Sem título')}
-                  </h2>
-                  <div class="flex items-center gap-2 mt-2">
-                    <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-gray-100 dark:bg-[#101016] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-800">
-                      🏢 ${escapeHtml(activeNote.empresaNome || 'Geral')}
-                    </span>
+              <!-- Barra Superior do Documento: Breadcrumb + Metadados à esquerda | Editar & Excluir à direita -->
+              <div class="px-6 sm:px-8 py-4 border-b border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <nav class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
+                    <span>${activeNote.empresaId ? 'Empresas' : 'Obsidian'}</span>
+                    <span class="text-slate-300 dark:text-slate-600">›</span>
+                    ${activeNote.empresaId ? `
+                      <button
+                        type="button"
+                        onclick="openCompanySummaryDrawer(${activeNote.empresaId})"
+                        class="font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline truncate cursor-pointer"
+                        title="Abrir Resumo Geral da Empresa"
+                      >
+                        ${escapeHtml(activeNote.empresaNome || 'Empresa')}
+                      </button>
+                    ` : `
+                      <span class="font-semibold text-slate-700 dark:text-slate-200">Geral</span>
+                    `}
+                  </nav>
+                  <div class="flex items-center gap-2 text-[10.5px] text-slate-400 dark:text-slate-500 font-mono mt-0.5">
+                    <span>ID: ${escapeHtml(activeNote.id)}</span>
+                    <span>&bull;</span>
+                    <span>Atualizado em ${escapeHtml(activeNote.dataAtualizacao || '—')}</span>
                   </div>
                 </div>
 
-                <!-- Conteúdo Formatado da Nota -->
-                <div class="prose prose-sm dark:prose-invert max-w-none text-xs leading-relaxed text-gray-700 dark:text-gray-300 bg-gray-50/50 dark:bg-[#101016]/40 p-4 rounded-xl border border-gray-100 dark:border-gray-800/80 whitespace-pre-wrap">
-${escapeHtml(activeNote.conteudo || '')}
-                </div>
-
-                <!-- Tags da Nota Ativa -->
-                <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-gray-100 dark:border-gray-800/80">
-                  <span class="text-[10.5px] font-bold text-gray-400">Temas vinculados:</span>
-                  ${(activeNote.tags || []).length > 0 ? (activeNote.tags || []).map(t => `
-                    <span class="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
-                      #${escapeHtml(t)}
-                    </span>
-                  `).join('') : `
-                    <span class="text-xs text-gray-400 italic">Sem tema definido</span>
-                  `}
+                <div class="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onclick="state.obsidianState.isEditing = true; render();"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-slate-800/80 text-[#1F2937] dark:text-slate-100 hover:border-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition cursor-pointer flex items-center gap-1.5"
+                  >
+                    <span>✏️</span>
+                    <span>Editar Nota</span>
+                  </button>
+                  <button
+                    type="button"
+                    onclick="excluirNotaObsidian('${activeNote.id}')"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:border-rose-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/70 dark:hover:bg-rose-500/10 transition cursor-pointer flex items-center gap-1"
+                    title="Excluir Nota"
+                  >
+                    <span>🗑️</span>
+                    <span class="hidden sm:inline">Excluir</span>
+                  </button>
                 </div>
               </div>
 
-              <!-- LIGAÇÕES CRUZADAS DO OBSIDIAN (SEGUNDO CÉREBRO) -->
-              <div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800/80 space-y-2.5">
-                <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-600 dark:text-purple-400">
-                  <span>💡</span>
-                  <span>Conexões Cruzadas por Tema (${conexoesCruzadas.length})</span>
+              <!-- CORPO DO DOCUMENTO (DIRETO NO FUNDO BRANCO, TIPOGRAFIA CONFORTÁVEL) -->
+              <div class="px-6 sm:px-10 py-7 sm:py-8">
+                <!-- Título Grande (24px–28px) + Badge Discreta da Empresa -->
+                <header class="pb-5 border-b border-slate-100 dark:border-slate-800/80">
+                  <h2 class="text-2xl md:text-[26px] font-extrabold text-[#1F2937] dark:text-white leading-tight tracking-[-0.025em]">
+                    ${escapeHtml(activeNote.titulo || 'Sem título')}
+                  </h2>
+
+                  <div class="mt-3 flex items-center gap-2 flex-wrap">
+                    ${activeNote.empresaId ? `
+                      <button
+                        type="button"
+                        onclick="openCompanySummaryDrawer(${activeNote.empresaId})"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-[#E5E7EB] dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition cursor-pointer"
+                      >
+                        <span>🏢</span>
+                        <span>${escapeHtml(activeNote.empresaNome || 'Empresa')}</span>
+                      </button>
+                    ` : `
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700">
+                        <span>🏢</span>
+                        <span>Sem empresa vinculada (Geral)</span>
+                      </span>
+                    `}
+                  </div>
+                </header>
+
+                <!-- Conteúdo da Nota + Cards Automáticos de Links -->
+                <div class="py-6 min-h-[160px]">
+                  ${renderObsidianNoteBody(activeNote.conteudo || '')}
                 </div>
 
-                ${conexoesCruzadas.length > 0 ? `
-                  <div class="space-y-2">
-                    <p class="text-[11px] text-gray-400">
-                      Outras empresas que também compartilham os mesmos temas desta anotação:
-                    </p>
-                    <div class="space-y-1.5">
+                <!-- Temas Vinculados -->
+                <div class="pt-5 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">Temas vinculados:</span>
+                  ${(activeNote.tags || []).length > 0 ? (activeNote.tags || []).map(t => `
+                    <button
+                      type="button"
+                      onclick="state.obsidianState.selectedTagFilter = '${escapeHtml(t.toLowerCase().trim())}'; render();"
+                      class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 bg-[#F8F9FA] dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-purple-500/15 hover:text-purple-700 dark:hover:text-purple-300 px-2.5 py-0.5 rounded-full border border-[#E5E7EB] dark:border-slate-700 transition cursor-pointer"
+                      title="Filtrar notas com #${escapeHtml(t)}"
+                    >
+                      #${escapeHtml(t)}
+                    </button>
+                  `).join('') : `
+                    <span class="text-xs text-slate-400 italic">Sem tema definido</span>
+                  `}
+                </div>
+
+                <!-- Conexões Cruzadas por Tema -->
+                <section class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                      <span>💡</span>
+                      <span>CONEXÕES CRUZADAS POR TEMA (${conexoesCruzadas.length})</span>
+                    </h3>
+                  </div>
+
+                  ${conexoesCruzadas.length > 0 ? `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       ${conexoesCruzadas.map(c => `
                         <div
                           onclick="selecionarNotaObsidian('${c.notaId}')"
-                          class="p-2.5 rounded-xl border border-purple-500/20 bg-purple-500/[0.02] hover:bg-purple-500/10 transition cursor-pointer flex items-center justify-between"
+                          class="p-3 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-[#F8F9FA] dark:bg-slate-800/40 hover:border-purple-400 dark:hover:border-purple-500/50 hover:bg-purple-50/40 dark:hover:bg-purple-500/10 transition cursor-pointer flex items-center justify-between gap-2"
                         >
-                          <div class="min-w-0 pr-2">
-                            <div class="text-xs font-bold text-gray-800 dark:text-gray-200 truncate">
+                          <div class="min-w-0">
+                            <div class="text-xs font-bold text-[#1F2937] dark:text-slate-100 truncate">
                               ${escapeHtml(c.titulo)}
                             </div>
-                            <div class="text-[10px] text-gray-400 flex items-center gap-1.5 mt-0.5">
-                              <span>🏢 ${escapeHtml(c.empresaNome)}</span>
+                            <div class="text-[10.5px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5 truncate">
+                              <span class="truncate">${escapeHtml(c.empresaNome || 'Geral')}</span>
                               <span>&bull;</span>
-                              <span class="font-mono text-purple-500 font-bold">#${escapeHtml(c.tag)}</span>
+                              <span class="font-mono text-purple-600 dark:text-purple-400 font-semibold shrink-0">#${escapeHtml(c.tag)}</span>
                             </div>
                           </div>
-                          <span class="text-xs font-bold text-purple-500 shrink-0">Abrir →</span>
+                          <span class="text-xs font-bold text-purple-600 dark:text-purple-400 shrink-0">→</span>
                         </div>
                       `).join('')}
                     </div>
-                  </div>
-                ` : `
-                  <div class="p-3 rounded-xl bg-gray-50/50 dark:bg-[#101016]/30 text-[11px] text-gray-400 italic">
-                    Nenhuma outra empresa possui notas com este mesmo tema ainda.
-                  </div>
-                `}
+                  ` : `
+                    <p class="text-xs text-slate-400 dark:text-slate-500 italic">
+                      Nenhuma outra nota compartilha os mesmos temas desta anotação ainda.
+                    </p>
+                  `}
+                </section>
               </div>
 
-            </div>
+            </article>
           ` : `
-            <div class="p-10 text-center bg-white dark:bg-[#151D2A] border border-dashed border-gray-200 dark:border-gray-800 rounded-2xl text-xs text-gray-400">
-              Nenhuma anotação selecionada.
+            <div class="p-14 text-center bg-white dark:bg-[#141D2F] border border-dashed border-[#E5E7EB] dark:border-slate-800 rounded-2xl space-y-3">
+              <div class="text-3xl">🧠</div>
+              <h3 class="text-sm font-bold text-[#1F2937] dark:text-white">Nenhuma anotação selecionada</h3>
+              <p class="text-xs text-slate-400 max-w-sm mx-auto">Selecione uma nota na coluna à esquerda ou crie uma nova para começar a organizar sua base de conhecimento.</p>
+              <button
+                type="button"
+                onclick="criarNovaNotaObsidian()"
+                class="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white transition cursor-pointer"
+              >
+                + Nova Nota
+              </button>
             </div>
           `}
-
         </div>
 
       </div>
@@ -10161,11 +10308,11 @@ function renderCharts(companies) {
 
 // ---------------- FECHAMENTOS TAB ----------------
 const FECHAMENTO_ESTAGIOS = [
-  { id: 'Em Conciliação', label: '📋 Em Conciliação', css: 'bg-blue-500/10 text-blue-400 border-blue-500/30' },
-  { id: 'Aguardando Cliente', label: '⏳ Aguardando Cliente (Extratos)', css: 'bg-amber-500/15 text-amber-400 border-amber-500/35' },
-  { id: 'Aguardando Fiscal/DP', label: '🔄 Aguardando Fiscal / DP', css: 'bg-purple-500/15 text-purple-400 border-purple-500/35' },
-  { id: 'Em Revisão', label: '🔍 Em Revisão', css: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/35' },
-  { id: 'Fechado', label: '✅ Fechado / Concluído', css: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/35' }
+  { id: 'Em Conciliação', label: '📋 Em Conciliação', css: 'bg-slate-100/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700/80' },
+  { id: 'Aguardando Cliente', label: '⏳ Aguardando Cliente', css: 'bg-amber-50 dark:bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-200/90 dark:border-amber-500/30' },
+  { id: 'Aguardando Fiscal/DP', label: '🔄 Aguardando Fiscal/DP', css: 'bg-purple-50 dark:bg-purple-500/12 text-purple-700 dark:text-purple-300 border-purple-200/90 dark:border-purple-500/30' },
+  { id: 'Em Revisão', label: '🔍 Em Revisão', css: 'bg-sky-50 dark:bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-200/90 dark:border-sky-500/30' },
+  { id: 'Fechado', label: '✅ Fechado', css: 'bg-emerald-50 dark:bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-200/90 dark:border-emerald-500/30' }
 ];
 
 function getCompanyFechamentoMeta(companyId, fechamentoStr) {
@@ -10364,17 +10511,76 @@ function renderFechamentoObsModal() {
   `;
 }
 
+function isCompanyInMyPortfolio(company) {
+  if (!company || !company.colaborador) return false;
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const col = norm(company.colaborador);
+  const first = norm(state.userProfile?.firstName || '');
+  const full = norm(`${state.userProfile?.firstName || ''} ${state.userProfile?.lastName || ''}`);
+  const usr = norm(state.user || '');
+  const candidates = [first, full, usr].filter(Boolean);
+  return candidates.some(me => col === me || (me.length >= 3 && (col.includes(me) || me.includes(col))));
+}
+
+window.advanceCompanyFechamento = (id, deltaMonths = 1) => {
+  const c = (state.companies || []).find(x => String(x.id) === String(id));
+  if (!c) return;
+  const auto = getAutoCompetencies();
+  const base = (c.fechamento && /^\d{4}-\d{2}$/.test(c.fechamento)) ? c.fechamento : auto.fechamento;
+  const [y, m] = base.split('-').map(Number);
+  const d = new Date(y, (m - 1) + deltaMonths, 1);
+  const nextVal = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  c.fechamento = nextVal;
+  const st = getFechamentoStatus(nextVal);
+  if (st.status === 'em_dia') {
+    state.fechamentosMeta[c.id] = {
+      ...(state.fechamentosMeta[c.id] || {}),
+      estagio: 'Fechado',
+      updatedAt: formatNowTimestamp()
+    };
+  }
+  saveStorage();
+  render();
+  const formatted = `${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+  window.showToast(`"${c.nome}" atualizado para ${formatted}.`, 'success', 'Fechamento avançado');
+};
+
+window.handleFechamentoSearch = (val) => {
+  state.fechamentoSearch = val || '';
+  render();
+  setTimeout(() => {
+    const inp = document.getElementById('fechamento-search-input');
+    if (inp) {
+      inp.focus();
+      const len = inp.value.length;
+      inp.setSelectionRange(len, len);
+    }
+  }, 0);
+};
+
+window.handleEmpresasSearch = (val) => {
+  state.empresasSearch = val || '';
+  state.empresasPage = 1;
+  render();
+  setTimeout(() => {
+    const inp = document.getElementById('empresas-search-input');
+    if (inp) {
+      inp.focus();
+      const len = inp.value.length;
+      inp.setSelectionRange(len, len);
+    }
+  }, 0);
+};
+
 function renderFechamentosTab(companies) {
   // Coleta opções únicas para os selects de filtro
   const allColabs = Array.from(new Set(companies.map(c => c.colaborador).filter(Boolean))).sort();
   const allRegimes = Array.from(new Set(companies.map(c => c.regime).filter(Boolean))).sort();
+  const normTxt = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-  const list = companies.filter(c => {
-    // 1. Filtro de Status de Prazo (Em Dia, Atenção, Crítico)
-    if (state.fechamentoFilter !== 'all' && getFechamentoStatus(c.fechamento).status !== state.fechamentoFilter) {
-      return false;
-    }
-    // 2. Filtro de Estágio / Gargalo
+  // Base filtrada por busca, carteira, responsável, regime e estágio (antes do filtro de status, para contadores exatos nas pílulas!)
+  const baseList = companies.filter(c => {
+    if (state.fechamentoOnlyMine && !isCompanyInMyPortfolio(c)) return false;
     if (state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all') {
       const meta = getCompanyFechamentoMeta(c.id, c.fechamento);
       if (state.fechamentoEstagioFilter === 'com_obs') {
@@ -10383,25 +10589,44 @@ function renderFechamentosTab(companies) {
         return false;
       }
     }
-    // 3. Filtro por Responsável / Analista
     if (state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos') {
       if (c.colaborador !== state.fechamentoColabFilter) return false;
     }
-    // 4. Filtro por Regime Tributário
     if (state.fechamentoRegimeFilter && state.fechamentoRegimeFilter !== 'todos') {
       if (c.regime !== state.fechamentoRegimeFilter) return false;
     }
-    // 5. Busca rápida por nome, CNPJ, código ou grupo
     if (state.fechamentoSearch && state.fechamentoSearch.trim()) {
-      const q = state.fechamentoSearch.trim().toLowerCase();
-      const match = (c.nome && c.nome.toLowerCase().includes(q)) ||
-                    (c.cnpj && c.cnpj.includes(q)) ||
-                    (c.codigo && c.codigo.toString().toLowerCase().includes(q)) ||
-                    (c.grupo && c.grupo.toLowerCase().includes(q));
-      if (!match) return false;
+      const q = normTxt(state.fechamentoSearch);
+      const hay = normTxt(`${c.nome} ${c.cnpj} ${c.codigo} ${c.grupo} ${c.colaborador}`);
+      if (!hay.includes(q)) return false;
     }
     return true;
   });
+
+  // Contadores dinâmicos para as pílulas de status
+  const countAll = baseList.length;
+  const countCritico = baseList.filter(c => getFechamentoStatus(c.fechamento).status === 'critico').length;
+  const countAtencao = baseList.filter(c => getFechamentoStatus(c.fechamento).status === 'atencao').length;
+  const countEmDia = baseList.filter(c => getFechamentoStatus(c.fechamento).status === 'em_dia').length;
+
+  // Aplica filtro de status
+  let list = baseList.filter(c => {
+    if (state.fechamentoFilter !== 'all' && getFechamentoStatus(c.fechamento).status !== state.fechamentoFilter) {
+      return false;
+    }
+    return true;
+  });
+
+  // Ordenação padrão por criticidade (mais atrasados primeiro), a menos que usuário desative ou clique numa coluna
+  const sortByPriority = state.fechamentoSortByPriority !== false && !state.sortColumn;
+  if (sortByPriority) {
+    list = [...list].sort((a, b) => {
+      const stA = getFechamentoStatus(a.fechamento);
+      const stB = getFechamentoStatus(b.fechamento);
+      if (stB.priority !== stA.priority) return stB.priority - stA.priority;
+      return (a.nome || '').localeCompare(b.nome || '', 'pt-BR', { sensitivity: 'base' });
+    });
+  }
 
   const auto = getAutoCompetencies();
 
@@ -10410,284 +10635,300 @@ function renderFechamentosTab(companies) {
   const countFiscalDp = companies.filter(c => getCompanyFechamentoMeta(c.id, c.fechamento).estagio === 'Aguardando Fiscal/DP').length;
   const countComObs = companies.filter(c => Boolean(getCompanyFechamentoMeta(c.id, c.fechamento).obs)).length;
 
-  const hasActiveFilters = state.fechamentoFilter !== 'all' || 
-                           (state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all') ||
-                           (state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos') ||
-                           (state.fechamentoRegimeFilter && state.fechamentoRegimeFilter !== 'todos') ||
-                           Boolean(state.fechamentoSearch && state.fechamentoSearch.trim());
+  const secondaryFilterCount = [
+    state.fechamentoRegimeFilter && state.fechamentoRegimeFilter !== 'todos',
+    state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all'
+  ].filter(Boolean).length;
+
+  const isSecondaryOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.fechamentos);
+
+  const hasAnyFilter = state.fechamentoFilter !== 'all' ||
+                       state.fechamentoOnlyMine ||
+                       (state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all') ||
+                       (state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos') ||
+                       (state.fechamentoRegimeFilter && state.fechamentoRegimeFilter !== 'todos') ||
+                       Boolean(state.fechamentoSearch && state.fechamentoSearch.trim());
+
+  // Chips removíveis de filtros ativos
+  const activeChips = [];
+  if (state.fechamentoOnlyMine) activeChips.push({ label: '👤 Minha Carteira', onRemove: `state.fechamentoOnlyMine = false; render();` });
+  if (state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos') activeChips.push({ label: `Analista: ${state.fechamentoColabFilter}`, onRemove: `state.fechamentoColabFilter = 'todos'; render();` });
+  if (state.fechamentoRegimeFilter && state.fechamentoRegimeFilter !== 'todos') activeChips.push({ label: state.fechamentoRegimeFilter, onRemove: `state.fechamentoRegimeFilter = 'todos'; render();` });
+  if (state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all') {
+    const lbl = state.fechamentoEstagioFilter === 'com_obs' ? 'Com Nota Rápida' : state.fechamentoEstagioFilter;
+    activeChips.push({ label: `Gargalo: ${lbl}`, onRemove: `state.fechamentoEstagioFilter = 'all'; render();` });
+  }
 
   return `
-    <div class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
+    <div class="space-y-4">
+      <!-- Cabeçalho limpo + Pílulas de Status com Contadores Reais -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">Controle de Fechamentos Contábeis</h1>
-          <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400 mt-0.5">Competência ideal: mês anterior (${auto.monthlyComp}). Acompanhe o avanço contábil, gargalos e notas rápidas por empresa.</p>
+          <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Controle de Fechamentos</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Competência ideal: <strong class="font-mono text-slate-700 dark:text-slate-200">${auto.monthlyComp}</strong> • Clique no nome da empresa para abrir o resumo completo.
+          </p>
         </div>
 
-        <div class="flex items-center gap-2">
-          <!-- Botão Único Compacto de Filtros com Badge de Filtros Ativos -->
-          ${(() => {
-            const activeCount = [
-              state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos',
-              state.fechamentoRegimeFilter && state.fechamentoRegimeFilter !== 'todos',
-              state.fechamentoSearch && state.fechamentoSearch.trim(),
-              state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all'
-            ].filter(Boolean).length;
-            const isOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.fechamentos);
+        <!-- Pílulas Segmentadas de Status com Contadores -->
+        <div class="inline-flex flex-wrap items-center gap-1 bg-white dark:bg-[#141D2F] p-1 rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-2xs self-start lg:self-auto">
+          ${[
+            { id: 'all',     label: 'Todas',    count: countAll,     dot: 'bg-slate-400',   activeCls: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' },
+            { id: 'critico', label: 'Crítico',  count: countCritico, dot: 'bg-rose-500',    activeCls: 'bg-rose-600 text-white' },
+            { id: 'atencao', label: 'Atenção',  count: countAtencao, dot: 'bg-amber-500',   activeCls: 'bg-amber-500 text-slate-950' },
+            { id: 'em_dia',  label: 'Em Dia',   count: countEmDia,   dot: 'bg-emerald-500', activeCls: 'bg-emerald-600 text-white' }
+          ].map(f => {
+            const isAct = state.fechamentoFilter === f.id;
             return `
               <button
                 type="button"
-                onclick="window.toggleFilterPanel('fechamentos')"
-                class="px-3.5 py-1.5 rounded-xl font-bold text-xs transition flex items-center gap-2 border shadow-xs cursor-pointer ${
-                  isOpen
-                    ? 'bg-[#0D2A4A] border-[#0D2A4A] text-white shadow-md'
-                    : activeCount > 0
-                    ? 'bg-[#F58220]/15 border-[#F58220]/50 text-[#F58220] dark:text-[#ECBD56]'
-                    : 'bg-white dark:bg-[#171825] border-gray-200/80 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
+                onclick="setFechamentoFilter('${f.id}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
+                  isAct ? `${f.activeCls} shadow-xs` : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5'
                 }"
-                title="Alternar painel de filtros"
               >
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-                </svg>
-                <span>Filtros</span>
-                ${activeCount > 0 ? `
-                  <span class="px-1.5 py-0.2 rounded-full bg-[#F58220] text-white font-black text-[10px] leading-none">
-                    ${activeCount}
-                  </span>
-                ` : ''}
-                <span class="text-[10px] ${isOpen ? 'text-white' : 'text-gray-400'} font-mono">${isOpen ? '▲' : '▼'}</span>
+                <span class="w-1.5 h-1.5 rounded-full ${isAct ? 'bg-current opacity-85' : f.dot}"></span>
+                <span>${f.label}</span>
+                <span class="font-mono text-[10.5px] px-1.5 py-0.2 rounded-md ${
+                  isAct ? 'bg-black/15 text-current' : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400'
+                }">${f.count}</span>
               </button>
             `;
-          })()}
-
-          <!-- Pílulas de Status de Prazo -->
-          <div class="flex items-center gap-1.5 bg-white dark:bg-[#171825] p-1.5 rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-xs">
-            ${[
-              { id: 'all', label: 'Todas' },
-              { id: 'em_dia', label: '🟢 Em Dia' },
-              { id: 'atencao', label: '🟡 Atenção' },
-              { id: 'critico', label: '🔴 Crítico' }
-            ].map(f => `
-              <button
-                onclick="setFechamentoFilter('${f.id}')"
-                class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${state.fechamentoFilter === f.id ? 'bg-[#12131F] dark:bg-[#ECBD56] text-white dark:text-gray-950 font-bold shadow-xs' : 'text-gray-500 hover:text-gray-800 dark:hover:text-white'}"
-              >
-                ${f.label}
-              </button>
-            `).join('')}
-          </div>
+          }).join('')}
         </div>
       </div>
 
-      <!-- SEÇÃO RETRÁTIL DE FILTROS AVANÇADOS DE FECHAMENTO (RECOLHIDA POR PADRÃO, ABRE NO CLIQUE) -->
-      ${(() => {
-        const isOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.fechamentos);
-        const activeCount = [
-          state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos',
-          state.fechamentoRegimeFilter && state.fechamentoRegimeFilter !== 'todos',
-          state.fechamentoSearch && state.fechamentoSearch.trim(),
-          state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all'
-        ].filter(Boolean).length;
-        if (!isOpen) return '';
-        return `
-          <div class="panze-card space-y-3.5 filter-panel-collapse animate-fadeIn border border-gray-200/90 dark:border-gray-800 shadow-md">
-            <div class="flex items-center justify-between pb-1 border-b border-gray-100 dark:border-gray-800/80">
-              <div class="flex items-center gap-2 text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
-                <span class="text-[#F58220] dark:text-[#ECBD56]">🔍</span>
-                <span>Filtros & Pesquisa de Fechamentos</span>
-                ${activeCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#F58220]/20 text-[#F58220]">${activeCount} ativo(s)</span>` : ''}
-              </div>
-              <div class="flex items-center gap-3">
-                ${hasActiveFilters ? `
-                  <button
-                    onclick="state.fechamentoFilter = 'all'; state.fechamentoEstagioFilter = 'all'; state.fechamentoColabFilter = 'todos'; state.fechamentoRegimeFilter = 'todos'; state.fechamentoSearch = ''; render();"
-                    class="text-xs text-[#F58220] dark:text-[#ECBD56] hover:underline font-bold cursor-pointer"
-                  >
-                    Limpar Todos os Filtros
-                  </button>
-                ` : ''}
-                <button
-                  type="button"
-                  onclick="window.toggleFilterPanel('fechamentos')"
-                  class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xs cursor-pointer"
-                  title="Recolher painel"
-                >
-                  ✕ Fechar
-                </button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <!-- Campo de Busca por Empresa, CNPJ ou Grupo -->
-              <div class="sm:col-span-2 lg:col-span-2">
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Buscar Empresa / CNPJ / Grupo</label>
-                <div class="relative">
-                  <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                  </span>
-                  <input
-                    type="text"
-                    id="fechamento-search-input"
-                    value="${state.fechamentoSearch || ''}"
-                    oninput="window.handleFechamentoSearch(this.value)"
-                    placeholder="Filtrar por nome, CNPJ ou grupo..."
-                    class="w-full pl-9 pr-8 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs focus:outline-none focus:ring-1 focus:ring-[#F58220]"
-                  />
-                  ${state.fechamentoSearch ? `
-                    <button onclick="state.fechamentoSearch = ''; render();" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-gray-400 hover:text-gray-700 dark:hover:text-white text-xs">✕</button>
-                  ` : ''}
-                </div>
-              </div>
-
-              <!-- Filtro por Responsável / Analista -->
-              <div>
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Responsável</label>
-                <select
-                  onchange="state.fechamentoColabFilter = this.value; render();"
-                  class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#F58220]"
-                >
-                  <option value="todos">Todos os Responsáveis</option>
-                  ${allColabs.map(col => `
-                    <option value="${col}" ${state.fechamentoColabFilter === col ? 'selected' : ''}>${col}</option>
-                  `).join('')}
-                </select>
-              </div>
-
-              <!-- Filtro por Regime Tributário -->
-              <div>
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Regime Tributário</label>
-                <select
-                  onchange="state.fechamentoRegimeFilter = this.value; render();"
-                  class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#F58220]"
-                >
-                  <option value="todos">Todos os Regimes</option>
-                  ${allRegimes.map(rg => `
-                    <option value="${rg}" ${state.fechamentoRegimeFilter === rg ? 'selected' : ''}>${rg}</option>
-                  `).join('')}
-                </select>
-              </div>
-            </div>
-
-            <!-- Pílulas de Atalho Rápido por Estágio Operacional / Gargalo -->
-            <div class="pt-2 border-t border-gray-100 dark:border-gray-800/80 flex flex-wrap items-center justify-between gap-2.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mr-1">Estágio / Gargalo:</span>
-                ${[
-                  { id: 'all', label: 'Todos' },
-                  { id: 'Em Conciliação', label: '📋 Em Conciliação' },
-                  { id: 'Aguardando Cliente', label: `⏳ Aguardando Cliente (${countCliente})` },
-                  { id: 'Aguardando Fiscal/DP', label: `🔄 Aguardando Fiscal/DP (${countFiscalDp})` },
-                  { id: 'Em Revisão', label: '🔍 Em Revisão' },
-                  { id: 'com_obs', label: `📝 Com Nota Rápida (${countComObs})` }
-                ].map(ef => `
-                  <button
-                    onclick="setFechamentoEstagioFilter('${ef.id}')"
-                    class="px-2.5 py-1 rounded-xl text-xs font-semibold transition ${
-                      (state.fechamentoEstagioFilter || 'all') === ef.id
-                        ? 'bg-[#F58220] text-white font-bold shadow-xs'
-                        : 'bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10'
-                    }"
-                  >
-                    ${ef.label}
-                  </button>
-                `).join('')}
-              </div>
-              <div class="text-xs text-gray-400 font-medium">
-                Exibindo <strong>${list.length}</strong> de <strong>${companies.length}</strong> empresas
-              </div>
-            </div>
+      <!-- TOOLBAR OPERACIONAL FIXA DE 1 LINHA (BUSCA INLINE + MINHA CARTEIRA + ANALISTA + PRIORIDADE + FILTROS) -->
+      <div class="panze-card !py-2.5 !px-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Busca Inline Sempre Visível -->
+          <div class="relative flex-1 min-w-[210px]">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input
+              type="text"
+              id="fechamento-search-input"
+              value="${escapeHtml(state.fechamentoSearch || '')}"
+              oninput="window.handleFechamentoSearch(this.value)"
+              placeholder="Buscar empresa, CNPJ, código ou grupo..."
+              class="w-full pl-9 pr-7 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200/90 dark:border-slate-700/80 text-slate-900 dark:text-white text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#3C50E0]"
+            />
+            ${state.fechamentoSearch ? `
+              <button type="button" onclick="window.handleFechamentoSearch('')" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs cursor-pointer">✕</button>
+            ` : ''}
           </div>
-        `;
-      })()}
 
-      ${state.fechamentoFilter !== 'all' || (state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all') ? `
-        <div class="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-between text-xs text-blue-500 font-semibold animate-fadeIn">
-          <div class="flex items-center gap-2">
-            <span>⚡</span>
-            <span>Filtro ativo aplicado (${list.length} de ${companies.length} empresas listadas)</span>
-          </div>
-          <button onclick="state.fechamentoFilter = 'all'; state.fechamentoEstagioFilter = 'all'; render();" class="underline hover:text-white text-xs font-bold">
-            Limpar Filtros
+          <!-- Toggle 1-Clique: Minha Carteira -->
+          <button
+            type="button"
+            onclick="state.fechamentoOnlyMine = !state.fechamentoOnlyMine; if (state.fechamentoOnlyMine) state.fechamentoColabFilter = 'todos'; render();"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
+              state.fechamentoOnlyMine
+                ? 'bg-[#3C50E0] border-[#3C50E0] text-white shadow-xs'
+                : 'bg-slate-50 dark:bg-[#0F172A] border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-[#3C50E0]/50'
+            }"
+            title="Mostrar apenas empresas sob sua responsabilidade"
+          >
+            <span>👤</span>
+            <span>Minha Carteira</span>
+          </button>
+
+          <!-- Seletor Rápido de Analista -->
+          <select
+            onchange="state.fechamentoColabFilter = this.value; if (this.value !== 'todos') state.fechamentoOnlyMine = false; render();"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none cursor-pointer max-w-[165px]"
+            title="Filtrar por analista responsável"
+          >
+            <option value="todos">Todos Analistas</option>
+            ${allColabs.map(col => `<option value="${escapeHtml(col)}" ${state.fechamentoColabFilter === col ? 'selected' : ''}>${escapeHtml(col)}</option>`).join('')}
+          </select>
+
+          <!-- Toggle de Ordenação: Prioridade (Críticos Primeiro) vs A-Z -->
+          <button
+            type="button"
+            onclick="state.sortColumn = null; state.fechamentoSortByPriority = !(state.fechamentoSortByPriority !== false); render();"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
+              sortByPriority
+                ? 'bg-rose-50 dark:bg-rose-500/12 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
+                : 'bg-slate-50 dark:bg-[#0F172A] border-slate-200/90 dark:border-slate-700/80 text-slate-600 dark:text-slate-300'
+            }"
+            title="Alternar ordenação entre Pior Atraso Primeiro e Ordem Alfabética"
+          >
+            <span>${sortByPriority ? '🔥 Críticos 1º' : '🔤 Ordem A-Z'}</span>
+          </button>
+
+          <!-- Botão de Filtros Secundários (Regime & Gargalo) -->
+          <button
+            type="button"
+            onclick="window.toggleFilterPanel('fechamentos')"
+            class="px-3 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1.5 border cursor-pointer shrink-0 ${
+              isSecondaryOpen || secondaryFilterCount > 0
+                ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-300 dark:border-amber-500/40 text-amber-800 dark:text-amber-300'
+                : 'bg-slate-50 dark:bg-[#0F172A] border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5'
+            }"
+            title="Filtros secundários (Regime Tributário e Gargalos)"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            <span>Filtros</span>
+            ${secondaryFilterCount > 0 ? `<span class="px-1.5 rounded-full bg-amber-600 text-white font-mono text-[10px]">${secondaryFilterCount}</span>` : ''}
           </button>
         </div>
-      ` : ''}
 
+        <!-- Painel Secundário Compacto (Regime + Gargalos) - abre somente sob demanda -->
+        ${isSecondaryOpen ? `
+          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5 animate-fadeIn">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mr-1">Gargalo:</span>
+              ${[
+                { id: 'all', label: 'Todos' },
+                { id: 'Em Conciliação', label: '📋 Conciliação' },
+                { id: 'Aguardando Cliente', label: `⏳ Cliente (${countCliente})` },
+                { id: 'Aguardando Fiscal/DP', label: `🔄 Fiscal/DP (${countFiscalDp})` },
+                { id: 'Em Revisão', label: '🔍 Revisão' },
+                { id: 'com_obs', label: `📝 Com Nota (${countComObs})` }
+              ].map(ef => `
+                <button
+                  type="button"
+                  onclick="setFechamentoEstagioFilter('${ef.id}')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                    (state.fechamentoEstagioFilter || 'all') === ef.id
+                      ? 'bg-[#F58220] text-white font-bold'
+                      : 'bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10'
+                  }"
+                >
+                  ${ef.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <select
+              onchange="state.fechamentoRegimeFilter = this.value; render();"
+              class="px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none cursor-pointer"
+            >
+              <option value="todos">Todos os Regimes</option>
+              ${allRegimes.map(rg => `<option value="${escapeHtml(rg)}" ${state.fechamentoRegimeFilter === rg ? 'selected' : ''}>${escapeHtml(rg)}</option>`).join('')}
+            </select>
+          </div>
+        ` : ''}
+
+        <!-- Chips Removíveis de Filtros Ativos -->
+        ${activeChips.length > 0 || hasAnyFilter ? `
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${activeChips.map(ch => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-500/30 font-semibold">
+                  <span>${escapeHtml(ch.label)}</span>
+                  <button type="button" onclick="${ch.onRemove}" class="hover:text-rose-500 font-black cursor-pointer">×</button>
+                </span>
+              `).join('')}
+              <span class="text-slate-400 font-medium">Exibindo <strong class="text-slate-700 dark:text-slate-200 font-mono">${list.length}</strong> de <strong class="font-mono">${companies.length}</strong></span>
+            </div>
+            ${hasAnyFilter ? `
+              <button
+                type="button"
+                onclick="state.fechamentoFilter = 'all'; state.fechamentoOnlyMine = false; state.fechamentoEstagioFilter = 'all'; state.fechamentoColabFilter = 'todos'; state.fechamentoRegimeFilter = 'todos'; state.fechamentoSearch = ''; render();"
+                class="text-xs text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
+              >
+                Limpar filtros
+              </button>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- Tabela Principal de Fechamentos (Com Sticky Header, Borda Crítica 3px e Stepper +1m) -->
       <div class="panze-card !p-0 overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto max-h-[72vh] overflow-y-auto">
           <table class="w-full text-left text-sm border-collapse">
-            <thead>
-              <tr class="border-b border-gray-100 dark:border-gray-800/80 bg-gray-50/50 dark:bg-[#12131F]/50 text-gray-400 uppercase text-[11px] font-bold tracking-wider">
+            <thead class="sticky top-0 z-10 shadow-[0_1px_0_rgba(15,23,42,0.06)] dark:shadow-[0_1px_0_rgba(148,163,184,0.12)]">
+              <tr class="bg-slate-50/95 dark:bg-[#0F172A]/95 backdrop-blur-sm text-slate-500 dark:text-slate-400 uppercase text-[10.5px] font-bold tracking-wider">
                 ${renderCompanySortHeader('Empresa & CNPJ')}
-                ${renderSortableTh('Regime', 'regime')}
-                ${renderSortableTh('Responsável', 'colaborador')}
-                ${renderSortableTh('Último Fechamento', 'fechamento')}
-                <th class="py-4 px-4">Status</th>
-                <th class="py-4 px-4">Estágio / Motivo & Nota Rápida</th>
-                <th class="py-4 px-6 text-right">Ação</th>
+                ${renderSortableTh('Regime', 'regime', 'py-3 px-3')}
+                ${renderSortableTh('Analista', 'colaborador', 'py-3 px-3')}
+                ${renderSortableTh('Competência', 'fechamento', 'py-3 px-3 w-48')}
+                <th class="py-3 px-3 w-32">Status</th>
+                <th class="py-3 px-3">Estágio & Nota</th>
+                <th class="py-3 px-4 text-right w-40">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 dark:divide-gray-800/60">
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
             ${state.isTableLoading ? `
               ${[1, 2, 3, 4, 5, 6].map(() => `
                 <tr class="animate-pulse">
-                  <td class="py-4 px-6">
-                    <div class="space-y-1.5">
-                      <div class="skeleton-box h-4 w-48"></div>
-                      <div class="skeleton-box h-3 w-28"></div>
-                    </div>
-                  </td>
-                  <td class="py-4 px-4"><div class="skeleton-box h-5 w-24 rounded-full"></div></td>
-                  <td class="py-4 px-4"><div class="skeleton-box h-4 w-20"></div></td>
-                  <td class="py-4 px-4"><div class="skeleton-box h-6 w-24 rounded-xl"></div></td>
-                  <td class="py-4 px-4"><div class="skeleton-box h-5 w-20 rounded-full"></div></td>
-                  <td class="py-4 px-4"><div class="skeleton-box h-6 w-40 rounded-xl"></div></td>
-                  <td class="py-4 px-6 text-right"><div class="skeleton-box h-7 w-28 ml-auto rounded-xl"></div></td>
+                  <td class="py-3.5 px-6"><div class="space-y-1.5"><div class="skeleton-box h-3.5 w-48"></div><div class="skeleton-box h-2.5 w-28"></div></div></td>
+                  <td class="py-3.5 px-3"><div class="skeleton-box h-5 w-24 rounded-md"></div></td>
+                  <td class="py-3.5 px-3"><div class="skeleton-box h-3.5 w-16"></div></td>
+                  <td class="py-3.5 px-3"><div class="skeleton-box h-7 w-36 rounded-lg"></div></td>
+                  <td class="py-3.5 px-3"><div class="skeleton-box h-5 w-20 rounded-full"></div></td>
+                  <td class="py-3.5 px-3"><div class="skeleton-box h-6 w-36 rounded-lg"></div></td>
+                  <td class="py-3.5 px-4 text-right"><div class="skeleton-box h-7 w-24 ml-auto rounded-lg"></div></td>
                 </tr>
               `).join('')}
+            ` : list.length === 0 ? `
+              <tr>
+                <td colspan="7" class="py-8">
+                  ${renderEmptyState('Nenhuma empresa encontrada', 'Ajuste a busca ou limpe os filtros para visualizar sua carteira.')}
+                </td>
+              </tr>
             ` : list.map(c => {
               const st = getFechamentoStatus(c.fechamento);
               const meta = getCompanyFechamentoMeta(c.id, c.fechamento);
               const estObj = FECHAMENTO_ESTAGIOS.find(e => e.id === meta.estagio) || FECHAMENTO_ESTAGIOS[0];
+              const isCritical = st.status === 'critico';
 
               return `
-                <tr class="hover:bg-gray-50 dark:hover:bg-[#1C1C23]/40 transition">
-                  <td class="py-4 px-6">
+                <tr class="group transition-colors ${isCritical ? 'border-l-[3px] border-l-rose-500 bg-rose-500/[0.015] dark:bg-rose-500/[0.03]' : 'border-l-[3px] border-l-transparent'}">
+                  <td class="py-3 px-6">
                     ${renderCompanyCell(c)}
                   </td>
-                  <td class="py-4 px-4">${getRegimeBadge(c.regime)}</td>
-                  <td class="py-4 px-4 text-xs font-medium text-gray-600 dark:text-gray-300">${c.colaborador}</td>
-                  <td class="py-4 px-4">
-                    <input
-                      type="month"
-                      value="${c.fechamento || auto.fechamento}"
-                      onchange="updateCompanyFechamento(${c.id}, this.value)"
-                      class="px-3 py-1.5 text-xs rounded-xl bg-gray-100 dark:bg-[#1C1C23] border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-[#ECBD56]"
-                    />
+                  <td class="py-3 px-3">${getRegimeBadge(c.regime)}</td>
+                  <td class="py-3 px-3 text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">${escapeHtml(c.colaborador || '—')}</td>
+                  <td class="py-3 px-3">
+                    <div class="inline-flex items-center gap-1">
+                      <input
+                        type="month"
+                        value="${c.fechamento || auto.fechamento}"
+                        onchange="updateCompanyFechamento(${c.id}, this.value)"
+                        title="Alterar competência manualmente"
+                        class="w-[126px] px-2.5 py-1 text-xs font-mono font-semibold rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200/90 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-[#3C50E0] cursor-pointer"
+                      />
+                      <button
+                        type="button"
+                        onclick="window.advanceCompanyFechamento(${c.id}, 1)"
+                        class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white border border-emerald-200/90 dark:border-emerald-500/30 transition cursor-pointer shrink-0"
+                        title="Avançar 1 mês em um clique"
+                      >
+                        +1m ✓
+                      </button>
+                    </div>
                   </td>
-                  <td class="py-4 px-4">
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${st.css}">${st.label}</span>
+                  <td class="py-3 px-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold whitespace-nowrap ${st.css}">
+                      <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+                      <span>${st.label}</span>
+                    </span>
                   </td>
-                  <td class="py-4 px-4">
-                    <div class="flex flex-col gap-1.5 max-w-xs">
+                  <td class="py-3 px-3">
+                    <div class="flex flex-col gap-1 max-w-[240px]">
                       <div class="flex items-center gap-1.5">
                         <select
                           onchange="updateFechamentoEstagio(${c.id}, this.value)"
-                          class="px-2.5 py-1 rounded-xl text-[11px] font-bold border focus:outline-none cursor-pointer transition ${estObj.css}"
+                          class="px-2 py-1 rounded-lg text-[11px] font-semibold border focus:outline-none cursor-pointer transition max-w-[175px] truncate ${estObj.css}"
                         >
                           ${FECHAMENTO_ESTAGIOS.map(e => `
-                            <option value="${e.id}" ${meta.estagio === e.id ? 'selected' : ''} class="bg-[#15151A] text-white">${e.label}</option>
+                            <option value="${e.id}" ${meta.estagio === e.id ? 'selected' : ''}>${e.label}</option>
                           `).join('')}
                         </select>
                         <button
                           type="button"
                           onclick="openFechamentoObsModal(${c.id})"
-                          class="p-1.5 rounded-lg border transition shrink-0 ${
+                          class="p-1 rounded-lg border text-xs transition shrink-0 cursor-pointer ${
                             meta.obs
-                              ? 'bg-amber-500/15 text-amber-400 border-amber-500/40 hover:bg-amber-500/25'
-                              : 'bg-gray-100 dark:bg-white/5 text-gray-400 border-gray-200 dark:border-gray-700 hover:text-[#ECBD56] hover:border-[#ECBD56]/40'
+                              ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-300/80 dark:border-amber-500/35'
+                              : 'bg-slate-50 dark:bg-white/5 text-slate-400 border-slate-200 dark:border-slate-700 opacity-60 group-hover:opacity-100 hover:text-amber-700 dark:hover:text-amber-300'
                           }"
-                          title="${meta.obs ? 'Editar Nota Rápida: ' + meta.obs.replace(/"/g, '&quot;') : 'Adicionar Nota Rápida / Pendência'}"
+                          title="${meta.obs ? 'Editar Nota: ' + escapeHtml(meta.obs) : 'Adicionar Nota Rápida / Pendência'}"
                         >
                           📝
                         </button>
@@ -10695,30 +10936,37 @@ function renderFechamentosTab(companies) {
                       ${meta.obs ? `
                         <div
                           onclick="openFechamentoObsModal(${c.id})"
-                          class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-600 dark:text-amber-300 font-medium cursor-pointer hover:border-amber-500/50 transition line-clamp-2 leading-snug"
-                          title="Clique para editar observação"
+                          class="text-[11px] text-amber-800 dark:text-amber-300/90 font-medium cursor-pointer hover:underline truncate"
+                          title="${escapeHtml(meta.obs)}"
                         >
-                          📌 ${meta.obs}
+                          📌 ${escapeHtml(meta.obs)}
                         </div>
                       ` : ''}
                     </div>
                   </td>
-                  <td class="py-4 px-6 text-right">
-                    <div class="flex items-center justify-end gap-2">
+                  <td class="py-3 px-4 text-right">
+                    <div class="flex items-center justify-end gap-1.5">
                       <button
+                        type="button"
                         onclick="openFechamentoIACompany(${c.id}, '${auto.monthlyComp}')"
-                        class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/30 transition flex items-center gap-1"
-                        title="Auditar no Fechamento IA"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:bg-indigo-600 hover:text-white border border-slate-200/80 dark:border-slate-700/80 transition flex items-center gap-1 cursor-pointer"
+                        title="Auditar balancete no Fechamento IA"
                       >
                         <span>🤖</span>
                         <span>IA</span>
                       </button>
-                      <button
-                        onclick="updateCompanyFechamento(${c.id}, '${auto.fechamento}')"
-                        class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#22AC77]/10 text-[#22AC77] hover:bg-[#22AC77]/20 border border-[#22AC77]/30 transition whitespace-nowrap"
-                      >
-                        Avançar p/ ${auto.monthlyComp}
-                      </button>
+                      ${st.status !== 'em_dia' ? `
+                        <button
+                          type="button"
+                          onclick="updateCompanyFechamento(${c.id}, '${auto.fechamento}')"
+                          class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white border border-emerald-200/90 dark:border-emerald-500/30 transition whitespace-nowrap cursor-pointer"
+                          title="Marcar competência ideal (${auto.monthlyComp}) como fechada"
+                        >
+                          Em dia (${auto.monthlyComp})
+                        </button>
+                      ` : `
+                        <span class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 px-2">✓ Ok</span>
+                      `}
                     </div>
                   </td>
                 </tr>
@@ -10726,6 +10974,7 @@ function renderFechamentosTab(companies) {
             }).join('')}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   `;
@@ -20447,14 +20696,21 @@ function renderEmpresasTab(companies) {
   const allClasses = Array.from(new Set(state.companies.map(c => c.classe).filter(Boolean))).sort();
   const allGrupos = Array.from(new Set(state.companies.map(c => c.grupo).filter(Boolean))).sort();
   const allSegmentos = Array.from(new Set(state.companies.map(c => c.segmento).filter(Boolean))).sort();
+  const normTxt = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-  // Aplicação dos Filtros dedicados
+  // Aplicação dos Filtros dedicados + Busca Inline + Minha Carteira
   const fList = companies.filter(c => {
+    if (state.empresasOnlyMine && !isCompanyInMyPortfolio(c)) return false;
     if (state.crudFilters.responsavel !== 'todos' && c.colaborador !== state.crudFilters.responsavel) return false;
     if (state.crudFilters.regime !== 'todos' && c.regime !== state.crudFilters.regime) return false;
     if (state.crudFilters.classe !== 'todos' && c.classe !== state.crudFilters.classe) return false;
     if (state.crudFilters.grupo !== 'todos' && c.grupo !== state.crudFilters.grupo) return false;
     if (state.crudFilters.segmento !== 'todos' && c.segmento !== state.crudFilters.segmento) return false;
+    if (state.empresasSearch && state.empresasSearch.trim()) {
+      const q = normTxt(state.empresasSearch);
+      const hay = normTxt(`${c.nome} ${c.cnpj} ${c.codigo} ${c.grupo} ${c.colaborador} ${c.segmento} ${c.regime}`);
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
 
@@ -20468,53 +20724,41 @@ function renderEmpresasTab(companies) {
   const startIndex = (state.empresasPage - 1) * perPage;
   const paginatedList = isTodas ? fList : fList.slice(startIndex, startIndex + perPage);
 
+  const isSecondaryOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.empresas);
+  const secondaryCount = [
+    state.crudFilters.regime !== 'todos',
+    state.crudFilters.classe !== 'todos',
+    state.crudFilters.grupo !== 'todos',
+    state.crudFilters.segmento !== 'todos'
+  ].filter(Boolean).length;
+
+  const activeChips = [];
+  if (state.empresasOnlyMine) activeChips.push({ label: '👤 Minha Carteira', onRemove: `state.empresasOnlyMine = false; state.empresasPage = 1; render();` });
+  if (state.crudFilters.responsavel !== 'todos') activeChips.push({ label: `Analista: ${state.crudFilters.responsavel}`, onRemove: `setCrudFilter('responsavel', 'todos')` });
+  if (state.crudFilters.regime !== 'todos') activeChips.push({ label: state.crudFilters.regime, onRemove: `setCrudFilter('regime', 'todos')` });
+  if (state.crudFilters.classe !== 'todos') activeChips.push({ label: `Classe ${state.crudFilters.classe}`, onRemove: `setCrudFilter('classe', 'todos')` });
+  if (state.crudFilters.grupo !== 'todos') activeChips.push({ label: `Grupo: ${state.crudFilters.grupo}`, onRemove: `setCrudFilter('grupo', 'todos')` });
+  if (state.crudFilters.segmento !== 'todos') activeChips.push({ label: state.crudFilters.segmento, onRemove: `setCrudFilter('segmento', 'todos')` });
+
+  const hasAnyFilter = activeChips.length > 0 || Boolean(state.empresasSearch && state.empresasSearch.trim());
+
   return `
-    <div class="space-y-6">
-      <!-- Cabeçalho da Aba -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2">
+    <div class="space-y-4">
+      <!-- Cabeçalho Limpo da Aba -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div>
-          <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 dark:text-white">
+          <h1 class="text-xl md:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             Cadastro e Gestão de Empresas
           </h1>
-          <p class="text-xs md:text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-            Base cadastral com ${state.companies.length} empresas. Utilize os filtros abaixo para conferência rápida.
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            Base cadastral com <strong class="font-mono text-slate-700 dark:text-slate-200">${state.companies.length}</strong> empresas • Clique no nome para abrir o resumo completo.
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
-          <!-- Botão Único Compacto de Filtros com Badge de Filtros Ativos -->
-          ${(() => {
-            const activeCount = Object.values(state.crudFilters).filter(v => v !== 'todos').length;
-            const isOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.empresas);
-            return `
-              <button
-                type="button"
-                onclick="window.toggleFilterPanel('empresas')"
-                class="px-3.5 py-2 rounded-xl font-bold text-xs transition flex items-center gap-2 border shadow-xs cursor-pointer ${
-                  isOpen || activeCount > 0
-                    ? 'bg-[#ECBD56]/15 border-[#ECBD56]/50 text-[#ECBD56] dark:text-[#ECBD56]'
-                    : 'bg-white dark:bg-[#171825] border-gray-200/80 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
-                }"
-                title="Alternar painel de filtros"
-              >
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-                </svg>
-                <span>Filtros</span>
-                ${activeCount > 0 ? `
-                  <span class="w-5 h-5 rounded-full bg-[#ECBD56] text-gray-950 font-black text-[10.5px] flex items-center justify-center leading-none">
-                    ${activeCount}
-                  </span>
-                ` : `
-                  <span class="text-[10px] text-gray-400 font-mono">${isOpen ? '▲' : '▼'}</span>
-                `}
-              </button>
-            `;
-          })()}
-
+        <div class="flex items-center gap-2 flex-wrap">
           <button
             onclick="exportBackupJSON()"
-            class="px-3.5 py-2 rounded-xl font-semibold text-xs text-gray-700 dark:text-gray-200 bg-white dark:bg-[#171825] hover:bg-gray-100 dark:hover:bg-gray-800 transition flex items-center gap-2 border border-gray-200/80 dark:border-gray-800 shadow-xs"
+            class="px-3 py-2 rounded-xl font-semibold text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-[#141D2F] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center gap-1.5 border border-slate-200/90 dark:border-slate-800 shadow-2xs cursor-pointer"
             title="Exportar arquivo de Backup completo"
           >
             <span>💾</span>
@@ -20522,7 +20766,7 @@ function renderEmpresasTab(companies) {
           </button>
 
           <label
-            class="px-3.5 py-2 rounded-xl font-semibold text-xs text-gray-700 dark:text-gray-200 bg-white dark:bg-[#171825] hover:bg-gray-100 dark:hover:bg-gray-800 transition flex items-center gap-2 border border-gray-200/80 dark:border-gray-800 shadow-xs cursor-pointer"
+            class="px-3 py-2 rounded-xl font-semibold text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-[#141D2F] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center gap-1.5 border border-slate-200/90 dark:border-slate-800 shadow-2xs cursor-pointer"
             title="Importar arquivo gerado em outro computador"
           >
             <span>📥</span>
@@ -20540,152 +20784,182 @@ function renderEmpresasTab(companies) {
         </div>
       </div>
 
-      <!-- SEÇÃO RETRÁTIL DE FILTROS PARA CONFERÊNCIA RÁPIDA (RECOLHIDA POR PADRÃO) -->
-      ${(() => {
-        const isOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.empresas);
-        const activeCount = Object.values(state.crudFilters).filter(v => v !== 'todos').length;
-        if (!isOpen && activeCount === 0) return '';
-        return `
-          <div class="panze-card space-y-3 filter-panel-collapse animate-fadeIn border-l-4 border-l-[#ECBD56]">
-            <div class="flex items-center justify-between pb-1 border-b border-gray-100 dark:border-gray-800/80">
-              <div class="flex items-center gap-2 text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">
-                <span class="text-[#ECBD56]">🔍</span>
-                <span>Filtros Rápidos para Conferência</span>
-                ${activeCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#ECBD56]/20 text-[#ECBD56]">${activeCount} ativo(s)</span>` : ''}
-              </div>
-              <div class="flex items-center gap-3">
-                <button
-                  onclick="clearCrudFilters()"
-                  class="text-xs text-[#ECBD56] hover:underline font-semibold cursor-pointer"
-                >
-                  Limpar Filtros
-                </button>
-                <button
-                  type="button"
-                  onclick="window.toggleFilterPanel('empresas')"
-                  class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xs cursor-pointer"
-                  title="Recolher painel"
-                >
-                  ✕ Fechar
-                </button>
-              </div>
+      <!-- TOOLBAR OPERACIONAL FIXA DE 1 LINHA (BUSCA INLINE + MINHA CARTEIRA + ANALISTA + FILTROS SECUNDÁRIOS) -->
+      <div class="panze-card !py-2.5 !px-3.5 space-y-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Busca Inline Sempre Visível -->
+          <div class="relative flex-1 min-w-[220px]">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input
+              type="text"
+              id="empresas-search-input"
+              value="${escapeHtml(state.empresasSearch || '')}"
+              oninput="window.handleEmpresasSearch(this.value)"
+              placeholder="Buscar empresa, CNPJ, código ou grupo..."
+              class="w-full pl-9 pr-7 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200/90 dark:border-slate-700/80 text-slate-900 dark:text-white text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#3C50E0]"
+            />
+            ${state.empresasSearch ? `
+              <button type="button" onclick="window.handleEmpresasSearch('')" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs cursor-pointer">✕</button>
+            ` : ''}
+          </div>
+
+          <!-- Toggle 1-Clique: Minha Carteira -->
+          <button
+            type="button"
+            onclick="state.empresasOnlyMine = !state.empresasOnlyMine; if (state.empresasOnlyMine) state.crudFilters.responsavel = 'todos'; state.empresasPage = 1; render();"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
+              state.empresasOnlyMine
+                ? 'bg-[#3C50E0] border-[#3C50E0] text-white shadow-xs'
+                : 'bg-slate-50 dark:bg-[#0F172A] border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-[#3C50E0]/50'
+            }"
+            title="Mostrar apenas empresas sob sua responsabilidade"
+          >
+            <span>👤</span>
+            <span>Minha Carteira</span>
+          </button>
+
+          <!-- Seletor Rápido de Analista -->
+          <select
+            onchange="if (this.value !== 'todos') state.empresasOnlyMine = false; setCrudFilter('responsavel', this.value)"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none cursor-pointer max-w-[165px]"
+            title="Filtrar por analista responsável"
+          >
+            <option value="todos">Todos Analistas</option>
+            ${allResponsaveis.map(r => `<option value="${escapeHtml(r)}" ${state.crudFilters.responsavel === r ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
+          </select>
+
+          <!-- Botão de Filtros Secundários (Regime, Classe, Grupo, Segmento) -->
+          <button
+            type="button"
+            onclick="window.toggleFilterPanel('empresas')"
+            class="px-3 py-1.5 rounded-lg font-bold text-xs transition flex items-center gap-1.5 border cursor-pointer shrink-0 ${
+              isSecondaryOpen || secondaryCount > 0
+                ? 'bg-amber-50 dark:bg-amber-500/15 border-amber-300 dark:border-amber-500/40 text-amber-800 dark:text-amber-300'
+                : 'bg-slate-50 dark:bg-[#0F172A] border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5'
+            }"
+            title="Mais filtros (Regime, Classe, Grupo e Segmento)"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+            <span>Filtros</span>
+            ${secondaryCount > 0 ? `<span class="px-1.5 rounded-full bg-amber-600 text-white font-mono text-[10px]">${secondaryCount}</span>` : ''}
+          </button>
+        </div>
+
+        <!-- Painel Secundário Compacto (abre apenas quando clicado) -->
+        ${isSecondaryOpen ? `
+          <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 animate-fadeIn">
+            <div>
+              <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Regime Tributário</label>
+              <select
+                onchange="setCrudFilter('regime', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white text-xs font-semibold focus:outline-none cursor-pointer"
+              >
+                <option value="todos">Todos os Regimes</option>
+                ${allRegimes.map(rg => `<option value="${escapeHtml(rg)}" ${state.crudFilters.regime === rg ? 'selected' : ''}>${escapeHtml(rg)}</option>`).join('')}
+              </select>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-              <!-- Filtro Responsável -->
-              <div>
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Responsável</label>
-                <select
-                  onchange="setCrudFilter('responsavel', this.value)"
-                  class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#ECBD56]"
-                >
-                  <option value="todos">Todos os Responsáveis</option>
-                  ${allResponsaveis.map(r => `<option value="${r}" ${state.crudFilters.responsavel === r ? 'selected' : ''}>${r}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- Filtro Regime Tributário -->
-              <div>
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Regime Tributário</label>
-                <select
-                  onchange="setCrudFilter('regime', this.value)"
-                  class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#ECBD56]"
-                >
-                  <option value="todos">Todos os Regimes</option>
-                  ${allRegimes.map(rg => `<option value="${rg}" ${state.crudFilters.regime === rg ? 'selected' : ''}>${rg}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- Filtro Classe -->
-              <div>
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Classe</label>
-                <select
-                  onchange="setCrudFilter('classe', this.value)"
-                  class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#ECBD56]"
-                >
-                  <option value="todos">Todas as Classes</option>
-                  ${allClasses.map(cl => `<option value="${cl}" ${state.crudFilters.classe === cl ? 'selected' : ''}>Classe ${cl}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- Filtro Grupo -->
-              <div>
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Grupo Empresarial</label>
-                <select
-                  onchange="setCrudFilter('grupo', this.value)"
-                  class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#ECBD56]"
-                >
-                  <option value="todos">Todos os Grupos</option>
-                  ${allGrupos.map(g => `<option value="${g}" ${state.crudFilters.grupo === g ? 'selected' : ''}>${g}</option>`).join('')}
-                </select>
-              </div>
-
-              <!-- Filtro Segmento -->
-              <div>
-                <label class="block text-[11px] font-semibold text-gray-400 mb-1">Segmento</label>
-                <select
-                  onchange="setCrudFilter('segmento', this.value)"
-                  class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#ECBD56]"
-                >
-                  <option value="todos">Todos os Segmentos</option>
-                  ${allSegmentos.map(s => `<option value="${s}" ${state.crudFilters.segmento === s ? 'selected' : ''}>${s}</option>`).join('')}
-                </select>
-              </div>
+            <div>
+              <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Classe</label>
+              <select
+                onchange="setCrudFilter('classe', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white text-xs font-semibold focus:outline-none cursor-pointer"
+              >
+                <option value="todos">Todas as Classes</option>
+                ${allClasses.map(cl => `<option value="${escapeHtml(cl)}" ${state.crudFilters.classe === cl ? 'selected' : ''}>Classe ${escapeHtml(cl)}</option>`).join('')}
+              </select>
             </div>
 
-            <div class="text-[11px] text-gray-400 pt-1 flex items-center justify-between">
-              <span>Exibindo <strong>${fList.length}</strong> de <strong>${state.companies.length}</strong> empresas</span>
-              ${Object.values(state.crudFilters).some(v => v !== 'todos') ? `
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-500 font-bold text-[10px]">
-                  ⚡ Filtros aplicados &bull; <button onclick="clearCrudFilters()" class="underline hover:text-white">Remover Filtros</button>
-                </span>
-              ` : ''}
+            <div>
+              <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Grupo Empresarial</label>
+              <select
+                onchange="setCrudFilter('grupo', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white text-xs font-semibold focus:outline-none cursor-pointer"
+              >
+                <option value="todos">Todos os Grupos</option>
+                ${allGrupos.map(g => `<option value="${escapeHtml(g)}" ${state.crudFilters.grupo === g ? 'selected' : ''}>${escapeHtml(g)}</option>`).join('')}
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-1">Segmento</label>
+              <select
+                onchange="setCrudFilter('segmento', this.value)"
+                class="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-white text-xs font-semibold focus:outline-none cursor-pointer"
+              >
+                <option value="todos">Todos os Segmentos</option>
+                ${allSegmentos.map(s => `<option value="${escapeHtml(s)}" ${state.crudFilters.segmento === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}
+              </select>
             </div>
           </div>
-        `;
-      })()}
+        ` : ''}
 
-      <!-- Tabela de Empresas -->
+        <!-- Chips Removíveis de Filtros Ativos -->
+        ${hasAnyFilter ? `
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800/80 text-[11px]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${activeChips.map(ch => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-500/30 font-semibold">
+                  <span>${escapeHtml(ch.label)}</span>
+                  <button type="button" onclick="${ch.onRemove}" class="hover:text-rose-500 font-black cursor-pointer">×</button>
+                </span>
+              `).join('')}
+              <span class="text-slate-400 font-medium">Exibindo <strong class="text-slate-700 dark:text-slate-200 font-mono">${fList.length}</strong> de <strong class="font-mono">${state.companies.length}</strong></span>
+            </div>
+            <button
+              type="button"
+              onclick="clearCrudFilters()"
+              class="text-xs text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
+            >
+              Limpar filtros
+            </button>
+          </div>
+        ` : ''}
+      </div>
+
+      <!-- Tabela de Empresas (Sticky Header + Hierarquia Neutra Limpa) -->
       <div class="panze-card !p-0 overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto max-h-[72vh] overflow-y-auto">
           <table class="w-full text-left text-sm border-collapse">
-            <thead>
-              <tr class="border-b border-gray-100 dark:border-gray-800/80 bg-gray-50/50 dark:bg-[#12131F]/50 text-gray-400 uppercase text-[10.5px] font-bold tracking-wider">
-                <th class="py-2.5 px-3 text-center w-8">
+            <thead class="sticky top-0 z-10 shadow-[0_1px_0_rgba(15,23,42,0.06)] dark:shadow-[0_1px_0_rgba(148,163,184,0.12)]">
+              <tr class="bg-slate-50/95 dark:bg-[#0F172A]/95 backdrop-blur-sm text-slate-500 dark:text-slate-400 uppercase text-[10.5px] font-bold tracking-wider">
+                <th class="py-3 px-3 text-center w-8">
                   <input type="checkbox" onchange="window.toggleSelectAllCompanies(this.checked)" class="rounded text-blue-600 cursor-pointer" title="Selecionar todas" />
                 </th>
-                ${renderSortableTh('Cód.', 'codigo', 'py-2.5 px-3 text-left')}
+                ${renderSortableTh('Cód.', 'codigo', 'py-3 px-3 text-left w-20')}
                 ${renderCompanySortHeader('Empresa & CNPJ')}
-                ${renderSortableTh('Classe', 'classe', 'py-2.5 px-3 text-left')}
-                ${renderSortableTh('Regime Tributário', 'regime', 'py-2.5 px-3 text-left')}
-                ${renderSortableTh('Responsável', 'colaborador', 'py-2.5 px-3 text-left')}
-                ${renderSortableTh('Segmento', 'segmento', 'py-2.5 px-3 text-left')}
-                <th class="py-2.5 px-4 text-right">Ações</th>
+                ${renderSortableTh('Classe', 'classe', 'py-3 px-3 text-left w-24')}
+                ${renderSortableTh('Regime Tributário', 'regime', 'py-3 px-3 text-left')}
+                ${renderSortableTh('Responsável', 'colaborador', 'py-3 px-3 text-left')}
+                ${renderSortableTh('Segmento', 'segmento', 'py-3 px-3 text-left')}
+                <th class="py-3 px-4 text-right w-28">Ações</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100 dark:divide-gray-800/60">
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
             ${state.isTableLoading ? `
               ${[1, 2, 3, 4, 5, 6].map(() => `
                 <tr class="animate-pulse">
-                  <td class="py-2.5 px-3 text-center"><div class="skeleton-box h-3.5 w-3.5 mx-auto rounded"></div></td>
-                  <td class="py-2.5 px-3"><div class="skeleton-box h-3.5 w-8"></div></td>
-                  <td class="py-2.5 px-4">
+                  <td class="py-3 px-3 text-center"><div class="skeleton-box h-3.5 w-3.5 mx-auto rounded"></div></td>
+                  <td class="py-3 px-3"><div class="skeleton-box h-3.5 w-10"></div></td>
+                  <td class="py-3 px-4">
                     <div class="space-y-1">
                       <div class="skeleton-box h-3.5 w-48"></div>
                       <div class="skeleton-box h-2.5 w-28"></div>
                     </div>
                   </td>
-                  <td class="py-2.5 px-3"><div class="skeleton-box h-4 w-6 rounded-full"></div></td>
-                  <td class="py-2.5 px-3"><div class="skeleton-box h-4 w-20 rounded-full"></div></td>
-                  <td class="py-2.5 px-3"><div class="skeleton-box h-3.5 w-16"></div></td>
-                  <td class="py-2.5 px-3"><div class="skeleton-box h-3.5 w-16"></div></td>
-                  <td class="py-2.5 px-4 text-right"><div class="skeleton-box h-5 w-14 ml-auto rounded-lg"></div></td>
+                  <td class="py-3 px-3"><div class="skeleton-box h-4 w-12 rounded-md"></div></td>
+                  <td class="py-3 px-3"><div class="skeleton-box h-4 w-24 rounded-md"></div></td>
+                  <td class="py-3 px-3"><div class="skeleton-box h-3.5 w-16"></div></td>
+                  <td class="py-3 px-3"><div class="skeleton-box h-3.5 w-16"></div></td>
+                  <td class="py-3 px-4 text-right"><div class="skeleton-box h-5 w-14 ml-auto rounded-lg"></div></td>
                 </tr>
               `).join('')}
             ` : paginatedList.map(c => {
               const isRowSelected = (state.selectedCompaniesIds || []).some(sid => String(sid) === String(c.id));
               return `
-              <tr class="${isRowSelected ? 'bg-blue-50/60 dark:bg-blue-500/10' : ''} hover:bg-[#F8FAFC] dark:hover:bg-white/[0.03] transition-colors duration-150 group">
+              <tr class="${isRowSelected ? 'bg-blue-50/60 dark:bg-blue-500/10' : ''} transition-colors duration-150 group">
                 <td class="py-3 px-3 text-center">
                   <input
                     type="checkbox"
@@ -20695,14 +20969,14 @@ function renderEmpresasTab(companies) {
                     class="rounded text-blue-600 cursor-pointer"
                   />
                 </td>
-                <td class="py-3 px-3 font-mono text-xs font-bold text-[#ECBD56]">
+                <td class="py-3 px-3 font-mono text-xs font-semibold text-slate-600 dark:text-slate-300 tabular-nums">
                   ${c.codigo || c.id}
                 </td>
                 <td class="py-3 px-4 text-left">
                   <button
                     type="button"
                     onclick="openCompanySummaryDrawer(${c.id})"
-                    class="group/empname inline-flex items-center gap-1.5 font-bold text-xs text-gray-900 dark:text-white hover:text-[#3C50E0] dark:hover:text-[#80CAEE] transition-colors cursor-pointer text-left max-w-xs"
+                    class="group/empname inline-flex items-center gap-1.5 font-bold text-[13px] text-slate-900 dark:text-white hover:text-[#3C50E0] dark:hover:text-[#80CAEE] transition-colors cursor-pointer text-left max-w-xs"
                     title="Clique para abrir o Resumo Geral de ${escapeHtml(c.nome)}"
                   >
                     <span class="truncate group-hover/empname:underline decoration-[#3C50E0]/50 underline-offset-2">${escapeHtml(c.nome)}</span>
@@ -20711,20 +20985,20 @@ function renderEmpresasTab(companies) {
                       <path d="m12 5 7 7-7 7"></path>
                     </svg>
                   </button>
-                  <div class="text-[11px] text-[#64748B] flex items-center gap-1.5 mt-0.5 truncate">
-                    <span class="font-mono">${c.cnpj || 'S/ CNPJ'}</span>
-                    ${c.grupo ? `<span>&bull;</span><span>${escapeHtml(c.grupo)}</span>` : ''}
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5 truncate">
+                    <span class="font-mono tabular-nums">${c.cnpj || 'S/ CNPJ'}</span>
+                    ${c.grupo ? `<span class="opacity-50">&bull;</span><span class="font-medium">${escapeHtml(c.grupo)}</span>` : ''}
                   </div>
                 </td>
                 <td class="py-3 px-3 text-left">
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECBD56]/10 text-[#ECBD56] border border-[#ECBD56]/30">
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 dark:bg-white/[0.06] text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/70">
                     Classe ${c.classe || 'A'}
                   </span>
                 </td>
                 <td class="py-3 px-3 text-left">
                   ${getRegimeBadge(c.regime)}
                 </td>
-                <td class="py-3 px-3 text-xs font-medium text-gray-600 dark:text-gray-300 text-left">
+                <td class="py-3 px-3 text-xs font-medium text-slate-600 dark:text-slate-300 text-left">
                   ${c.colaborador || '-'}
                 </td>
                 <td class="py-3 px-3 text-xs text-gray-400 text-left">
@@ -20780,6 +21054,7 @@ function renderEmpresasTab(companies) {
             }).join('')}
           </tbody>
         </table>
+        </div>
 
         ${fList.length === 0 ? `
           <div class="p-8 text-center text-gray-400 text-xs">
@@ -22782,8 +23057,24 @@ window.setAuthMode = (mode) => { state.authMode = mode; render(); };
 // window.switchTab já aponta diretamente para function switchTab (evita recursão infinita)
 window.setFechamentoFilter = (f) => { state.fechamentoFilter = f; render(); };
 window.updateCompanyFechamento = (id, val) => {
-  const c = state.companies.find(x => x.id === id);
-  if (c) { c.fechamento = val; saveStorage(); render(); }
+  const c = state.companies.find(x => String(x.id) === String(id));
+  if (c) {
+    c.fechamento = val;
+    const st = getFechamentoStatus(val);
+    if (st.status === 'em_dia') {
+      state.fechamentosMeta[c.id] = {
+        ...(state.fechamentosMeta[c.id] || {}),
+        estagio: 'Fechado',
+        updatedAt: formatNowTimestamp()
+      };
+    }
+    saveStorage();
+    render();
+    if (val && val.includes('-')) {
+      const [y, m] = val.split('-');
+      window.showToast(`Fechamento de "${c.nome}" atualizado para ${m}/${y}.`, 'success', 'Competência atualizada');
+    }
+  }
 };
 window.setPisComp = (comp) => { state.selPisComp = comp; render(); };
 window.setPisFilter = (f) => { state.pisFilter = f; render(); };
@@ -23436,6 +23727,8 @@ window.clearCrudFilters = () => {
     grupo: 'todos',
     segmento: 'todos'
   };
+  state.empresasSearch = '';
+  state.empresasOnlyMine = false;
   state.empresasPage = 1;
   render();
 };
