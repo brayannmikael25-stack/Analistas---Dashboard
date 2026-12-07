@@ -1658,6 +1658,7 @@ const state = {
   ecdEcfModal: { isOpen: false, mode: 'edit', companyId: null },
   modal: { isOpen: false, mode: 'create', company: null },
   companySummaryDrawer: { isOpen: false, companyId: null },
+  commandPalette: { isOpen: false, query: '', selectedIndex: 0 },
   // Módulo Obsidian - Segundo Cérebro de Notas & Conhecimento Contábil
   obsidianState: {
     selectedNoteId: null,
@@ -2414,17 +2415,17 @@ function updateSyncIndicator() {
   const el = document.getElementById('sync-indicator');
   if (!el) return;
   if (state.syncStatus === 'syncing') {
-    el.innerHTML = '<span class="inline-block animate-spin text-blue-600">🔄</span> <span class="hidden sm:inline font-semibold text-blue-800">Salvando na nuvem...</span>';
-    el.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-blue-800 bg-blue-50 border border-blue-200 select-none';
+    el.innerHTML = '<span class="inline-block w-2 h-2 rounded-full bg-blue-500 animate-ping"></span> <span class="hidden lg:inline font-semibold">Salvando...</span>';
+    el.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-blue-700 dark:text-blue-300 bg-blue-50/90 dark:bg-blue-500/15 border border-blue-200/80 dark:border-blue-500/30 select-none transition';
   } else if (state.syncStatus === 'saved') {
-    el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> <span class="hidden sm:inline font-semibold text-emerald-800">Nuvem Sincronizada</span>';
-    el.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 select-none';
+    el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.75)]"></span> <span class="hidden lg:inline font-semibold">Sincronizado</span>';
+    el.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-500/12 border border-emerald-200/80 dark:border-emerald-500/25 select-none transition';
   } else if (state.syncStatus === 'error') {
-    el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span> <span class="hidden sm:inline font-semibold text-amber-900">Salvo no PC (Conectando...)</span>';
-    el.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-amber-900 bg-amber-50 border border-amber-300 select-none';
+    el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> <span class="hidden lg:inline font-semibold">Modo Local</span>';
+    el.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border border-amber-200/80 dark:border-amber-500/30 select-none transition';
   } else {
-    el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span class="hidden sm:inline font-semibold text-emerald-800">Nuvem Sincronizada</span>';
-    el.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 select-none';
+    el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> <span class="hidden lg:inline font-semibold">Nuvem Ativa</span>';
+    el.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 select-none transition';
   }
 }
 
@@ -2478,37 +2479,37 @@ const THEMES = {
   },
   'carbon': {
     id: 'carbon',
-    name: 'TailAdmin Dark Theme',
-    desc: 'Tema Escuro Oficial TailAdmin: Fundo #1A222C, cards #24303F, bordas #2E3A47, azul #3C50E0 e ciano #80CAEE',
+    name: 'Linear Carbon Dark',
+    desc: 'Tema Escuro Premium estilo Linear/Vercel: Fundo #0B1120, sidebar #0F172A, cards #141D2F com brilho superior sutil',
     mode: 'dark',
-    dotColor: '#3C50E0',
+    dotColor: '#4F6EF7',
     vars: {
-      '--bg-main': '#1A222C',
-      '--bg-sidebar': '#1C2434',
-      '--bg-card': '#24303F',
-      '--bg-card-hover': '#2C3A4B',
-      '--bg-input': '#1A222C',
-      '--border-color': '#2E3A47',
-      '--border-accent': '#3C50E0',
-      '--text-main': '#FFFFFF',
-      '--text-muted': '#8A99AD',
-      '--text-sidebar': '#8A99AD',
-      '--primary-accent': '#3C50E0',
-      '--primary-hover': '#465FFF',
-      '--chart-text': '#8A99AD',
-      '--chart-grid': '#2E3A47'
+      '--bg-main': '#0B1120',
+      '--bg-sidebar': '#0F172A',
+      '--bg-card': '#141D2F',
+      '--bg-card-hover': '#19243A',
+      '--bg-input': '#0F172A',
+      '--border-color': 'rgba(148, 163, 184, 0.13)',
+      '--border-accent': '#4F6EF7',
+      '--text-main': '#F8FAFC',
+      '--text-muted': '#94A3B8',
+      '--text-sidebar': '#94A3B8',
+      '--primary-accent': '#4F6EF7',
+      '--primary-hover': '#637EF9',
+      '--chart-text': '#94A3B8',
+      '--chart-grid': 'rgba(148, 163, 184, 0.1)'
     },
     charts: {
-      primary: '#3C50E0',
-      primaryHover: '#465FFF',
+      primary: '#4F6EF7',
+      primaryHover: '#637EF9',
       secondary: '#00C5FF',
       cyan: '#80CAEE',
       purple: '#8B5CF6',
       success: '#10B981',
       warning: '#F59E0B',
       danger: '#FB5454',
-      palette: ['#465FFF', '#00C5FF', '#8B5CF6', '#10B981', '#F59E0B', '#FB5454'],
-      classes: ['#465FFF', '#00C5FF', '#8B5CF6', '#10B981', '#F59E0B']
+      palette: ['#4F6EF7', '#00C5FF', '#8B5CF6', '#10B981', '#F59E0B', '#FB5454'],
+      classes: ['#4F6EF7', '#00C5FF', '#8B5CF6', '#10B981', '#F59E0B']
     }
   },
   'navy': {
@@ -2577,25 +2578,25 @@ const THEMES = {
   },
   'corporate': {
     id: 'corporate',
-    name: 'TailAdmin Design System',
-    desc: 'Estilo oficial TailAdmin: fundo cinza suave (#F1F5F9), cards brancos, bordas #E2E8F0 e azul royal (#3C50E0)',
+    name: 'Stripe Clean Light',
+    desc: 'Estilo editorial limpo (Stripe/Apple): fundo #F6F8FB, cards brancos nítidos, sombras multicamadas e azul royal',
     mode: 'light',
     dotColor: '#3C50E0',
     vars: {
-      '--bg-main': '#F1F5F9',
+      '--bg-main': '#F6F8FB',
       '--bg-sidebar': '#FFFFFF',
       '--bg-card': '#FFFFFF',
-      '--bg-card-hover': '#F8FAFC',
+      '--bg-card-hover': '#FAFBFD',
       '--bg-input': '#FFFFFF',
-      '--border-color': '#E2E8F0',
+      '--border-color': 'rgba(15, 23, 42, 0.08)',
       '--border-accent': '#3C50E0',
-      '--text-main': '#1C2434',
+      '--text-main': '#0F172A',
       '--text-muted': '#64748B',
       '--text-sidebar': '#64748B',
       '--primary-accent': '#3C50E0',
       '--primary-hover': '#2E41C7',
       '--chart-text': '#64748B',
-      '--chart-grid': '#E2E8F0'
+      '--chart-grid': 'rgba(15, 23, 42, 0.06)'
     },
     charts: {
       primary: '#3C50E0',
@@ -2778,7 +2779,7 @@ function injectDesignSystemStyles() {
   });
 
   styleEl.innerHTML = `
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
     
     ${cssThemes}
 
@@ -2786,38 +2787,69 @@ function injectDesignSystemStyles() {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     }
 
+    /* Tipografia Editorial (Estilo Linear / Stripe) */
+    h1, h2 {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      letter-spacing: -0.025em;
+    }
+
+    h3 {
+      letter-spacing: -0.015em;
+    }
+
     .font-mono, .tabular-nums, .animate-counter {
       font-family: 'JetBrains Mono', monospace !important;
       font-variant-numeric: tabular-nums;
     }
+
+    table td, table th {
+      font-variant-numeric: tabular-nums;
+    }
     
-    /* Fundo geral TailAdmin (#F1F5F9) e tipografia neutra */
+    /* Fundo geral Editorial e suavização de fonte */
     body {
-      background-color: var(--bg-main, #F1F5F9) !important;
-      color: var(--text-main, #1C2434) !important;
+      background-color: var(--bg-main, #F6F8FB) !important;
+      color: var(--text-main, #0F172A) !important;
       overflow-x: hidden;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.22s ease, color 0.22s ease;
       position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Cartões Flutuantes TailAdmin: Fundo #24303F no dark / #FFFFFF no light, borda #2E3A47 / #E2E8F0 */
+    /* Luz Ambiente Sutil no Topo do Conteúdo Principal */
+    #main-content {
+      background-image: radial-gradient(ellipse 75% 28% at 50% -6%, rgba(60, 80, 224, 0.045), transparent 72%);
+      background-repeat: no-repeat;
+    }
+    html.dark #main-content {
+      background-image: radial-gradient(ellipse 70% 30% at 50% -8%, rgba(79, 110, 247, 0.11), transparent 72%);
+    }
+
+    /* Cartões Flutuantes com Profundidade Sutil (Linear / Stripe / Apple) */
     .panze-card {
       background: var(--bg-card, #FFFFFF) !important;
-      border-radius: 8px;
+      border-radius: 14px;
       padding: 24px;
-      border: 1px solid var(--border-color, #E2E8F0) !important;
-      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease !important;
+      border: 1px solid var(--border-color, rgba(15, 23, 42, 0.08)) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
     
     .panze-card:hover {
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05) !important;
+      border-color: rgba(15, 23, 42, 0.13) !important;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 10px 24px -8px rgba(15, 23, 42, 0.08) !important;
     }
 
     html.dark .panze-card {
-      background: #24303F !important;
-      border-color: #2E3A47 !important;
-      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+      background: #141D2F !important;
+      border-color: rgba(148, 163, 184, 0.13) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+    }
+
+    html.dark .panze-card:hover {
+      border-color: rgba(148, 163, 184, 0.22) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 14px 32px -10px rgba(0, 0, 0, 0.55) !important;
     }
 
     /* Barra Lateral Limpa e Compacta */
@@ -2826,15 +2858,15 @@ function injectDesignSystemStyles() {
       color: var(--text-sidebar, #64748B) !important;
       width: 248px;
       min-width: 248px;
-      transition: width 0.22s ease, background-color 0.22s ease;
-      border-right: 1px solid var(--border-color, #E2E8F0) !important;
+      transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
+      border-right: 1px solid var(--border-color, rgba(15, 23, 42, 0.08)) !important;
       box-shadow: none !important;
     }
 
     html.dark .panze-sidebar {
-      background: #1C2434 !important;
-      border-right-color: #2E3A47 !important;
-      color: #8A99AD !important;
+      background: #0F172A !important;
+      border-right-color: rgba(148, 163, 184, 0.11) !important;
+      color: #94A3B8 !important;
     }
 
     /* Item de Navegação: alinhado estritamente à esquerda com texto junto ao ícone */
@@ -2845,7 +2877,7 @@ function injectDesignSystemStyles() {
       text-align: left;
       gap: 12px;
       padding: 9px 12px;
-      border-radius: 12px;
+      border-radius: 11px;
       font-size: 13.5px;
       font-weight: 500;
       color: #475569 !important;
@@ -2863,13 +2895,13 @@ function injectDesignSystemStyles() {
 
     .panze-nav-item:hover {
       color: #0D2A4A !important;
-      background: #F8FAFC !important;
+      background: #F4F7FB !important;
       transform: none !important;
     }
 
     html.dark .panze-nav-item:hover {
-      color: #FFFFFF !important;
-      background: rgba(255, 255, 255, 0.05) !important;
+      color: #F8FAFC !important;
+      background: rgba(255, 255, 255, 0.055) !important;
     }
 
     .panze-nav-item:hover .nav-icon {
@@ -2877,18 +2909,23 @@ function injectDesignSystemStyles() {
       transform: none !important;
     }
 
+    html.dark .panze-nav-item:hover .nav-icon {
+      color: #E2E8F0 !important;
+    }
+
     .panze-nav-item.active {
       color: #0D2A4A !important;
-      background: #F0F7FF !important;
+      background: #EEF5FF !important;
       border: none !important;
-      border-radius: 12px !important;
-      box-shadow: none !important;
+      border-radius: 11px !important;
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.12) !important;
       font-weight: 700 !important;
     }
 
     html.dark .panze-nav-item.active {
       color: #FFFFFF !important;
-      background: rgba(60, 80, 224, 0.18) !important;
+      background: rgba(79, 110, 247, 0.17) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(99, 126, 249, 0.22) !important;
       font-weight: 700 !important;
     }
 
@@ -2916,6 +2953,16 @@ function injectDesignSystemStyles() {
       color: #8A99AD;
     }
 
+    /* Barra indicadora laranja animada na aba ativa */
+    @keyframes sidebarBarGrow {
+      from { transform: translateY(-50%) scaleY(0.25); opacity: 0; }
+      to { transform: translateY(-50%) scaleY(1); opacity: 1; }
+    }
+    .sidebar-active-bar {
+      animation: sidebarBarGrow 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform-origin: center;
+    }
+
     .panze-chevron {
       opacity: 0.4;
       font-size: 12px;
@@ -2928,18 +2975,20 @@ function injectDesignSystemStyles() {
       color: #3C50E0;
     }
 
-    /* Topbar Header TailAdmin: Fundo branco / #1C2434 no dark, borda #2E3A47 / #E2E8F0 */
+    /* Topbar Header Glassmorphism Inteligente (Light & Dark) */
     .panze-topbar {
-      background-color: var(--bg-card, #FFFFFF) !important;
-      border-bottom: 1px solid var(--border-color, #E2E8F0) !important;
-      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      background-color: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(14px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
     html.dark .panze-topbar {
-      background-color: #1C2434 !important;
-      border-bottom-color: #2E3A47 !important;
-      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+      background-color: rgba(15, 23, 42, 0.82) !important;
+      border-bottom-color: rgba(148, 163, 184, 0.12) !important;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 16px rgba(0, 0, 0, 0.22);
     }
 
     /* Custom scrollbar suave */
@@ -2951,25 +3000,25 @@ function injectDesignSystemStyles() {
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: rgba(140, 150, 170, 0.25);
+      background: rgba(140, 150, 170, 0.28);
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: rgba(140, 150, 170, 0.45);
+      background: rgba(140, 150, 170, 0.48);
     }
     /* ==========================================================================
        SISTEMA COMPLETO DE ANIMAÇÕES, HOVERS, TRANSIÇÕES E MICROINTERAÇÕES
        ========================================================================== */
 
-    /* 1. Transições de Entrada (Fade-in & Slide-up) */
+    /* 1. Transições de Entrada (Fade-in & Micro-Scale estilo Linear/Apple) */
     @keyframes panzeFadeIn {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px) scale(0.994);
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
       }
     }
 
@@ -2986,13 +3035,13 @@ function injectDesignSystemStyles() {
 
     @keyframes panzeModalOverlay {
       from { opacity: 0; backdrop-filter: blur(0px); }
-      to { opacity: 1; backdrop-filter: blur(8px); }
+      to { opacity: 1; backdrop-filter: blur(10px); }
     }
 
     @keyframes panzeModalCard {
       0% {
         opacity: 0;
-        transform: scale(0.94) translateY(16px);
+        transform: scale(0.955) translateY(10px);
       }
       100% {
         opacity: 1;
@@ -3022,35 +3071,27 @@ function injectDesignSystemStyles() {
 
     /* Animação suave para troca de abas e carregamento inicial */
     main#main-content, .animate-fadeIn {
-      animation: panzeFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: panzeFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Entrada escalonada (Stagger) para os cards de KPI em grids */
-    .grid > .panze-card:nth-child(1) { animation: panzeFadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.02s backwards; }
-    .grid > .panze-card:nth-child(2) { animation: panzeFadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.06s backwards; }
-    .grid > .panze-card:nth-child(3) { animation: panzeFadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.10s backwards; }
-    .grid > .panze-card:nth-child(4) { animation: panzeFadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.14s backwards; }
-    .grid > .panze-card:nth-child(5) { animation: panzeFadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.18s backwards; }
+    .grid > .panze-card:nth-child(1) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.02s backwards; }
+    .grid > .panze-card:nth-child(2) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards; }
+    .grid > .panze-card:nth-child(3) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards; }
+    .grid > .panze-card:nth-child(4) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.11s backwards; }
+    .grid > .panze-card:nth-child(5) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.14s backwards; }
 
-    /* 2. Efeitos de Hover nos Cards e Blocos */
+    /* 2. Efeitos de Hover refinados e contidos nos Cards */
     .bg-white.dark\\:bg-\\[\\#15151C\\],
     .bg-white.dark\\:bg-\\[\\#171825\\] {
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), 
-                  box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), 
-                  border-color 0.28s ease, 
-                  background-color 0.28s ease !important;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), 
+                  box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), 
+                  border-color 0.24s ease, 
+                  background-color 0.24s ease !important;
     }
 
-    /* Cards de Estatísticas e Métricas Rápidas */
-    .grid > div:not(table div) {
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
-                  box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.25s ease;
-    }
-
-    .grid > div:hover:not(table div) {
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.28);
+    .grid > .panze-card:hover {
+      transform: translateY(-2px);
     }
 
     /* 3. Interatividade nos Botões (Microinterações de Clique e Hover) */
@@ -3058,25 +3099,23 @@ function injectDesignSystemStyles() {
     .tab-btn, 
     input[type="button"], 
     input[type="submit"] {
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
       cursor: pointer;
       user-select: none;
       position: relative;
     }
 
     /* Efeito de Clique (Active): Leve redução de escala suave */
-    button:active, 
+    button:active:not(:disabled), 
     .tab-btn:active, 
     input[type="button"]:active, 
     input[type="submit"]:active {
-      transform: scale(0.96) !important;
-      filter: brightness(0.95);
+      transform: scale(0.97) !important;
     }
 
-    /* Efeito de Hover com Brilho Suave e Elevação Mínima */
-    button:hover:not(:disabled) {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
+    /* Efeito de Hover sutil sem saltos excessivos */
+    button:hover:not(:disabled):not(.panze-nav-item):not(.no-btn-lift) {
+      filter: brightness(1.04);
     }
 
     /* Botões Primários com Sombra e Glow no Hover */
@@ -3084,51 +3123,217 @@ function injectDesignSystemStyles() {
     button.bg-emerald-600,
     button.bg-blue-600,
     button.bg-indigo-600 {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
 
     button.bg-\\[\\#ECBD56\\]:hover {
-      box-shadow: 0 8px 22px -3px rgba(236, 189, 86, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+      box-shadow: 0 8px 20px -4px rgba(236, 189, 86, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
     }
 
     button.bg-emerald-600:hover {
-      box-shadow: 0 8px 22px -3px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+      box-shadow: 0 8px 20px -4px rgba(16, 185, 129, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
     }
 
-    /* Linhas das tabelas com realce magnético lateral (estilo Linear/Stripe, sem distorcer subpixels) */
+    /* Tabelas Estilo Stripe: Cabeçalho Nítido + Hover Limpo + Ações Sutis */
+    table thead th {
+      letter-spacing: 0.055em;
+      font-weight: 700;
+    }
+    html:not(.dark) table thead tr {
+      background-color: #F8FAFC;
+    }
+    html.dark table thead tr {
+      background-color: rgba(15, 23, 42, 0.55);
+    }
+
     tbody tr {
-      transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      transition: background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
     }
 
-    tbody tr:hover {
+    html:not(.dark) tbody tr:hover {
       transform: none !important;
-      background-color: rgba(236, 189, 86, 0.035) !important;
-      box-shadow: inset 3px 0 0 0 #F58220;
+      background-color: rgba(60, 80, 224, 0.03) !important;
+      box-shadow: inset 2.5px 0 0 0 #F58220;
+    }
+
+    html.dark tbody tr:hover {
+      transform: none !important;
+      background-color: rgba(255, 255, 255, 0.035) !important;
+      box-shadow: inset 2.5px 0 0 0 #F58220;
     }
 
     /* 4. Transições de Modais e Telas de Autenticação */
     .fixed.inset-0.z-50 {
-      animation: panzeModalOverlay 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: panzeModalOverlay 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .fixed.inset-0.z-50 > div {
-      animation: panzeModalCard 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: panzeModalCard 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* Tela de Autenticação / Login */
     #login-form, #register-form {
-      animation: panzeScaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: panzeScaleIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Inputs e Selects com Foco Suave */
+    /* Inputs e Selects com Foco Limpo (sem tremer no eixo Y) */
     input, select, textarea {
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease !important;
     }
 
     input:focus, select:focus, textarea:focus {
-      transform: translateY(-1px);
-      box-shadow: 0 0 0 3px rgba(236, 189, 86, 0.2) !important;
+      box-shadow: 0 0 0 3px rgba(60, 80, 224, 0.16) !important;
+    }
+
+    /* ==========================================================================
+       SISTEMA DE TOASTS ESTILO SONNER / VERCEL + CONFIRM DIALOG + CMD+K + DOCK
+       ========================================================================== */
+    #control-toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999998;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 390px;
+      width: calc(100vw - 32px);
+      pointer-events: none;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes toastOut {
+      from { opacity: 1; transform: translateX(0) scale(1); }
+      to { opacity: 0; transform: translateX(24px) scale(0.96); }
+    }
+
+    @keyframes toastProgress {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    .control-toast {
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px 15px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #0F172A;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+      animation: toastIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    html.dark .control-toast {
+      background: rgba(20, 29, 47, 0.92);
+      color: #F8FAFC;
+      border-color: rgba(148, 163, 184, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 36px -6px rgba(0, 0, 0, 0.55);
+    }
+
+    .control-toast.toast-leaving {
+      animation: toastOut 210ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+
+    .control-toast-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      transform-origin: left center;
+      animation: toastProgress linear forwards;
+    }
+
+    /* Command Palette (Ctrl + K) */
+    #command-palette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999990;
+      background: rgba(2, 6, 23, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 10vh 16px 24px 16px;
+      animation: panzeModalOverlay 180ms ease forwards;
+    }
+
+    #command-palette-card {
+      width: 100%;
+      max-width: 640px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 28px 65px -12px rgba(15, 23, 42, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      animation: panzeModalCard 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    html.dark #command-palette-card {
+      background: rgba(15, 23, 42, 0.95);
+      border-color: rgba(148, 163, 184, 0.18);
+      box-shadow: 0 32px 72px -12px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .cmdk-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .cmdk-item.is-selected {
+      background: rgba(60, 80, 224, 0.1);
+      color: #1D4ED8;
+    }
+
+    html.dark .cmdk-item.is-selected {
+      background: rgba(79, 110, 247, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* Floating Action Dock para Seleções em Massa */
+    @keyframes floatingDockIn {
+      from { opacity: 0; transform: translate(-50%, 24px) scale(0.94); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .floating-action-dock {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px 8px 16px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #F8FAFC;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 20px 44px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: floatingDockIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      max-width: calc(100vw - 32px);
     }
 
     /* Estilos de Impressão Executiva (PDF) */
@@ -4777,6 +4982,549 @@ function showCelebrationToast(title, message) {
   }, 4500);
 }
 
+// ---------------- SISTEMA DE TOASTS (ESTILO SONNER / VERCEL) & CONFIRM DIALOG ----------------
+window.showToast = function(message, type = 'info', title = '', duration = 3800) {
+  if (typeof document === 'undefined' || !message) return;
+  let container = document.getElementById('control-toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'control-toast-container';
+    document.body.appendChild(container);
+  }
+
+  // Limita a 4 toasts empilhados para manter a tela limpa
+  while (container.children.length >= 4) {
+    container.firstElementChild.remove();
+  }
+
+  const palette = {
+    success: { icon: '✅', defaultTitle: 'Concluído', bar: '#10B981', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25' },
+    error:   { icon: '❌', defaultTitle: 'Erro',      bar: '#EF4444', badge: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/25' },
+    warning: { icon: '⚠️', defaultTitle: 'Atenção',   bar: '#F59E0B', badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/25' },
+    info:    { icon: 'ℹ️', defaultTitle: 'Aviso',     bar: '#3C50E0', badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/25' }
+  };
+  const cfg = palette[type] || palette.info;
+  const safeTitle = escapeHtml(title || cfg.defaultTitle);
+  const safeMsg = escapeHtml(String(message)).replace(/\n/g, '<br>');
+
+  const toast = document.createElement('div');
+  toast.className = 'control-toast';
+  toast.innerHTML = `
+    <div class="w-8 h-8 rounded-xl border flex items-center justify-center text-sm shrink-0 mt-0.5 ${cfg.badge}">
+      ${cfg.icon}
+    </div>
+    <div class="flex-1 min-w-0 pr-1">
+      <div class="text-xs font-extrabold tracking-tight text-slate-900 dark:text-white leading-snug">${safeTitle}</div>
+      <div class="text-[11.5px] text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed break-words">${safeMsg}</div>
+    </div>
+    <button type="button" class="toast-close-btn w-6 h-6 rounded-lg flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/10 text-xs font-bold shrink-0 cursor-pointer no-btn-lift" title="Fechar">✕</button>
+    <div class="control-toast-progress" style="background: ${cfg.bar}; animation-duration: ${duration}ms;"></div>
+  `;
+
+  let dismissTimer = null;
+  const dismiss = () => {
+    if (toast.dataset.closing) return;
+    toast.dataset.closing = '1';
+    clearTimeout(dismissTimer);
+    toast.classList.add('toast-leaving');
+    setTimeout(() => toast.remove(), 220);
+  };
+
+  toast.querySelector('.toast-close-btn')?.addEventListener('click', dismiss);
+  toast.addEventListener('mouseenter', () => {
+    clearTimeout(dismissTimer);
+    const bar = toast.querySelector('.control-toast-progress');
+    if (bar) bar.style.animationPlayState = 'paused';
+  });
+  toast.addEventListener('mouseleave', () => {
+    const bar = toast.querySelector('.control-toast-progress');
+    if (bar) bar.style.animationPlayState = 'running';
+    dismissTimer = setTimeout(dismiss, 1800);
+  });
+
+  container.appendChild(toast);
+  dismissTimer = setTimeout(dismiss, duration);
+};
+
+window._controlConfirmOpen = false;
+window.showConfirmDialog = function({
+  title = 'Confirmar ação',
+  message = 'Tem certeza que deseja continuar?',
+  confirmText = 'Confirmar',
+  cancelText = 'Cancelar',
+  variant = 'danger'
+} = {}) {
+  return new Promise((resolve) => {
+    if (typeof document === 'undefined') { resolve(false); return; }
+    const existing = document.getElementById('control-confirm-modal');
+    if (existing) existing.remove();
+
+    window._controlConfirmOpen = true;
+    const isDanger = variant === 'danger';
+    const isWarning = variant === 'warning';
+    const icon = isDanger ? '🗑️' : (isWarning ? '⚠️' : '✨');
+    const iconBox = isDanger
+      ? 'bg-rose-500/12 text-rose-600 dark:text-rose-400 border-rose-500/25'
+      : (isWarning
+        ? 'bg-amber-500/12 text-amber-600 dark:text-amber-400 border-amber-500/25'
+        : 'bg-blue-500/12 text-blue-600 dark:text-blue-400 border-blue-500/25');
+    const btnCls = isDanger
+      ? 'bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/25'
+      : (isWarning
+        ? 'bg-amber-600 hover:bg-amber-500 text-white shadow-md shadow-amber-600/25'
+        : 'bg-[#3C50E0] hover:bg-[#2E41C7] text-white shadow-md shadow-blue-600/25');
+
+    const overlay = document.createElement('div');
+    overlay.id = 'control-confirm-modal';
+    overlay.className = 'fixed inset-0 z-[999995] bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4';
+    overlay.style.animation = 'panzeModalOverlay 180ms ease forwards';
+    overlay.innerHTML = `
+      <div class="w-full max-w-md rounded-2xl bg-white dark:bg-[#141D2F] border border-slate-200/90 dark:border-slate-700/80 shadow-2xl overflow-hidden" style="animation: panzeModalCard 220ms cubic-bezier(0.16,1,0.3,1) forwards;">
+        <div class="p-6 flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl border flex items-center justify-center text-xl shrink-0 ${iconBox}">
+            ${icon}
+          </div>
+          <div class="flex-1 min-w-0">
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(title)}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-300 mt-1.5 leading-relaxed">${escapeHtml(message).replace(/\n/g, '<br>')}</p>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-slate-50/80 dark:bg-[#0F172A]/80 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5">
+          <button type="button" id="control-confirm-cancel" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10 transition cursor-pointer">
+            ${escapeHtml(cancelText)}
+          </button>
+          <button type="button" id="control-confirm-ok" class="px-5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${btnCls}">
+            ${escapeHtml(confirmText)}
+          </button>
+        </div>
+      </div>
+    `;
+
+    const cleanup = (result) => {
+      window._controlConfirmOpen = false;
+      document.removeEventListener('keydown', onKey);
+      overlay.remove();
+      resolve(result);
+    };
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); cleanup(false); }
+      else if (e.key === 'Enter') { e.preventDefault(); cleanup(true); }
+    };
+
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) cleanup(false);
+    });
+    document.body.appendChild(overlay);
+    overlay.querySelector('#control-confirm-cancel')?.addEventListener('click', () => cleanup(false));
+    overlay.querySelector('#control-confirm-ok')?.addEventListener('click', () => cleanup(true));
+    document.addEventListener('keydown', onKey);
+    setTimeout(() => overlay.querySelector('#control-confirm-ok')?.focus(), 20);
+  });
+};
+
+// ---------------- COMMAND PALETTE GLOBAL (CTRL + K / ⌘K) ----------------
+window._cmdkFlatItems = [];
+
+function normalizeCmdkText(str) {
+  return String(str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function buildCommandPaletteGroups(rawQuery) {
+  const q = normalizeCmdkText(rawQuery);
+  const currentUserRole = (state.currentUserRole || 'analista').toLowerCase();
+  const isOperacional = currentUserRole === 'operacional';
+
+  const groups = [];
+
+  // 1. Empresas (prioridade alta quando o usuário digita)
+  const companies = (state.companies || []).filter(c => {
+    if (!q) return true;
+    const hay = normalizeCmdkText(`${c.nome} ${c.cnpj} ${c.codigo} ${c.grupo} ${c.colaborador} ${c.regime}`);
+    return hay.includes(q);
+  }).slice(0, q ? 7 : 4);
+
+  if (companies.length > 0) {
+    groups.push({
+      title: 'Empresas',
+      items: companies.map(c => ({
+        icon: '🏢',
+        title: c.nome || 'Empresa sem nome',
+        subtitle: `Cód. ${c.codigo || '—'} • ${c.cnpj || '—'} • ${c.colaborador || '—'}`,
+        badge: c.regime || '',
+        action: () => {
+          window.closeCommandPalette();
+          if (typeof window.openCompanySummaryDrawer === 'function') {
+            window.openCompanySummaryDrawer(c.id);
+          } else {
+            switchTab('empresas');
+          }
+        }
+      }))
+    });
+  }
+
+  // 2. Módulos & Navegação
+  const navModules = [
+    { id: 'empresas',      icon: '🏢', title: 'Empresas',       subtitle: 'Cadastro e gestão completa de clientes', fiscal: false },
+    { id: 'dashboard',     icon: '📊', title: 'Dashboard',      subtitle: 'Visão geral de KPIs, gráficos e alertas', fiscal: false },
+    { id: 'tarefas',       icon: '✅', title: 'Tarefas',        subtitle: 'Quadro Kanban e lista de atividades', fiscal: false },
+    { id: 'calendario',    icon: '📅', title: 'Calendário',     subtitle: 'Agenda de vencimentos e compromissos', fiscal: false },
+    { id: 'fechamentos',   icon: '🗂️', title: 'Fechamento',     subtitle: 'Controle de fechamentos contábeis mensais', fiscal: true },
+    { id: 'piscofins',     icon: '🧾', title: 'PIS / COFINS',   subtitle: 'Apuração e envio de DARFs PIS/COFINS', fiscal: true },
+    { id: 'irpj_mensal',   icon: '🧮', title: 'LR Mensal',      subtitle: 'Apuração de Lucro Real Mensal', fiscal: true },
+    { id: 'irpj_trim',     icon: '🥧', title: 'LR Trimestral',  subtitle: 'Apuração e quotas de Lucro Real Trimestral', fiscal: true },
+    { id: 'ecd_ecf',       icon: '📘', title: 'ECD / ECF',      subtitle: 'Obrigações anuais SPED Contábil e Fiscal', fiscal: true },
+    { id: 'fechamento_ia', icon: '✨', title: 'Fechamento IA',  subtitle: 'Auditoria automatizada com Inteligência Artificial', fiscal: true },
+    { id: 'obsidian',      icon: '🧠', title: 'Obsidian',       subtitle: 'Segundo Cérebro de notas, pareceres e conexões', fiscal: false }
+  ].filter(m => !isOperacional || !m.fiscal);
+
+  const matchedModules = navModules.filter(m => {
+    if (!q) return true;
+    return normalizeCmdkText(`${m.title} ${m.subtitle} ${m.id}`).includes(q);
+  }).slice(0, q ? 6 : 5);
+
+  if (matchedModules.length > 0) {
+    groups.push({
+      title: 'Navegação & Módulos',
+      items: matchedModules.map(m => ({
+        icon: m.icon,
+        title: m.title,
+        subtitle: m.subtitle,
+        badge: state.activeTab === m.id ? 'Atual' : 'Ir',
+        action: () => {
+          window.closeCommandPalette();
+          switchTab(m.id);
+        }
+      }))
+    });
+  }
+
+  // 3. Notas no Obsidian
+  const obsidianNotes = ((state.obsidianState && state.obsidianState.notes) || []).filter(n => {
+    if (!q) return false; // mostra notas quando houver busca ou se tiver poucas empresas
+    const hay = normalizeCmdkText(`${n.titulo} ${n.empresaNome} ${(n.tags || []).join(' ')} ${n.conteudo}`);
+    return hay.includes(q);
+  }).slice(0, 4);
+
+  if (obsidianNotes.length > 0) {
+    groups.push({
+      title: 'Notas no Obsidian',
+      items: obsidianNotes.map(n => ({
+        icon: '🧠',
+        title: n.titulo || 'Nota sem título',
+        subtitle: `${n.empresaNome || 'Geral'}${(n.tags && n.tags.length) ? ' • #' + n.tags.join(' #') : ''}`,
+        badge: 'Nota',
+        action: () => {
+          window.closeCommandPalette();
+          if (typeof window.openCompanyObsidianNote === 'function') {
+            window.openCompanyObsidianNote(n.id);
+          } else {
+            state.obsidianState.selectedNoteId = n.id;
+            switchTab('obsidian');
+          }
+        }
+      }))
+    });
+  }
+
+  // 4. Ações Rápidas
+  const quickActions = [
+    {
+      icon: '➕',
+      title: 'Cadastrar Nova Empresa',
+      subtitle: 'Abrir formulário de novo cliente na base',
+      badge: 'Ação',
+      keywords: 'nova empresa cadastrar cliente criar',
+      action: () => {
+        window.closeCommandPalette();
+        if (typeof window.openCompanyModal === 'function') window.openCompanyModal('create');
+      }
+    },
+    {
+      icon: '📝',
+      title: 'Criar Nova Tarefa',
+      subtitle: 'Abrir modal de criação rápida de tarefa',
+      badge: 'Ação',
+      keywords: 'nova tarefa criar atividade lembrete',
+      action: () => {
+        window.closeCommandPalette();
+        if (typeof window.openNewTaskModal === 'function') {
+          window.openNewTaskModal('pendentes');
+        }
+      }
+    },
+    {
+      icon: '🧠',
+      title: 'Nova Nota no Obsidian',
+      subtitle: 'Criar anotação vinculada no Segundo Cérebro',
+      badge: 'Ação',
+      keywords: 'nova nota obsidian anotacao parecer',
+      action: () => {
+        window.closeCommandPalette();
+        switchTab('obsidian');
+        if (typeof window.criarNovaNotaObsidian === 'function') window.criarNovaNotaObsidian(null);
+      }
+    },
+    {
+      icon: getCurrentTheme().mode === 'dark' ? '☀️' : '🌙',
+      title: getCurrentTheme().mode === 'dark' ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro',
+      subtitle: 'Alternar aparência entre Light e Dark',
+      badge: 'Tema',
+      keywords: 'tema claro escuro dark light modo aparencia',
+      action: () => {
+        window.closeCommandPalette();
+        toggleThemeMode();
+      }
+    },
+    {
+      icon: '☁️',
+      title: 'Sincronizar com a Nuvem agora',
+      subtitle: 'Forçar atualização imediata com Supabase',
+      badge: 'Sync',
+      keywords: 'sincronizar nuvem supabase atualizar',
+      action: () => {
+        window.closeCommandPalette();
+        if (typeof window.syncWithSupabaseNow === 'function') {
+          window.syncWithSupabaseNow(true);
+          window.showToast('Sincronização com a nuvem iniciada.', 'info', 'Supabase');
+        }
+      }
+    },
+    {
+      icon: '💾',
+      title: 'Exportar Backup Completo (JSON)',
+      subtitle: 'Baixar cópia de segurança de toda a base',
+      badge: 'Backup',
+      keywords: 'backup json exportar baixar download',
+      action: () => {
+        window.closeCommandPalette();
+        if (typeof window.exportBackupJSON === 'function') window.exportBackupJSON();
+      }
+    }
+  ];
+
+  const matchedActions = quickActions.filter(a => {
+    if (!q) return true;
+    return normalizeCmdkText(`${a.title} ${a.subtitle} ${a.keywords}`).includes(q);
+  }).slice(0, q ? 5 : 4);
+
+  if (matchedActions.length > 0) {
+    groups.push({
+      title: 'Ações Rápidas',
+      items: matchedActions
+    });
+  }
+
+  return groups;
+}
+
+function renderCommandPaletteResultsHtml() {
+  const query = (state.commandPalette && state.commandPalette.query) || '';
+  const groups = buildCommandPaletteGroups(query);
+  window._cmdkFlatItems = [];
+
+  if (groups.length === 0) {
+    return `
+      <div class="py-12 px-6 text-center">
+        <div class="text-3xl mb-2">🔍</div>
+        <div class="text-sm font-bold text-slate-700 dark:text-slate-200">Nenhum resultado para "${escapeHtml(query)}"</div>
+        <div class="text-xs text-slate-400 mt-1">Tente buscar pelo nome da empresa, CNPJ, código, módulo ou ação rápida.</div>
+      </div>
+    `;
+  }
+
+  let flatIdx = 0;
+  const html = groups.map(group => {
+    const itemsHtml = group.items.map(item => {
+      const idx = flatIdx++;
+      window._cmdkFlatItems.push(item);
+      const isSelected = idx === (state.commandPalette.selectedIndex || 0);
+      return `
+        <div
+          data-cmdk-index="${idx}"
+          onclick="window.executeCommandPaletteItem(${idx})"
+          onmouseenter="window.hoverCommandPaletteItem(${idx})"
+          class="cmdk-item ${isSelected ? 'is-selected' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/5'}"
+        >
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200/70 dark:border-slate-700/70 flex items-center justify-center text-sm shrink-0">
+              ${item.icon}
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate ${isSelected ? 'text-blue-700 dark:text-white' : 'text-slate-800 dark:text-slate-100'}">${escapeHtml(item.title)}</div>
+              <div class="text-[11px] text-slate-400 dark:text-slate-400 truncate mt-0.5">${escapeHtml(item.subtitle)}</div>
+            </div>
+          </div>
+          ${item.badge ? `
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0 ${isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/70'}">
+              ${escapeHtml(item.badge)}
+            </span>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="px-2 py-1.5">
+        <div class="px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
+          ${escapeHtml(group.title)}
+        </div>
+        <div class="space-y-0.5">${itemsHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  return html;
+}
+
+window.openCommandPalette = function() {
+  if (!state.user) return;
+  state.commandPalette = { isOpen: true, query: '', selectedIndex: 0 };
+
+  let overlay = document.getElementById('command-palette-overlay');
+  if (overlay) overlay.remove();
+
+  overlay = document.createElement('div');
+  overlay.id = 'command-palette-overlay';
+  overlay.innerHTML = `
+    <div id="command-palette-card" onclick="event.stopPropagation()">
+      <!-- Input de Busca -->
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200/80 dark:border-slate-800">
+        <svg class="w-5 h-5 text-[#3C50E0] dark:text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="cmdk-search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="Buscar empresas, CNPJ, módulos, notas no Obsidian ou ações..."
+          class="flex-1 bg-transparent border-0 outline-none text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:shadow-none"
+          style="box-shadow: none !important;"
+        />
+        <button
+          type="button"
+          onclick="window.closeCommandPalette()"
+          class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200/80 dark:border-slate-700 cursor-pointer no-btn-lift"
+        >
+          ESC
+        </button>
+      </div>
+
+      <!-- Resultados -->
+      <div id="cmdk-results-list" class="max-h-[56vh] overflow-y-auto py-1.5">
+        ${renderCommandPaletteResultsHtml()}
+      </div>
+
+      <!-- Rodapé com Dicas de Teclado -->
+      <div class="px-4 py-2.5 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0B1120]/70 flex items-center justify-between text-[11px] text-slate-400">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">↑↓</kbd> Navegar</span>
+          <span class="inline-flex items-center gap-1"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Enter</kbd> Abrir</span>
+          <span class="inline-flex items-center gap-1"><kbd class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono text-[10px]">Esc</kbd> Fechar</span>
+        </div>
+        <span class="hidden sm:inline font-semibold text-slate-400 dark:text-slate-500">Control Command Palette</span>
+      </div>
+    </div>
+  `;
+
+  overlay.addEventListener('click', () => window.closeCommandPalette());
+  document.body.appendChild(overlay);
+
+  const input = document.getElementById('cmdk-search-input');
+  if (input) {
+    input.addEventListener('input', (e) => {
+      state.commandPalette.query = e.target.value;
+      state.commandPalette.selectedIndex = 0;
+      const list = document.getElementById('cmdk-results-list');
+      if (list) list.innerHTML = renderCommandPaletteResultsHtml();
+    });
+    setTimeout(() => input.focus(), 20);
+  }
+};
+
+window.closeCommandPalette = function() {
+  if (state.commandPalette) {
+    state.commandPalette.isOpen = false;
+    state.commandPalette.query = '';
+    state.commandPalette.selectedIndex = 0;
+  }
+  const overlay = document.getElementById('command-palette-overlay');
+  if (overlay) overlay.remove();
+};
+
+window.hoverCommandPaletteItem = function(idx) {
+  if (!state.commandPalette) return;
+  if (state.commandPalette.selectedIndex === idx) return;
+  state.commandPalette.selectedIndex = idx;
+  const list = document.getElementById('cmdk-results-list');
+  if (!list) return;
+  list.querySelectorAll('[data-cmdk-index]').forEach(el => {
+    const i = Number(el.getAttribute('data-cmdk-index'));
+    el.classList.toggle('is-selected', i === idx);
+  });
+};
+
+window.executeCommandPaletteItem = function(idx) {
+  const item = window._cmdkFlatItems && window._cmdkFlatItems[idx];
+  if (item && typeof item.action === 'function') {
+    item.action();
+  }
+};
+
+// Listener global para Ctrl+K / Cmd+K e navegação por teclado dentro da Command Palette
+if (!window._controlCmdkListenerAttached) {
+  window._controlCmdkListenerAttached = true;
+  document.addEventListener('keydown', (e) => {
+    // Atalho global Ctrl+K ou Cmd+K
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      if (!state.user) return;
+      e.preventDefault();
+      if (state.commandPalette && state.commandPalette.isOpen) {
+        window.closeCommandPalette();
+      } else {
+        window.openCommandPalette();
+      }
+      return;
+    }
+
+    // Navegação por teclado quando a Command Palette estiver aberta
+    if (state.commandPalette && state.commandPalette.isOpen) {
+      const total = (window._cmdkFlatItems || []).length;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        window.closeCommandPalette();
+      } else if (e.key === 'ArrowDown' && total > 0) {
+        e.preventDefault();
+        state.commandPalette.selectedIndex = (state.commandPalette.selectedIndex + 1) % total;
+        const list = document.getElementById('cmdk-results-list');
+        if (list) {
+          list.innerHTML = renderCommandPaletteResultsHtml();
+          const activeEl = list.querySelector(`[data-cmdk-index="${state.commandPalette.selectedIndex}"]`);
+          if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'ArrowUp' && total > 0) {
+        e.preventDefault();
+        state.commandPalette.selectedIndex = (state.commandPalette.selectedIndex - 1 + total) % total;
+        const list = document.getElementById('cmdk-results-list');
+        if (list) {
+          list.innerHTML = renderCommandPaletteResultsHtml();
+          const activeEl = list.querySelector(`[data-cmdk-index="${state.commandPalette.selectedIndex}"]`);
+          if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+        }
+      } else if (e.key === 'Enter' && total > 0) {
+        e.preventDefault();
+        window.executeCommandPaletteItem(state.commandPalette.selectedIndex || 0);
+      }
+    }
+  });
+}
+
 // Registra competências que já comemoraram para não disparar confete repetitivo a cada reload
 window._competenciasCelebradas = window._competenciasCelebradas || {};
 
@@ -4967,35 +5715,82 @@ function render() {
   const visibleTestesNavTabs = isOperacional ? [] : testesNavTabs;
   const visibleNavTabs = [...visibleMainNavTabs, ...visibleTestesNavTabs];
 
+  const breadcrumbMap = {
+    dashboard:     { section: 'Controle',        label: 'Dashboard' },
+    empresas:      { section: 'Cadastro',        label: 'Empresas' },
+    tarefas:       { section: 'Controle',        label: 'Tarefas' },
+    calendario:    { section: 'Controle',        label: 'Calendário' },
+    fechamentos:   { section: 'Operacional',     label: 'Fechamento' },
+    piscofins:     { section: 'Operacional',     label: 'PIS / COFINS' },
+    irpj_mensal:   { section: 'Operacional',     label: 'LR Mensal' },
+    irpj_trim:     { section: 'Operacional',     label: 'LR Trimestral' },
+    ecd_ecf:       { section: 'Operacional',     label: 'ECD / ECF' },
+    fechamento_ia: { section: 'Laboratório',     label: 'Fechamento IA' },
+    obsidian:      { section: 'Segundo Cérebro', label: 'Obsidian' },
+    profile:       { section: 'Conta',           label: 'Meu Perfil' }
+  };
+  const activeCrumb = breadcrumbMap[state.activeTab] || { section: 'Control', label: 'Painel' };
+
   root.innerHTML = `
     <div class="min-h-screen flex flex-col text-gray-800 dark:text-gray-100" style="background-color: var(--bg-main);">
       
       <!-- =================================================================================== -->
-      <!-- CABEÇALHO SUPERIOR FIXO (HEADER COM FUNDO BRANCO FIXO #FFFFFF) -->
-      <!-- A logo agora fica unificada 100% dentro da sidebar lateral esquerda                -->
+      <!-- CABEÇALHO SUPERIOR FIXO GLASSMORPHISM (ADAPTATIVO LIGHT & DARK + BREADCRUMB + CTRL K) -->
       <!-- =================================================================================== -->
-      <header class="sticky top-0 z-40 w-full bg-white border-b border-gray-200/90 shadow-xs px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 select-none">
+      <header class="panze-topbar sticky top-0 z-40 w-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3 sm:gap-4 select-none">
         
-        <!-- LADO ESQUERDO: Título ou identificador sutil da aplicação na barra superior -->
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-black tracking-wider text-gray-500 uppercase">Sistema Contábil</span>
+        <!-- LADO ESQUERDO: Breadcrumb Dinâmico Estilo Linear -->
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-slate-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F97316]"></span>
+            ${escapeHtml(activeCrumb.section)}
+          </span>
+          <span class="hidden sm:inline text-slate-300 dark:text-slate-600 text-xs font-light">/</span>
+          <span class="text-xs sm:text-[13px] font-extrabold tracking-tight text-slate-800 dark:text-white truncate">
+            ${escapeHtml(activeCrumb.label)}
+          </span>
         </div>
 
-        <!-- CENTRO: Limpo e Desimpedido -->
-        <div class="flex-1"></div>
+        <!-- CENTRO: Barra de Busca Global Clicável (Command Palette Ctrl + K) -->
+        <div class="flex-1 flex justify-center max-w-md mx-auto">
+          <button
+            type="button"
+            id="topbar-cmdk-trigger"
+            onclick="window.openCommandPalette()"
+            class="no-btn-lift w-full max-w-[360px] flex items-center justify-between gap-2.5 px-3.5 py-1.5 rounded-xl bg-slate-100/85 hover:bg-slate-200/75 dark:bg-slate-800/70 dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/70 text-slate-500 dark:text-slate-400 text-xs transition cursor-pointer group"
+            title="Busca Rápida Global (Ctrl + K)"
+          >
+            <span class="flex items-center gap-2 min-w-0">
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#3C50E0] dark:group-hover:text-blue-400 transition shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span class="truncate text-[11.5px] font-medium">Buscar empresas, módulos ou ações...</span>
+            </span>
+            <kbd class="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-700 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 shadow-2xs shrink-0">
+              Ctrl K
+            </kbd>
+          </button>
+        </div>
 
-        <!-- LADO DIREITO: Utilitários e Ações (Contraste escuro garantido sobre fundo branco) -->
-        <div class="flex items-center gap-2.5 shrink-0">
+        <!-- LADO DIREITO: Sync Status + Utilitários e Ações (100% Adaptativo Light & Dark) -->
+        <div class="flex items-center gap-2 shrink-0">
           
+          <!-- 0. Indicador Sutil de Sincronização em Nuvem -->
+          <div id="sync-indicator" onclick="window.syncWithSupabaseNow(true)" title="Clique para sincronizar com a nuvem" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/70 cursor-pointer hover:border-blue-400/50 transition select-none">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span class="hidden lg:inline font-semibold">Nuvem Ativa</span>
+          </div>
+
           <!-- 1. Ícone Alternância de Tema (Sol / Lua) -->
           <button
             id="toggle-theme-btn"
             onclick="toggleThemeMode()"
-            class="w-8 h-8 rounded-lg bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-600 hover:text-gray-900 flex items-center justify-center transition cursor-pointer"
+            class="w-8 h-8 rounded-lg bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer"
             title="Alternar Modo Claro / Escuro"
           >
             ${getCurrentTheme().mode === 'dark' ? `
-              <svg class="w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="5"></circle>
                 <line x1="12" y1="1" x2="12" y2="3"></line>
                 <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -5007,7 +5802,7 @@ function render() {
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
               </svg>
             ` : `
-              <svg class="w-4 h-4 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-4 h-4 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
               </svg>
             `}
@@ -5017,28 +5812,28 @@ function render() {
           <div class="relative">
             <button
               id="toggle-notif-btn"
-              class="w-8 h-8 rounded-lg bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-600 hover:text-gray-900 relative flex items-center justify-center transition cursor-pointer"
+              class="w-8 h-8 rounded-lg bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700/70 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white relative flex items-center justify-center transition cursor-pointer"
               title="Central de Alertas"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                 <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
               </svg>
-              <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-[#F97316] rounded-full"></span>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-[#F97316] rounded-full ring-2 ring-white dark:ring-slate-900"></span>
             </button>
 
             ${state.isNotificationOpen ? `
-              <div class="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl bg-white border border-gray-200 shadow-xl p-4 z-50 animate-fadeIn text-gray-800">
-                <div class="flex items-center justify-between pb-2.5 border-b border-gray-100">
-                  <h4 class="font-bold text-xs uppercase tracking-wider text-gray-900">Central de Alertas</h4>
-                  <span class="text-[11px] text-gray-500 font-semibold">2 alertas ativos</span>
+              <div class="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white/95 dark:bg-[#141D2F]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-2xl p-4 z-50 animate-fadeIn text-slate-800 dark:text-slate-100">
+                <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                  <h4 class="font-bold text-xs uppercase tracking-wider text-slate-900 dark:text-white">Central de Alertas</h4>
+                  <span class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">2 alertas ativos</span>
                 </div>
                 <div class="mt-3 space-y-2.5 max-h-72 overflow-y-auto">
-                  <div class="p-3 rounded-lg text-xs border bg-amber-50 border-amber-200 text-amber-900">
+                  <div class="p-3 rounded-xl text-xs border bg-amber-50 dark:bg-amber-500/12 border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200">
                     <div class="font-bold mb-1">⚠️ Prazo Tributário: Dias Úteis (Antecipação p/ Sexta)</div>
                     <div>DARFs federais que caem em sábado ou domingo devem ser recolhidos na sexta-feira anterior útil. Limite do dia 25 neste mês: <strong>Dia ${getAdjustedTaxDueDate(25).adjustedDay}</strong>.</div>
                   </div>
-                  <div class="p-3 rounded-lg text-xs border bg-blue-50 border-blue-200 text-blue-900">
+                  <div class="p-3 rounded-xl text-xs border bg-blue-50 dark:bg-blue-500/12 border-blue-200 dark:border-blue-500/30 text-blue-900 dark:text-blue-200">
                     <div class="font-bold mb-1">ℹ️ Fechamento Mensal</div>
                     <div>Competência ideal de trabalho: Mês anterior (08/2026).</div>
                   </div>
@@ -5047,74 +5842,72 @@ function render() {
             ` : ''}
           </div>
 
-
-
-          <!-- 3. Botão "Backups" com Dropdown Limpo e de Alto Contraste -->
+          <!-- 3. Botão "Backups" com Dropdown Glassmorphism Adaptativo -->
           <div class="relative">
             <button
               id="backup-menu-btn"
-              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-50 hover:bg-gray-100 border border-gray-200 text-gray-800 text-xs font-semibold transition cursor-pointer"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700/70 text-slate-700 dark:text-slate-200 text-xs font-semibold transition cursor-pointer"
             >
-              <svg class="w-3.5 h-3.5 text-gray-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
                 <polyline points="17 21 17 13 7 13 7 21"></polyline>
                 <polyline points="7 3 7 8 15 8"></polyline>
               </svg>
-              <span>Backups</span>
+              <span class="hidden sm:inline">Backups</span>
             </button>
 
-            <div id="backup-dropdown" class="hidden absolute right-0 mt-2 w-64 rounded-xl bg-white border border-gray-200 shadow-2xl p-2 z-50 text-gray-900">
-              <div class="px-3 py-2 border-b border-gray-100 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+            <div id="backup-dropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white/95 dark:bg-[#141D2F]/95 border border-slate-200/90 dark:border-slate-700/80 shadow-2xl p-2 z-50 text-slate-900 dark:text-slate-100">
+              <div class="px-3 py-2 border-b border-slate-100 dark:border-slate-800 text-[10.5px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                 Backup e Arquivos Locais
               </div>
 
-              <button id="btn-export-backup-json" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-gray-800 hover:bg-gray-50 hover:text-blue-600 transition flex items-center gap-2.5 cursor-pointer">
+              <button id="btn-export-backup-json" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-2.5 cursor-pointer">
                 <span class="text-base">💾</span>
                 <div>
-                  <div class="font-bold text-gray-900">Salvar Backup (JSON)</div>
-                  <div class="text-[10px] text-gray-500 font-normal">Arquivo com todas empresas e status</div>
+                  <div class="font-bold">Salvar Backup (JSON)</div>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Arquivo com todas empresas e status</div>
                 </div>
               </button>
 
-              <button id="btn-export-backup-csv" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-gray-800 hover:bg-gray-50 hover:text-blue-600 transition flex items-center gap-2.5 cursor-pointer">
+              <button id="btn-export-backup-csv" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-2.5 cursor-pointer">
                 <span class="text-base">📊</span>
                 <div>
-                  <div class="font-bold text-gray-900">Exportar Empresas (Excel)</div>
-                  <div class="text-[10px] text-gray-500 font-normal">Planilha oficial formatada</div>
+                  <div class="font-bold">Exportar Empresas (Excel)</div>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Planilha oficial formatada</div>
                 </div>
               </button>
 
-              <div class="my-1 border-t border-gray-100"></div>
+              <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
 
-              <label class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-semibold text-gray-800 hover:bg-gray-50 hover:text-blue-600 transition flex items-center gap-2.5 cursor-pointer">
+              <label class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/5 hover:text-blue-600 dark:hover:text-blue-400 transition flex items-center gap-2.5 cursor-pointer">
                 <span class="text-base">📥</span>
                 <div>
-                  <div class="font-bold text-gray-900">Importar Arquivo de Backup</div>
-                  <div class="text-[10px] text-gray-500 font-normal">Carregar arquivo .json ou planilha</div>
+                  <div class="font-bold">Importar Arquivo de Backup</div>
+                  <div class="text-[10px] text-slate-500 dark:text-slate-400 font-normal">Carregar arquivo .json ou planilha</div>
                 </div>
                 <input type="file" id="universal-sync-file-input" accept=".json, .xlsx, .xls, .csv" class="hidden" />
               </label>
             </div>
           </div>
 
-          <!-- 4. Divisor Vertical e Perfil do Usuário Logado (Avatar e Nome) -->
-          <div class="h-6 w-px bg-gray-200 mx-1"></div>
+          <!-- 4. Divisor Vertical e Perfil do Usuário Logado -->
+          <div class="h-5 w-px bg-slate-200 dark:bg-slate-700/80 mx-0.5"></div>
 
           <div class="relative">
             <button
               id="user-profile-menu-btn"
               onclick="toggleUserMenu(event)"
-              class="flex items-center gap-2 p-1 rounded-lg hover:bg-gray-100 transition cursor-pointer select-none"
+              class="flex items-center gap-2 p-1 rounded-xl hover:bg-slate-100/90 dark:hover:bg-slate-800/80 transition cursor-pointer select-none"
             >
-              <div class="w-8 h-8 rounded-full bg-[#3C50E0] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs ring-2 ring-[#3C50E0]/20">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#637EF9] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs ring-2 ring-[#3C50E0]/20">
                 ${(state.userProfile?.firstName ? state.userProfile.firstName.charAt(0) : (state.user ? state.user.charAt(0) : 'U')).toUpperCase()}
               </div>
               <div class="hidden sm:block text-left leading-tight pr-1">
-                <span class="block text-xs font-bold text-gray-800">
+                <span class="block text-xs font-bold text-slate-800 dark:text-slate-100">
                   ${state.userProfile?.firstName ? `${state.userProfile.firstName} ${state.userProfile.lastName || ''}` : state.user}
                 </span>
               </div>
-              <svg class="w-3.5 h-3.5 text-gray-400 transition-transform duration-200 ${state.isUserMenuOpen ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${state.isUserMenuOpen ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
             </button>
@@ -5122,19 +5915,19 @@ function render() {
             ${state.isUserMenuOpen ? `
               <div
                 id="user-profile-dropdown"
-                class="absolute right-0 mt-2 w-72 rounded-xl bg-white border border-gray-200 shadow-xl py-2 z-50 animate-fadeIn text-gray-800"
+                class="absolute right-0 mt-2 w-72 rounded-2xl bg-white/95 dark:bg-[#141D2F]/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-700/80 shadow-2xl py-2 z-50 animate-fadeIn text-slate-800 dark:text-slate-100"
                 onclick="event.stopPropagation()"
               >
                 <!-- Cabeçalho do Perfil -->
-                <div class="px-4 py-3 border-b border-gray-100 flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full bg-[#3C50E0] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
+                <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#637EF9] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
                     ${(state.userProfile?.firstName ? state.userProfile.firstName.charAt(0) : 'U').toUpperCase()}
                   </div>
                   <div class="min-w-0 flex-1">
-                    <div class="font-bold text-xs text-gray-900 truncate">
+                    <div class="font-bold text-xs text-slate-900 dark:text-white truncate">
                       ${state.userProfile?.firstName ? `${state.userProfile.firstName} ${state.userProfile.lastName || ''}` : state.user}
                     </div>
-                    <div class="text-[11px] text-gray-500 truncate">
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                       ${state.userProfile?.email || 'contato@controlcontabilidade.com.br'}
                     </div>
                   </div>
@@ -5144,9 +5937,9 @@ function render() {
                 <div class="py-1 text-xs">
                   <button
                     onclick="navigateToProfileTab()"
-                    class="w-full text-left px-4 py-2.5 text-gray-700 hover:bg-gray-50 flex items-center gap-2.5 transition"
+                    class="w-full text-left px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/5 flex items-center gap-2.5 transition"
                   >
-                    <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
                       <circle cx="12" cy="7" r="4"></circle>
                     </svg>
@@ -5155,9 +5948,9 @@ function render() {
 
                   <button
                     onclick="openSupportModal()"
-                    class="w-full text-left px-4 py-2.5 text-gray-700 hover:bg-gray-50 flex items-center gap-2.5 transition"
+                    class="w-full text-left px-4 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-100/80 dark:hover:bg-white/5 flex items-center gap-2.5 transition"
                   >
-                    <svg class="w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-4 h-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="12" cy="12" r="10"></circle>
                       <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                       <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -5165,13 +5958,13 @@ function render() {
                     <span>Suporte & Manuais</span>
                   </button>
 
-                  <div class="my-1 border-t border-gray-100"></div>
+                  <div class="my-1 border-t border-slate-100 dark:border-slate-800"></div>
 
                   <button
                     onclick="handleAppLogout()"
-                    class="w-full text-left px-4 py-2.5 text-rose-600 hover:bg-rose-50 flex items-center gap-2.5 transition font-semibold"
+                    class="w-full text-left px-4 py-2.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 flex items-center gap-2.5 transition font-semibold"
                   >
-                    <svg class="w-4 h-4 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-4 h-4 text-rose-600 dark:text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
                       <polyline points="16 17 21 12 16 7"></polyline>
                       <line x1="21" y1="12" x2="9" y2="12"></line>
@@ -5285,7 +6078,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'dashboard' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'dashboard' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'dashboard' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Dashboard</span>' : ''}
                     </div>
@@ -5300,7 +6093,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'tarefas' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'tarefas' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'tarefas' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
                       ${!state.sidebarCollapsed ? `
                         <span class="truncate">Tarefas</span>
@@ -5318,7 +6111,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'calendario' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'calendario' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'calendario' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Calendário</span>' : ''}
                     </div>
@@ -5344,7 +6137,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'fechamentos' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'fechamentos' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'fechamentos' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Fechamento</span>' : ''}
                     </div>
@@ -5359,7 +6152,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'piscofins' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'piscofins' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'piscofins' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">PIS / COFINS</span>' : ''}
                     </div>
@@ -5374,7 +6167,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'irpj_mensal' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'irpj_mensal' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'irpj_mensal' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">LR Mensal</span>' : ''}
                     </div>
@@ -5389,7 +6182,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'irpj_trim' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'irpj_trim' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'irpj_trim' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">LR Trimestral</span>' : ''}
                     </div>
@@ -5404,7 +6197,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'ecd_ecf' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'ecd_ecf' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'ecd_ecf' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">ECD / ECF</span>' : ''}
                     </div>
@@ -5431,7 +6224,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'fechamento_ia' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'fechamento_ia' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'fechamento_ia' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0 text-[#3C50E0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg>
                       ${!state.sidebarCollapsed ? `
                         <span class="truncate">Fechamento IA</span>
@@ -5450,7 +6243,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'obsidian' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'obsidian' && !state.sidebarCollapsed ? '<span class="absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'obsidian' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
                       <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 2a10 10 0 0 1 10 10h-10V2z"></path><path d="M12 12 2.5 7.5"></path><path d="m12 12 9.5-4.5"></path><path d="m12 12-5 9.5"></path><path d="m12 12 5 9.5"></path></svg>
                       ${!state.sidebarCollapsed ? `
                         <span class="truncate">Obsidian</span>
@@ -5499,7 +6292,7 @@ function render() {
         </aside>
 
         <!-- ÁREA PRINCIPAL DE CONTEÚDO (LOGO ABAIXO DO CABEÇALHO FIXO) -->
-        <div class="flex-1 flex flex-col min-w-0 min-h-[calc(100vh-57px)] bg-[#F1F5F9] dark:bg-[#1A222C]">
+        <div class="flex-1 flex flex-col min-w-0 min-h-[calc(100vh-57px)]" style="background-color: var(--bg-main);">
         
         <!-- NAVEGAÇÃO MOBILE (Para telas pequenas) -->
         <div class="md:hidden bg-white dark:bg-[#12131F] px-4 py-2 border-b border-gray-200 dark:border-gray-800 flex items-center gap-2 overflow-x-auto">
@@ -6333,33 +7126,60 @@ function renderObsidianTab(companies) {
   });
   const todasTags = Object.keys(tagCounts).sort();
 
-  // 2. Extrair empresas que possuem notas
+  // 2. Extrair empresas que possuem notas e contagens auxiliares
   const empresasComNotas = {};
+  let semEmpresaCount = 0;
+  let semTagCount = 0;
   notes.forEach(n => {
     if (n.empresaId) {
       empresasComNotas[n.empresaId] = (empresasComNotas[n.empresaId] || 0) + 1;
+    } else {
+      semEmpresaCount++;
+    }
+    if (!n.tags || n.tags.length === 0) {
+      semTagCount++;
     }
   });
 
-  // 3. Filtragem das notas
+  const normalizeObsidianStr = (str) => (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const normalizedSearch = normalizeObsidianStr(search);
+
+  // 3. Filtragem das notas (por Empresa, por Tema e por Busca textual)
   const notasFiltradas = notes.filter(n => {
-    if (selectedTag !== 'todas' && !(n.tags || []).some(t => t.toLowerCase() === selectedTag)) return false;
-    if (selectedComp !== 'todas' && String(n.empresaId) !== String(selectedComp)) return false;
-    if (search) {
-      const matchTitulo = (n.titulo || '').toLowerCase().includes(search);
-      const matchConteudo = (n.conteudo || '').toLowerCase().includes(search);
-      const matchEmpresa = (n.empresaNome || '').toLowerCase().includes(search);
-      const matchTags = (n.tags || []).some(t => t.toLowerCase().includes(search));
+    if (selectedTag === 'sem_tag') {
+      if (n.tags && n.tags.length > 0) return false;
+    } else if (selectedTag !== 'todas') {
+      if (!(n.tags || []).some(t => t.toLowerCase().trim() === selectedTag.toLowerCase().trim())) return false;
+    }
+
+    if (selectedComp === 'geral') {
+      if (n.empresaId) return false;
+    } else if (selectedComp !== 'todas') {
+      if (String(n.empresaId) !== String(selectedComp)) return false;
+    }
+
+    if (normalizedSearch) {
+      const matchTitulo = normalizeObsidianStr(n.titulo).includes(normalizedSearch);
+      const matchConteudo = normalizeObsidianStr(n.conteudo).includes(normalizedSearch);
+      const matchEmpresa = normalizeObsidianStr(n.empresaNome).includes(normalizedSearch);
+      const matchTags = (n.tags || []).some(t => normalizeObsidianStr(t).includes(normalizedSearch));
       if (!matchTitulo && !matchConteudo && !matchEmpresa && !matchTags) return false;
     }
     return true;
   });
 
-  // Nota atualmente selecionada para leitura/edição
-  if (!oState.selectedNoteId && notasFiltradas.length > 0) {
-    oState.selectedNoteId = notasFiltradas[0].id;
+  const activeFiltersCount = [
+    selectedComp !== 'todas',
+    selectedTag !== 'todas'
+  ].filter(Boolean).length;
+  const isFilterPanelOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.obsidian);
+  const sortedCompaniesForFilter = (companies || []).slice().sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+
+  // Nota atualmente selecionada para leitura/edição (sincronizada com o resultado filtrado)
+  const activeNote = notasFiltradas.find(n => n.id === oState.selectedNoteId) || notasFiltradas[0] || null;
+  if (activeNote && oState.selectedNoteId !== activeNote.id && !oState.isEditing) {
+    oState.selectedNoteId = activeNote.id;
   }
-  const activeNote = notes.find(n => n.id === oState.selectedNoteId) || notasFiltradas[0] || null;
 
   // 4. Encontrar Conexões Cruzadas da nota ativa (Outras empresas com a mesma tag)
   const conexoesCruzadas = [];
@@ -6387,10 +7207,14 @@ function renderObsidianTab(companies) {
     }
   }, 60);
 
+  const selectedCompanyObj = (selectedComp !== 'todas' && selectedComp !== 'geral')
+    ? companies.find(c => String(c.id) === String(selectedComp))
+    : null;
+
   return `
     <div class="space-y-5 animate-fadeIn pb-12">
       
-      <!-- TOPO: TÍTULO, SUBTÍTULO E AÇÃO DE CRIAR NOTA -->
+      <!-- TOPO: TÍTULO, SUBTÍTULO, FILTROS E AÇÃO DE CRIAR NOTA -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-gray-200/80 dark:border-gray-800">
         <div>
           <div class="flex items-center gap-2.5">
@@ -6409,7 +7233,31 @@ function renderObsidianTab(companies) {
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Botão de Filtros (Empresa e Tema) -->
+          <button
+            type="button"
+            onclick="window.toggleFilterPanel('obsidian')"
+            class="px-3.5 py-2 rounded-xl font-bold text-xs transition flex items-center gap-2 border shadow-xs cursor-pointer ${
+              isFilterPanelOpen || activeFiltersCount > 0
+                ? 'bg-purple-600/15 border-purple-500/50 text-purple-600 dark:text-purple-300'
+                : 'bg-white dark:bg-[#151D2A] border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-300 hover:border-purple-500'
+            }"
+            title="Filtrar notas por Empresa e por Tema"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span>Filtros</span>
+            ${activeFiltersCount > 0 ? `
+              <span class="w-4 h-4 rounded-full bg-purple-600 text-white font-black text-[10px] flex items-center justify-center leading-none">
+                ${activeFiltersCount}
+              </span>
+            ` : `
+              <span class="text-[10px] text-gray-400 font-mono">${isFilterPanelOpen ? '▲' : '▼'}</span>
+            `}
+          </button>
+
           <button
             onclick="state.obsidianState.viewGraph = !state.obsidianState.viewGraph; render();"
             class="px-3.5 py-2 rounded-xl text-xs font-bold border ${oState.viewGraph ? 'border-purple-500 bg-purple-500 text-white font-black' : 'border-gray-200 dark:border-gray-800 bg-white dark:bg-[#151D2A] text-gray-600 dark:text-gray-300'} hover:border-purple-500 transition flex items-center gap-1.5 cursor-pointer shadow-xs"
@@ -6427,6 +7275,124 @@ function renderObsidianTab(companies) {
           </button>
         </div>
       </div>
+
+      <!-- PAINEL RETRÁTIL DE FILTROS DO OBSIDIAN (POR EMPRESA E POR TEMA) -->
+      ${isFilterPanelOpen ? `
+        <div class="bg-white dark:bg-[#151D2A] border border-purple-500/25 border-l-4 border-l-purple-500 rounded-2xl p-4 shadow-sm space-y-3 animate-fadeIn">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-gray-100 dark:border-gray-800/80">
+            <div class="flex items-center gap-2 text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">
+              <span class="text-purple-500">🔍</span>
+              <span>Filtrar Notas por Empresa e Tema</span>
+              ${activeFiltersCount > 0 ? `
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-500/15 text-purple-600 dark:text-purple-300">
+                  ${activeFiltersCount} ativo(s)
+                </span>
+              ` : ''}
+            </div>
+            <div class="flex items-center gap-3">
+              ${activeFiltersCount > 0 || search ? `
+                <button
+                  type="button"
+                  onclick="state.obsidianState.selectedCompanyFilter = 'todas'; state.obsidianState.selectedTagFilter = 'todas'; state.obsidianState.searchQuery = ''; render();"
+                  class="text-xs text-purple-600 dark:text-purple-400 hover:underline font-bold cursor-pointer"
+                >
+                  Limpar Filtros
+                </button>
+              ` : ''}
+              <button
+                type="button"
+                onclick="window.toggleFilterPanel('obsidian')"
+                class="text-gray-400 hover:text-gray-600 dark:hover:text-white text-xs cursor-pointer"
+                title="Recolher painel de filtros"
+              >
+                ✕ Fechar
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Filtro por Empresa -->
+            <div>
+              <label class="block text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1">
+                🏢 Filtrar por Empresa
+              </label>
+              <select
+                onchange="state.obsidianState.selectedCompanyFilter = this.value; render();"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500/40 cursor-pointer"
+              >
+                <option value="todas" ${selectedComp === 'todas' ? 'selected' : ''}>Todas as Empresas (${notes.length})</option>
+                <option value="geral" ${selectedComp === 'geral' ? 'selected' : ''}>Sem empresa vinculada / Geral (${semEmpresaCount})</option>
+                ${sortedCompaniesForFilter.map(c => {
+                  const qtd = empresasComNotas[c.id] || 0;
+                  return `<option value="${c.id}" ${String(selectedComp) === String(c.id) ? 'selected' : ''}>${c.codigo ? c.codigo + ' - ' : ''}${escapeHtml(c.nome)}${qtd > 0 ? ` (${qtd} nota${qtd > 1 ? 's' : ''})` : ''}</option>`;
+                }).join('')}
+              </select>
+            </div>
+
+            <!-- Filtro por Tema / Tag -->
+            <div>
+              <label class="block text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1">
+                🏷️ Filtrar por Tema / Assunto
+              </label>
+              <select
+                onchange="state.obsidianState.selectedTagFilter = this.value; render();"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-purple-500/40 cursor-pointer"
+              >
+                <option value="todas" ${selectedTag === 'todas' ? 'selected' : ''}>Todos os Temas (${notes.length})</option>
+                <option value="sem_tag" ${selectedTag === 'sem_tag' ? 'selected' : ''}>Sem tema definido (${semTagCount})</option>
+                ${todasTags.map(tag => `
+                  <option value="${escapeHtml(tag)}" ${selectedTag === tag ? 'selected' : ''}>#${escapeHtml(tag)} (${tagCounts[tag] || 0})</option>
+                `).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-gray-400">
+            <span>
+              Exibindo <strong class="text-gray-800 dark:text-white">${notasFiltradas.length}</strong> de <strong class="text-gray-800 dark:text-white">${notes.length}</strong> nota(s)
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${selectedComp !== 'todas' ? `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-bold text-[10.5px]">
+                  🏢 ${selectedComp === 'geral' ? 'Sem empresa (Geral)' : escapeHtml(selectedCompanyObj ? selectedCompanyObj.nome : selectedComp)}
+                  <button type="button" onclick="state.obsidianState.selectedCompanyFilter = 'todas'; render();" class="hover:text-rose-500 cursor-pointer">✕</button>
+                </span>
+              ` : ''}
+              ${selectedTag !== 'todas' ? `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 font-bold font-mono text-[10.5px]">
+                  🏷️ ${selectedTag === 'sem_tag' ? 'Sem tema' : '#' + escapeHtml(selectedTag)}
+                  <button type="button" onclick="state.obsidianState.selectedTagFilter = 'todas'; render();" class="hover:text-rose-500 cursor-pointer">✕</button>
+                </span>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      ` : activeFiltersCount > 0 ? `
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-purple-500/10 border border-purple-500/25 text-xs animate-fadeIn">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold text-purple-600 dark:text-purple-300">Filtros ativos (${notasFiltradas.length} de ${notes.length}):</span>
+            ${selectedComp !== 'todas' ? `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-[#151D2A] text-purple-600 dark:text-purple-300 border border-purple-500/25 font-bold text-[10.5px]">
+                🏢 ${selectedComp === 'geral' ? 'Sem empresa (Geral)' : escapeHtml(selectedCompanyObj ? selectedCompanyObj.nome : selectedComp)}
+                <button type="button" onclick="state.obsidianState.selectedCompanyFilter = 'todas'; render();" class="hover:text-rose-500 cursor-pointer">✕</button>
+              </span>
+            ` : ''}
+            ${selectedTag !== 'todas' ? `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white dark:bg-[#151D2A] text-purple-600 dark:text-purple-300 border border-purple-500/25 font-bold font-mono text-[10.5px]">
+                🏷️ ${selectedTag === 'sem_tag' ? 'Sem tema' : '#' + escapeHtml(selectedTag)}
+                <button type="button" onclick="state.obsidianState.selectedTagFilter = 'todas'; render();" class="hover:text-rose-500 cursor-pointer">✕</button>
+              </span>
+            ` : ''}
+          </div>
+          <button
+            type="button"
+            onclick="state.obsidianState.selectedCompanyFilter = 'todas'; state.obsidianState.selectedTagFilter = 'todas'; render();"
+            class="text-[11px] font-bold text-purple-600 dark:text-purple-300 hover:underline cursor-pointer"
+          >
+            Limpar Filtros
+          </button>
+        </div>
+      ` : ''}
 
       <!-- MODO GRAFO DE LIGAÇÕES INTERATIVO (CANVAS COM PONTOS VINCULADOS ESTILO OBSIDIAN) -->
       ${oState.viewGraph ? `
@@ -6766,7 +7732,7 @@ function renderObsidianTab(companies) {
 
         </div>
 
-        <!-- COLUNA 3: LEITURA, EDIÇÃO & LIGAÇÕES CRUZADAS (5 colunas lg) -->
+        <!-- COLUNA 3: LEITURA & LIGAÇÕES CRUZADAS (5 colunas lg) -->
         <div class="lg:col-span-5 space-y-4">
           
           ${activeNote ? `
@@ -6774,23 +7740,24 @@ function renderObsidianTab(companies) {
               
               <!-- Topo da Nota com Ações -->
               <div class="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-800">
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-black text-purple-600 dark:text-purple-400 font-mono">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs font-black text-purple-600 dark:text-purple-400 font-mono truncate">
                     ID: ${activeNote.id}
                   </span>
-                  <span class="text-[11px] text-gray-400">&bull; Atualizado em ${activeNote.dataAtualizacao}</span>
+                  <span class="text-[11px] text-gray-400 shrink-0">&bull; Atualizado em ${activeNote.dataAtualizacao}</span>
                 </div>
 
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 shrink-0">
                   <button
-                    onclick="state.obsidianState.isEditing = !state.obsidianState.isEditing; render();"
-                    class="px-2.5 py-1 rounded-lg text-xs font-bold border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-[#101016] text-gray-700 dark:text-gray-300 hover:text-purple-500 transition cursor-pointer"
+                    onclick="state.obsidianState.isEditing = true; render();"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold border border-purple-500/30 bg-purple-500/10 text-purple-600 dark:text-purple-300 hover:bg-purple-600 hover:text-white transition cursor-pointer flex items-center gap-1"
                   >
-                    ${oState.isEditing ? 'Visualizar Leitura' : '✏️ Editar'}
+                    <span>✏️</span>
+                    <span>Editar</span>
                   </button>
                   <button
                     onclick="excluirNotaObsidian('${activeNote.id}')"
-                    class="p-1 rounded-lg text-gray-400 hover:text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
+                    class="p-1.5 rounded-lg text-gray-400 hover:text-rose-500 hover:bg-rose-500/10 transition cursor-pointer"
                     title="Excluir Nota"
                   >
                     🗑️
@@ -6798,225 +7765,36 @@ function renderObsidianTab(companies) {
                 </div>
               </div>
 
-              <!-- FORMULÁRIO DE EDIÇÃO OU VISUALIZAÇÃO FORMATADA -->
-              ${oState.isEditing ? `
-                <div class="space-y-3.5">
-                  <div>
-                    <label class="block text-[10.5px] font-bold text-gray-400 uppercase mb-1">Título da Nota</label>
-                    <input
-                      type="text"
-                      id="obsidian-edit-title"
-                      value="${activeNote.titulo || ''}"
-                      placeholder="Ex: Simulação Tributária 2027"
-                      class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-extrabold focus:outline-none focus:ring-1 focus:ring-purple-500"
-                    />
-                  </div>
-
-                  <!-- Campos de Vincular Empresa e Temas / Tags (Layout Adaptativo e Responsivo) -->
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-                    
-                    <!-- 1. VINCULAR EMPRESA (Adaptativo com Busca e Rolagem Limpa) -->
-                    <div class="space-y-1.5">
-                      <div class="flex items-center justify-between">
-                        <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          1. Vincular Empresa
-                        </label>
-                        <span class="text-[10px] text-purple-500 font-bold">
-                          ${activeNote.empresaId ? 'Empresa vinculada' : 'Sem empresa (Geral)'}
-                        </span>
-                      </div>
-                      
-                      <div class="relative">
-                        <input
-                          type="text"
-                          id="obsidian-company-input-search"
-                          value="${escapeHtml(activeNote.empresaNome || 'Sem empresa vinculada (Geral)')}"
-                          placeholder="Digite para filtrar empresa por código, nome ou CNPJ..."
-                          onfocus="window.openObsidianCompanyList()"
-                          oninput="window.filterObsidianCompanyList(this.value)"
-                          class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
-                        />
-                        <input type="hidden" id="obsidian-edit-empresa" value="${activeNote.empresaId || ''}" />
-                        
-                        <!-- Lista Suspensa de Empresas Filtradas (Não cortada) -->
-                        <div
-                          id="obsidian-company-dropdown-list"
-                          class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-60 overflow-y-auto rounded-xl bg-white dark:bg-[#151D2A] border border-gray-200 dark:border-gray-700 shadow-2xl z-50 p-1 divide-y divide-gray-100 dark:divide-gray-800"
-                        >
-                          <div
-                            onclick="window.selectObsidianCompany('', 'Sem empresa vinculada (Geral)')"
-                            class="p-2 rounded-lg text-xs font-semibold hover:bg-purple-50 dark:hover:bg-purple-950/40 text-gray-700 dark:text-gray-300 cursor-pointer flex items-center justify-between"
-                          >
-                            <span>Sem empresa vinculada (Geral)</span>
-                            ${!activeNote.empresaId ? '<span class="text-purple-500 font-bold">✓</span>' : ''}
-                          </div>
-                          ${companies.map(c => `
-                            <div
-                              onclick="window.selectObsidianCompany('${c.id}', '${escapeHtml(c.nome).replace(/'/g, "\\'")}')"
-                              class="p-2 rounded-lg text-xs hover:bg-purple-50 dark:hover:bg-purple-950/40 text-gray-800 dark:text-gray-200 cursor-pointer flex items-center justify-between transition"
-                            >
-                              <div class="min-w-0 pr-2">
-                                <div class="font-bold truncate">${c.codigo ? `<span class="text-amber-500 font-mono">${c.codigo}</span> - ` : ''}${escapeHtml(c.nome)}</div>
-                                <div class="text-[10px] text-gray-400 truncate">${c.cnpj || ''} &bull; ${c.regime || ''}</div>
-                              </div>
-                              ${Number(activeNote.empresaId) === Number(c.id) ? '<span class="text-purple-500 font-bold">✓</span>' : ''}
-                            </div>
-                          `).join('')}
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- 2. VINCULAR OU CRIAR NOVO TEMA / TAG -->
-                    <div class="space-y-1.5">
-                      <div class="flex items-center justify-between">
-                        <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                          2. Temas & Assuntos
-                        </label>
-                        <span class="text-[10px] text-purple-400 font-mono">
-                          ${(activeNote.tags || []).length} selecionado(s)
-                        </span>
-                      </div>
-
-                      <div class="relative">
-                        <div class="flex items-center gap-1.5">
-                          <input
-                            type="text"
-                            id="obsidian-edit-tags"
-                            value="${(activeNote.tags || []).join(', ')}"
-                            placeholder="Digite ou escolha um tema abaixo..."
-                            onfocus="window.openObsidianTagSuggestions()"
-                            oninput="window.filterObsidianTagSuggestions(this.value)"
-                            class="flex-1 px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
-                          />
-                          <button
-                            type="button"
-                            onclick="window.adicionarTemaDigitadoAoBanco()"
-                            class="px-3 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black transition shrink-0 cursor-pointer shadow-xs flex items-center gap-1"
-                            title="Salvar novo tema para reutilizar sempre"
-                          >
-                            <span>+</span>
-                            <span>Salvar Tema</span>
-                          </button>
-                        </div>
-
-                        <!-- Dropdown com Sugestões de Temas ao Clicar / Digitar -->
-                        <div
-                          id="obsidian-tag-suggestions-dropdown"
-                          class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-52 overflow-y-auto rounded-xl bg-white dark:bg-[#151D2A] border border-gray-200 dark:border-gray-700 shadow-2xl z-50 p-2 space-y-1.5"
-                        >
-                          <div class="text-[10px] font-bold text-gray-400 uppercase pb-1 border-b border-gray-100 dark:border-gray-800">
-                            💡 Clique para vincular à nota:
-                          </div>
-                          <div id="obsidian-tag-suggestions-items" class="flex flex-wrap gap-1.5 pt-1">
-                            ${todasTags.map(tag => `
-                              <button
-                                type="button"
-                                onclick="window.toggleTagNaNota('${tag}')"
-                                class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer ${(activeNote.tags || []).includes(tag) ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-[#101016] text-purple-400 border border-purple-500/30'}"
-                              >
-                                <span>${(activeNote.tags || []).includes(tag) ? '✓' : '+'}</span>
-                                <span>#${tag}</span>
-                              </button>
-                            `).join('')}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                  </div>
-
-                  <!-- Badges dos Temas Atualmente Selecionados nesta Nota -->
-                  <div class="p-3 rounded-2xl bg-purple-500/5 border border-purple-500/20 space-y-2">
-                    <div class="flex items-center justify-between">
-                      <span class="text-[10.5px] font-black text-purple-600 dark:text-purple-400 uppercase flex items-center gap-1.5">
-                        <span>🏷️</span>
-                        <span>Temas Cadastrados no Sistema (Clique para Adicionar / Remover):</span>
-                      </span>
-                      <span class="text-[10px] text-gray-400 font-mono">${todasTags.length} tema(s) salvo(s)</span>
-                    </div>
-
-                    ${todasTags.length > 0 ? `
-                      <div class="flex flex-wrap gap-1.5">
-                        ${todasTags.map(tag => {
-                          const jaTem = (activeNote.tags || []).map(t => t.toLowerCase().trim()).includes(tag);
-                          return `
-                            <button
-                              type="button"
-                              onclick="window.toggleTagNaNota('${tag}')"
-                              class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition flex items-center gap-1 cursor-pointer ${
-                                jaTem
-                                  ? 'bg-purple-600 text-white shadow-xs ring-1 ring-purple-400'
-                                  : 'bg-white dark:bg-[#151D2A] text-purple-600 dark:text-purple-400 border border-purple-500/30 hover:border-purple-500'
-                              }"
-                            >
-                              <span>${jaTem ? '✓' : '+'}</span>
-                              <span>#${tag}</span>
-                            </button>
-                          `;
-                        }).join('')}
-                      </div>
-                    ` : `
-                      <p class="text-[11px] text-gray-400 italic">
-                        Nenhum tema criado ainda. Digite no campo acima (ex: <code>simulacao-tributaria</code>) e clique em "+ Salvar Tema" para deixá-lo gravado!
-                      </p>
-                    `}
-                  </div>
-
-                  <div>
-                    <label class="block text-[10.5px] font-bold text-gray-400 uppercase mb-1">Conteúdo da Nota (Markdown)</label>
-                    <textarea
-                      id="obsidian-edit-content"
-                      rows="10"
-                      class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-1 focus:ring-purple-500 leading-relaxed"
-                    >${activeNote.conteudo || ''}</textarea>
-                  </div>
-
-                  <div class="flex items-center gap-2">
-                    <button
-                      onclick="salvarNotaEditadaObsidian('${activeNote.id}')"
-                      class="flex-1 py-2.5 rounded-xl text-xs font-black bg-purple-600 hover:bg-purple-500 text-white transition shadow-sm cursor-pointer"
-                    >
-                      Salvar Nota & Conexões
-                    </button>
-                    <button
-                      onclick="state.obsidianState.isEditing = false; render();"
-                      class="px-4 py-2.5 rounded-xl text-xs font-bold text-gray-400 hover:text-gray-200 transition cursor-pointer"
-                    >
-                      Cancelar
-                    </button>
+              <!-- VISUALIZAÇÃO FORMATADA DA NOTA -->
+              <div class="space-y-4">
+                <div>
+                  <h2 class="text-base font-black text-gray-900 dark:text-white leading-snug">
+                    ${escapeHtml(activeNote.titulo || 'Sem título')}
+                  </h2>
+                  <div class="flex items-center gap-2 mt-2">
+                    <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-gray-100 dark:bg-[#101016] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-800">
+                      🏢 ${escapeHtml(activeNote.empresaNome || 'Geral')}
+                    </span>
                   </div>
                 </div>
-              ` : `
-                <div class="space-y-4">
-                  <div>
-                    <h2 class="text-base font-black text-gray-900 dark:text-white leading-snug">
-                      ${activeNote.titulo}
-                    </h2>
-                    <div class="flex items-center gap-2 mt-2">
-                      <span class="px-2.5 py-1 rounded-lg text-xs font-black bg-gray-100 dark:bg-[#101016] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-800">
-                        🏢 ${activeNote.empresaNome || 'Geral'}
-                      </span>
-                    </div>
-                  </div>
 
-                  <!-- Conteúdo Formatado da Nota -->
-                  <div class="prose prose-sm dark:prose-invert max-w-none text-xs leading-relaxed text-gray-700 dark:text-gray-300 bg-gray-50/50 dark:bg-[#101016]/40 p-4 rounded-xl border border-gray-100 dark:border-gray-800/80 whitespace-pre-wrap">
-${activeNote.conteudo || ''}
-                  </div>
-
-                  <!-- Tags da Nota Ativa -->
-                  <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-gray-100 dark:border-gray-800/80">
-                    <span class="text-[10.5px] font-bold text-gray-400">Temas vinculados:</span>
-                    ${(activeNote.tags || []).length > 0 ? (activeNote.tags || []).map(t => `
-                      <span class="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
-                        #${t}
-                      </span>
-                    `).join('') : `
-                      <span class="text-xs text-gray-400 italic">Sem tema definido</span>
-                    `}
-                  </div>
+                <!-- Conteúdo Formatado da Nota -->
+                <div class="prose prose-sm dark:prose-invert max-w-none text-xs leading-relaxed text-gray-700 dark:text-gray-300 bg-gray-50/50 dark:bg-[#101016]/40 p-4 rounded-xl border border-gray-100 dark:border-gray-800/80 whitespace-pre-wrap">
+${escapeHtml(activeNote.conteudo || '')}
                 </div>
-              `}
+
+                <!-- Tags da Nota Ativa -->
+                <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-gray-100 dark:border-gray-800/80">
+                  <span class="text-[10.5px] font-bold text-gray-400">Temas vinculados:</span>
+                  ${(activeNote.tags || []).length > 0 ? (activeNote.tags || []).map(t => `
+                    <span class="text-xs font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                      #${escapeHtml(t)}
+                    </span>
+                  `).join('') : `
+                    <span class="text-xs text-gray-400 italic">Sem tema definido</span>
+                  `}
+                </div>
+              </div>
 
               <!-- LIGAÇÕES CRUZADAS DO OBSIDIAN (SEGUNDO CÉREBRO) -->
               <div class="mt-4 pt-4 border-t border-gray-100 dark:border-gray-800/80 space-y-2.5">
@@ -7038,12 +7816,12 @@ ${activeNote.conteudo || ''}
                         >
                           <div class="min-w-0 pr-2">
                             <div class="text-xs font-bold text-gray-800 dark:text-gray-200 truncate">
-                              ${c.titulo}
+                              ${escapeHtml(c.titulo)}
                             </div>
                             <div class="text-[10px] text-gray-400 flex items-center gap-1.5 mt-0.5">
-                              <span>🏢 ${c.empresaNome}</span>
+                              <span>🏢 ${escapeHtml(c.empresaNome)}</span>
                               <span>&bull;</span>
-                              <span class="font-mono text-purple-500 font-bold">#${c.tag}</span>
+                              <span class="font-mono text-purple-500 font-bold">#${escapeHtml(c.tag)}</span>
                             </div>
                           </div>
                           <span class="text-xs font-bold text-purple-500 shrink-0">Abrir →</span>
@@ -7068,6 +7846,245 @@ ${activeNote.conteudo || ''}
         </div>
 
       </div>
+
+      <!-- MODAL CENTRALIZADO COM FUNDO BORRADO PARA EDIÇÃO / CRIAÇÃO DE NOTA OBSIDIAN -->
+      ${oState.isEditing && activeNote ? `
+        <div
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/65 backdrop-blur-md animate-fadeIn"
+          onclick="state.obsidianState.isEditing = false; render();"
+        >
+          <div
+            class="w-full max-w-3xl max-h-[90vh] rounded-3xl bg-white dark:bg-[#151D2A] border border-purple-500/30 shadow-2xl flex flex-col overflow-hidden"
+            onclick="event.stopPropagation()"
+          >
+            <!-- Cabeçalho Fixo do Modal Obsidian -->
+            <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 bg-gradient-to-r from-purple-500/10 via-white to-white dark:from-purple-950/40 dark:via-[#151D2A] dark:to-[#151D2A] flex items-center justify-between gap-3 shrink-0">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-2xl bg-purple-600/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base shrink-0">
+                  🧠
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-black text-gray-900 dark:text-white truncate">
+                    Editar Anotação & Conexões
+                  </h3>
+                  <div class="flex items-center gap-2 text-[11px] text-gray-400 font-mono">
+                    <span>ID: ${activeNote.id}</span>
+                    <span>&bull;</span>
+                    <span>Atualizado em ${activeNote.dataAtualizacao || ''}</span>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onclick="state.obsidianState.isEditing = false; render();"
+                class="w-8 h-8 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-500 dark:text-gray-300 flex items-center justify-center text-sm font-bold transition cursor-pointer shrink-0"
+                title="Fechar (ESC)"
+              >
+                ✕
+              </button>
+            </div>
+
+            <!-- Corpo Rolável do Formulário -->
+            <div class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+              <!-- Título da Nota -->
+              <div>
+                <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
+                  Título da Nota
+                </label>
+                <input
+                  type="text"
+                  id="obsidian-edit-title"
+                  value="${escapeHtml(activeNote.titulo || '')}"
+                  placeholder="Ex: Simulação Tributária 2027"
+                  class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
+                />
+              </div>
+
+              <!-- 1. Vincular Empresa e 2. Temas & Assuntos -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                
+                <!-- 1. VINCULAR EMPRESA -->
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                      1. Vincular Empresa
+                    </label>
+                    <span class="text-[10px] text-purple-500 font-bold truncate">
+                      ${activeNote.empresaId ? 'Empresa vinculada' : 'Sem empresa (Geral)'}
+                    </span>
+                  </div>
+                  
+                  <div class="relative">
+                    <input
+                      type="text"
+                      id="obsidian-company-input-search"
+                      value="${escapeHtml(activeNote.empresaNome || 'Sem empresa vinculada (Geral)')}"
+                      placeholder="Filtrar empresa por código, nome ou CNPJ..."
+                      onfocus="window.openObsidianCompanyList()"
+                      oninput="window.filterObsidianCompanyList(this.value)"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
+                    />
+                    <input type="hidden" id="obsidian-edit-empresa" value="${activeNote.empresaId || ''}" />
+                    
+                    <div
+                      id="obsidian-company-dropdown-list"
+                      class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-60 overflow-y-auto rounded-xl bg-white dark:bg-[#151D2A] border border-gray-200 dark:border-gray-700 shadow-2xl z-50 p-1 divide-y divide-gray-100 dark:divide-gray-800"
+                    >
+                      <div
+                        onclick="window.selectObsidianCompany('', 'Sem empresa vinculada (Geral)')"
+                        class="p-2 rounded-lg text-xs font-semibold hover:bg-purple-50 dark:hover:bg-purple-950/40 text-gray-700 dark:text-gray-300 cursor-pointer flex items-center justify-between"
+                      >
+                        <span>Sem empresa vinculada (Geral)</span>
+                        ${!activeNote.empresaId ? '<span class="text-purple-500 font-bold">✓</span>' : ''}
+                      </div>
+                      ${companies.map(c => `
+                        <div
+                          onclick="window.selectObsidianCompany('${c.id}', '${escapeHtml(c.nome).replace(/'/g, "\\'")}')"
+                          class="p-2 rounded-lg text-xs hover:bg-purple-50 dark:hover:bg-purple-950/40 text-gray-800 dark:text-gray-200 cursor-pointer flex items-center justify-between transition"
+                        >
+                          <div class="min-w-0 pr-2">
+                            <div class="font-bold truncate">${c.codigo ? `<span class="text-amber-500 font-mono">${c.codigo}</span> - ` : ''}${escapeHtml(c.nome)}</div>
+                            <div class="text-[10px] text-gray-400 truncate">${c.cnpj || ''} &bull; ${c.regime || ''}</div>
+                          </div>
+                          ${Number(activeNote.empresaId) === Number(c.id) ? '<span class="text-purple-500 font-bold">✓</span>' : ''}
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2. TEMAS & ASSUNTOS -->
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex items-center justify-between gap-2">
+                    <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                      2. Temas & Assuntos
+                    </label>
+                    <span class="text-[10px] text-purple-400 font-mono shrink-0">
+                      ${(activeNote.tags || []).length} selecionado(s)
+                    </span>
+                  </div>
+
+                  <div class="relative">
+                    <div class="flex items-center gap-2">
+                      <input
+                        type="text"
+                        id="obsidian-edit-tags"
+                        value="${escapeHtml((activeNote.tags || []).join(', '))}"
+                        placeholder="Digite ou escolha um tema..."
+                        onfocus="window.openObsidianTagSuggestions()"
+                        oninput="window.filterObsidianTagSuggestions(this.value)"
+                        class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
+                      />
+                      <button
+                        type="button"
+                        onclick="window.adicionarTemaDigitadoAoBanco()"
+                        class="px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black transition shrink-0 cursor-pointer shadow-xs flex items-center gap-1 whitespace-nowrap"
+                        title="Salvar novo tema para reutilizar sempre"
+                      >
+                        <span>+</span>
+                        <span>Salvar Tema</span>
+                      </button>
+                    </div>
+
+                    <div
+                      id="obsidian-tag-suggestions-dropdown"
+                      class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-52 overflow-y-auto rounded-xl bg-white dark:bg-[#151D2A] border border-gray-200 dark:border-gray-700 shadow-2xl z-50 p-2.5 space-y-1.5"
+                    >
+                      <div class="text-[10px] font-bold text-gray-400 uppercase pb-1 border-b border-gray-100 dark:border-gray-800">
+                        💡 Clique para vincular à nota:
+                      </div>
+                      <div id="obsidian-tag-suggestions-items" class="flex flex-wrap gap-1.5 pt-1">
+                        ${todasTags.length > 0 ? todasTags.map(tag => `
+                          <button
+                            type="button"
+                            onclick="window.toggleTagNaNota('${tag}')"
+                            class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer ${(activeNote.tags || []).includes(tag) ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-[#101016] text-purple-500 dark:text-purple-400 border border-purple-500/30'}"
+                          >
+                            <span>${(activeNote.tags || []).includes(tag) ? '✓' : '+'}</span>
+                            <span>#${escapeHtml(tag)}</span>
+                          </button>
+                        `).join('') : `
+                          <span class="text-[11px] text-gray-400 italic">Digite um tema e clique em "+ Salvar Tema".</span>
+                        `}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Temas Cadastrados no Sistema -->
+              <div class="p-3.5 rounded-2xl bg-purple-500/5 border border-purple-500/20 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10.5px] font-black text-purple-600 dark:text-purple-400 uppercase flex items-center gap-1.5">
+                    <span>🏷️</span>
+                    <span>Temas Cadastrados (Clique para Adicionar / Remover)</span>
+                  </span>
+                  <span class="text-[10px] text-gray-400 font-mono shrink-0">${todasTags.length} tema(s)</span>
+                </div>
+
+                ${todasTags.length > 0 ? `
+                  <div class="flex flex-wrap gap-1.5">
+                    ${todasTags.map(tag => {
+                      const jaTem = (activeNote.tags || []).map(t => t.toLowerCase().trim()).includes(tag);
+                      return `
+                        <button
+                          type="button"
+                          onclick="window.toggleTagNaNota('${tag}')"
+                          class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition flex items-center gap-1 cursor-pointer ${
+                            jaTem
+                              ? 'bg-purple-600 text-white shadow-xs ring-1 ring-purple-400'
+                              : 'bg-white dark:bg-[#151D2A] text-purple-600 dark:text-purple-400 border border-purple-500/30 hover:border-purple-500'
+                          }"
+                        >
+                          <span>${jaTem ? '✓' : '+'}</span>
+                          <span>#${escapeHtml(tag)}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : `
+                  <p class="text-[11px] text-gray-400 italic">
+                    Nenhum tema criado ainda. Digite no campo acima (ex: <code>simulacao-tributaria</code>) e clique em "+ Salvar Tema".
+                  </p>
+                `}
+              </div>
+
+              <!-- Conteúdo da Nota -->
+              <div>
+                <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
+                  Conteúdo da Nota (Markdown)
+                </label>
+                <textarea
+                  id="obsidian-edit-content"
+                  rows="10"
+                  placeholder="Digite aqui os detalhes, pareceres, simulações ou decisões..."
+                  class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 leading-relaxed resize-y"
+                >${escapeHtml(activeNote.conteudo || '')}</textarea>
+              </div>
+            </div>
+
+            <!-- Rodapé Fixo do Modal Obsidian -->
+            <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-[#121620] flex items-center justify-end gap-3 shrink-0">
+              <button
+                type="button"
+                onclick="state.obsidianState.isEditing = false; render();"
+                class="px-5 py-2.5 rounded-xl text-xs font-bold text-gray-500 dark:text-gray-400 hover:bg-gray-200/70 dark:hover:bg-white/10 transition cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onclick="salvarNotaEditadaObsidian('${activeNote.id}')"
+                class="px-6 py-2.5 rounded-xl text-xs font-black bg-purple-600 hover:bg-purple-500 text-white transition shadow-md shadow-purple-600/25 cursor-pointer"
+              >
+                Salvar Nota & Conexões
+              </button>
+            </div>
+          </div>
+        </div>
+      ` : ''}
 
     </div>
   `;
@@ -7136,6 +8153,17 @@ document.addEventListener('click', (e) => {
   }
 });
 
+function syncObsidianDraftFieldsToActiveNote() {
+  if (!state.obsidianState || !state.obsidianState.notes) return null;
+  const note = state.obsidianState.notes.find(n => n.id === state.obsidianState.selectedNoteId);
+  if (!note) return null;
+  const titleEl = document.getElementById('obsidian-edit-title');
+  const contentEl = document.getElementById('obsidian-edit-content');
+  if (titleEl) note.titulo = titleEl.value;
+  if (contentEl) note.conteudo = contentEl.value;
+  return note;
+}
+
 window.toggleTagNaNota = (tag) => {
   const tagsEl = document.getElementById('obsidian-edit-tags');
   if (!tagsEl) return;
@@ -7148,13 +8176,10 @@ window.toggleTagNaNota = (tag) => {
   }
   tagsEl.value = currentTags.join(', ');
 
-  // Atualiza visualmente o card temporário da nota ativa para reatividade instantânea
-  if (state.obsidianState && state.obsidianState.notes) {
-    const note = state.obsidianState.notes.find(n => n.id === state.obsidianState.selectedNoteId);
-    if (note) {
-      note.tags = currentTags;
-      render();
-    }
+  const note = syncObsidianDraftFieldsToActiveNote();
+  if (note) {
+    note.tags = currentTags;
+    render();
   }
 };
 
@@ -7168,6 +8193,10 @@ window.adicionarTemaDigitadoAoBanco = () => {
       state.obsidianState.savedTags.push(t);
     }
   });
+  const note = syncObsidianDraftFieldsToActiveNote();
+  if (note) {
+    note.tags = Array.from(new Set([...(note.tags || []), ...newTags]));
+  }
   salvarObsidianStorage();
   render();
 };
@@ -7232,16 +8261,25 @@ window.salvarNotaEditadaObsidian = (id) => {
   state.obsidianState.isEditing = false;
   salvarObsidianStorage();
   render();
+  window.showToast('Nota e conexões salvas no Obsidian Contábil.', 'success', 'Obsidian atualizado');
 };
 
-window.excluirNotaObsidian = (id) => {
-  if (confirm('Deseja excluir esta anotação do Obsidian?')) {
+window.excluirNotaObsidian = async (id) => {
+  const ok = await window.showConfirmDialog({
+    title: 'Excluir anotação do Obsidian?',
+    message: 'Esta nota e suas conexões de tema serão removidas permanentemente.',
+    confirmText: 'Excluir nota',
+    cancelText: 'Cancelar',
+    variant: 'danger'
+  });
+  if (ok) {
     state.obsidianState.notes = state.obsidianState.notes.filter(n => n.id !== id);
     if (state.obsidianState.selectedNoteId === id) {
       state.obsidianState.selectedNoteId = state.obsidianState.notes[0] ? state.obsidianState.notes[0].id : null;
     }
     salvarObsidianStorage();
     render();
+    window.showToast('Anotação excluída do Obsidian.', 'info', 'Nota removida');
   }
 };
 
@@ -17232,19 +18270,21 @@ function renderPipefyKanbanCard(t) {
         </p>
       ` : ''}
 
-      <!-- Rodapé Integrado Minimalista: Data Dinâmica + Seletor de Status Compacto + Avatar com Iniciais -->
+      <!-- Rodapé Integrado Minimalista: Data Dinâmica (se houver) + Seletor de Status Compacto + Avatar com Iniciais -->
       <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2" onclick="event.stopPropagation()">
-        <!-- Tag de Data com Destaque Dinâmico -->
-        <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10.5px] border ${dateBadgeCss}" title="${escapeHtml(overdueInfo.text || relativeText)}">
-          <svg class="w-3.5 h-3.5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          <span class="font-medium">${formattedVenc}</span>
-          <span class="opacity-80 text-[9.5px]">&bull; ${relativeText}</span>
-        </div>
+        <!-- Tag de Data com Destaque Dinâmico (exibida apenas quando a tarefa possuir data) -->
+        ${t.data ? `
+          <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10.5px] border ${dateBadgeCss}" title="${escapeHtml(overdueInfo.text || relativeText)}">
+            <svg class="w-3.5 h-3.5 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span class="font-medium">${formattedVenc}</span>
+            <span class="opacity-80 text-[9.5px]">&bull; ${relativeText}</span>
+          </div>
+        ` : '<div></div>'}
 
         <!-- Seletor Minimalista de Status + Avatar com Iniciais -->
         <div class="flex items-center gap-1.5 shrink-0">
@@ -17473,9 +18513,11 @@ function renderTarefasTab() {
             </span>
           </div>
 
-          <div class="flex items-center gap-3 text-[10.5px] text-gray-500 dark:text-gray-400 ml-auto">
-            <span>${formatBrazilianDate(t.data)}</span>
-          </div>
+          ${t.data ? `
+            <div class="flex items-center gap-3 text-[10.5px] text-gray-500 dark:text-gray-400 ml-auto">
+              <span>${formatBrazilianDate(t.data)}</span>
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
@@ -17604,7 +18646,7 @@ function renderTarefasTab() {
 
           <!-- Botão Principal "+ Nova tarefa" -->
           <button
-            onclick="openCalendarNewEventModal()"
+            onclick="openNewTaskModal('pendentes')"
             class="px-4 py-2 rounded-xl font-bold text-xs text-white bg-[#3C50E0] hover:bg-[#3243be] transition shadow-xs flex items-center gap-1.5 cursor-pointer"
           >
             <span class="text-base font-black leading-none">+</span>
@@ -17719,7 +18761,7 @@ function renderTarefasTab() {
 
                       ${col.hasPlus ? `
                         <button
-                          onclick="openCalendarNewEventModal()"
+                          onclick="openNewTaskModal('${col.id}')"
                           class="w-5 h-5 rounded-full flex items-center justify-center font-black text-sm ${col.plusColor} hover:bg-slate-200 dark:hover:bg-white/10 transition"
                           title="Adicionar card em ${col.label}"
                         >
@@ -17753,38 +18795,47 @@ function renderTarefasTab() {
 
       <!-- Botão Flutuante "+ Nova tarefa" no Canto Inferior Esquerdo (Estilo Pipefy) -->
       <button
-        onclick="openCalendarNewEventModal()"
+        onclick="openNewTaskModal('pendentes')"
         class="fixed bottom-6 left-6 z-40 px-5 py-3 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-bold text-xs shadow-2xl flex items-center gap-2 cursor-pointer hover:scale-105 active:scale-95 transition"
       >
         <span class="text-base font-black">+</span>
         <span>Nova tarefa</span>
       </button>
 
-      <!-- BARRA FLUTUANTE DE AÇÕES EM MASSA -->
-      ${state.selectedTaskIds.length >= 2 ? `
-        <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#12131F] text-white px-5 py-3 rounded-2xl shadow-2xl border border-gray-700/80 flex items-center gap-4 animate-fadeIn">
+      <!-- FLOATING ACTION DOCK PARA AÇÕES EM MASSA DE TAREFAS -->
+      ${state.selectedTaskIds.length >= 1 ? `
+        <div class="floating-action-dock">
           <div class="flex items-center gap-2 text-xs font-bold">
-            <span class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-extrabold">
+            <span class="min-w-[24px] h-6 px-1.5 rounded-full bg-[#3C50E0] flex items-center justify-center text-white text-[11px] font-black font-mono">
               ${state.selectedTaskIds.length}
             </span>
-            <span>tarefas selecionadas</span>
+            <span class="hidden sm:inline text-slate-200">${state.selectedTaskIds.length === 1 ? 'tarefa selecionada' : 'tarefas selecionadas'}</span>
           </div>
 
-          <div class="h-4 w-px bg-gray-700"></div>
+          <div class="h-4 w-px bg-slate-700/80"></div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5">
             <button
               onclick="bulkCompleteTasks()"
-              class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm"
+              class="px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm cursor-pointer"
               title="Concluir todas as selecionadas"
             >
               <span>✓</span>
-              <span>Concluir Selecionadas</span>
+              <span>Concluir</span>
+            </button>
+
+            <button
+              onclick="bulkRescheduleTasks()"
+              class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
+              title="Reagendar selecionadas"
+            >
+              <span>📅</span>
+              <span class="hidden sm:inline">Reagendar</span>
             </button>
 
             <button
               onclick="bulkDeleteTasks()"
-              class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm"
+              class="px-3 py-1.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm cursor-pointer"
               title="Excluir selecionadas"
             >
               <span>🗑️</span>
@@ -17793,7 +18844,7 @@ function renderTarefasTab() {
 
             <button
               onclick="state.selectedTaskIds = []; render();"
-              class="p-1 text-gray-400 hover:text-white text-xs ml-1"
+              class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 text-xs transition cursor-pointer"
               title="Cancelar seleção"
             >
               ✕
@@ -18625,6 +19676,26 @@ window.selectCalendarDateAndOpenModal = (dateStr) => {
   window.openCalendarNewEventModal(dateStr);
 };
 
+window.openNewTaskModal = (defaultStatus = 'pendentes') => {
+  state.taskModal = {
+    isOpen: true,
+    task: {
+      id: null,
+      titulo: '',
+      descricao: '',
+      empresaId: '',
+      data: '',
+      horaInicio: null,
+      horaFim: null,
+      urgencia: 'Media',
+      concluida: false,
+      kanbanStatus: defaultStatus || 'pendentes',
+      isCalendarEvent: false
+    }
+  };
+  render();
+};
+
 window.openCalendarNewEventModal = (defaultDate) => {
   const chosenDate = defaultDate || state.calendarDate?.selectedDate || `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}-${String(new Date().getDate()).padStart(2, '0')}`;
   state.taskModal = {
@@ -18638,7 +19709,8 @@ window.openCalendarNewEventModal = (defaultDate) => {
       horaInicio: '09:00',
       horaFim: '10:00',
       urgencia: 'Media',
-      concluida: false
+      concluida: false,
+      isCalendarEvent: true
     }
   };
   render();
@@ -19610,21 +20682,23 @@ function renderEmpresasTab(companies) {
                   <td class="py-2.5 px-4 text-right"><div class="skeleton-box h-5 w-14 ml-auto rounded-lg"></div></td>
                 </tr>
               `).join('')}
-            ` : paginatedList.map(c => `
-              <tr class="hover:bg-[#F8FAFC] dark:hover:bg-white/[0.03] transition-colors duration-150 group">
-                <td class="py-2.5 px-3 text-center">
+            ` : paginatedList.map(c => {
+              const isRowSelected = (state.selectedCompaniesIds || []).some(sid => String(sid) === String(c.id));
+              return `
+              <tr class="${isRowSelected ? 'bg-blue-50/60 dark:bg-blue-500/10' : ''} hover:bg-[#F8FAFC] dark:hover:bg-white/[0.03] transition-colors duration-150 group">
+                <td class="py-3 px-3 text-center">
                   <input
                     type="checkbox"
                     value="${c.id}"
-                    ${(state.selectedCompaniesIds || []).includes(c.id) ? 'checked' : ''}
+                    ${isRowSelected ? 'checked' : ''}
                     onchange="window.toggleSelectCompany('${c.id}', this.checked)"
                     class="rounded text-blue-600 cursor-pointer"
                   />
                 </td>
-                <td class="py-2.5 px-3 font-mono text-xs font-bold text-[#ECBD56]">
+                <td class="py-3 px-3 font-mono text-xs font-bold text-[#ECBD56]">
                   ${c.codigo || c.id}
                 </td>
-                <td class="py-2.5 px-4 text-left">
+                <td class="py-3 px-4 text-left">
                   <button
                     type="button"
                     onclick="openCompanySummaryDrawer(${c.id})"
@@ -19638,26 +20712,26 @@ function renderEmpresasTab(companies) {
                     </svg>
                   </button>
                   <div class="text-[11px] text-[#64748B] flex items-center gap-1.5 mt-0.5 truncate">
-                    <span>${c.cnpj || 'S/ CNPJ'}</span>
+                    <span class="font-mono">${c.cnpj || 'S/ CNPJ'}</span>
                     ${c.grupo ? `<span>&bull;</span><span>${escapeHtml(c.grupo)}</span>` : ''}
                   </div>
                 </td>
-                <td class="py-2.5 px-3 text-left">
+                <td class="py-3 px-3 text-left">
                   <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#ECBD56]/10 text-[#ECBD56] border border-[#ECBD56]/30">
                     Classe ${c.classe || 'A'}
                   </span>
                 </td>
-                <td class="py-2.5 px-3 text-left">
+                <td class="py-3 px-3 text-left">
                   ${getRegimeBadge(c.regime)}
                 </td>
-                <td class="py-2.5 px-3 text-xs font-medium text-gray-600 dark:text-gray-300 text-left">
+                <td class="py-3 px-3 text-xs font-medium text-gray-600 dark:text-gray-300 text-left">
                   ${c.colaborador || '-'}
                 </td>
-                <td class="py-2.5 px-3 text-xs text-gray-400 text-left">
+                <td class="py-3 px-3 text-xs text-gray-400 text-left">
                   ${c.segmento || '-'}
                 </td>
-                <td class="py-2 px-4 text-right">
-                  <div class="flex items-center justify-end gap-1">
+                <td class="py-2.5 px-4 text-right">
+                  <div class="flex items-center justify-end gap-1 opacity-40 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
                     <!-- 1. Visualizar -->
                     <button
                       onclick="openCompanyModal('view', ${c.id})"
@@ -19702,7 +20776,8 @@ function renderEmpresasTab(companies) {
                   </div>
                 </td>
               </tr>
-            `).join('')}
+            `;
+            }).join('')}
           </tbody>
         </table>
 
@@ -19772,9 +20847,127 @@ function renderEmpresasTab(companies) {
           </div>
         </div>
       </div>
+
+      <!-- FLOATING ACTION DOCK PARA SELEÇÃO EM MASSA DE EMPRESAS -->
+      ${(state.selectedCompaniesIds || []).length > 0 ? `
+        <div class="floating-action-dock">
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="min-w-[24px] h-6 px-1.5 rounded-full bg-[#F97316] text-white flex items-center justify-center text-[11px] font-black font-mono">
+              ${state.selectedCompaniesIds.length}
+            </span>
+            <span class="hidden sm:inline text-slate-200">${state.selectedCompaniesIds.length === 1 ? 'empresa selecionada' : 'empresas selecionadas'}</span>
+          </div>
+
+          <div class="h-4 w-px bg-slate-700/80"></div>
+
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="window.exportSelectedCompaniesExcel()"
+              class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
+              title="Exportar apenas as empresas selecionadas para Excel"
+            >
+              <span>📊</span>
+              <span>Exportar Excel</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="window.bulkDeleteSelectedCompanies()"
+              class="px-3 py-1.5 rounded-full bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
+              title="Excluir empresas selecionadas"
+            >
+              <span>🗑️</span>
+              <span>Excluir</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="state.selectedCompaniesIds = []; render();"
+              class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 text-xs transition cursor-pointer"
+              title="Limpar seleção"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      ` : ''}
     </div>
   `;
 }
+
+window.toggleSelectCompany = (id, checked) => {
+  if (!Array.isArray(state.selectedCompaniesIds)) state.selectedCompaniesIds = [];
+  const strId = String(id);
+  if (checked) {
+    if (!state.selectedCompaniesIds.some(x => String(x) === strId)) {
+      state.selectedCompaniesIds.push(strId);
+    }
+  } else {
+    state.selectedCompaniesIds = state.selectedCompaniesIds.filter(x => String(x) !== strId);
+  }
+  render();
+};
+
+window.toggleSelectAllCompanies = (checked) => {
+  if (checked) {
+    state.selectedCompaniesIds = (state.companies || []).map(c => String(c.id));
+  } else {
+    state.selectedCompaniesIds = [];
+  }
+  render();
+};
+
+window.exportSelectedCompaniesExcel = () => {
+  const selectedIds = (state.selectedCompaniesIds || []).map(id => String(id));
+  if (selectedIds.length === 0) return;
+  const rows = (state.companies || [])
+    .filter(c => selectedIds.includes(String(c.id)))
+    .map(c => ({
+      "Código": c.codigo || c.id,
+      "Grupo": c.grupo || "GERAL",
+      "Empresa": c.nome,
+      "CNPJ": c.cnpj,
+      "Classe": c.classe || "A",
+      "Regime Tributário": c.regime || "",
+      "Responsável": c.colaborador || "",
+      "Segmento": c.segmento || "",
+      "Mês Fechamento": c.fechamento || ""
+    }));
+  if (rows.length === 0) return;
+  const ws = XLSX.utils.json_to_sheet(rows);
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "Empresas Selecionadas");
+  const d = new Date().toISOString().split('T')[0];
+  XLSX.writeFile(wb, `Control_Empresas_Selecionadas_${d}.xlsx`);
+  window.showToast(`${rows.length} empresa(s) selecionada(s) exportada(s) para Excel.`, 'success', 'Excel gerado');
+};
+
+window.bulkDeleteSelectedCompanies = async () => {
+  const selectedIds = (state.selectedCompaniesIds || []).map(id => String(id));
+  if (selectedIds.length === 0) return;
+  const count = selectedIds.length;
+  const ok = await window.showConfirmDialog({
+    title: `Excluir ${count} empresa(s) selecionada(s)?`,
+    message: 'Todas as empresas marcadas serão removidas permanentemente da base local e da nuvem.',
+    confirmText: `Excluir (${count})`,
+    cancelText: 'Cancelar',
+    variant: 'danger'
+  });
+  if (!ok) return;
+
+  const userId = dataService.getActiveUserKey();
+  if (userId) {
+    for (const id of selectedIds) {
+      await dataService.deleteEmpresa(Number(id) || id, userId);
+    }
+  }
+  state.companies = (state.companies || []).filter(c => !selectedIds.includes(String(c.id)));
+  state.selectedCompaniesIds = [];
+  await saveStorage({ replaceCompanies: true });
+  render();
+  window.showToast(`${count} empresa(s) removida(s) da base.`, 'info', 'Exclusão em massa');
+};
 
 // ---------------- MODAL DE CRUD DE EMPRESA ----------------
 function renderCompanyModal() {
@@ -20153,7 +21346,7 @@ function renderCompanyModal() {
 }
 
 
-// ---------------- DRAWER LATERAL: RESUMO GERAL DA SITUAÇÃO DA EMPRESA ----------------
+// ---------------- MODAL CENTRALIZADO: RESUMO GERAL DA SITUAÇÃO DA EMPRESA ----------------
 window.openCompanySummaryDrawer = (companyId) => {
   if (companyId === null || companyId === undefined) return;
   state.companySummaryDrawer = { isOpen: true, companyId: Number(companyId) };
@@ -20181,12 +21374,33 @@ window.goToCompanyInTarefas = (companyId) => {
   switchTab('tarefas');
 };
 
-// Fecha o drawer lateral ao pressionar ESC
+window.openCompanyObsidianNote = (noteId) => {
+  state.companySummaryDrawer = { isOpen: false, companyId: null };
+  switchTab('obsidian');
+  if (typeof window.selecionarNotaObsidian === 'function') {
+    window.selecionarNotaObsidian(noteId);
+  }
+};
+
+window.createCompanyObsidianNote = (companyId) => {
+  state.companySummaryDrawer = { isOpen: false, companyId: null };
+  switchTab('obsidian');
+  if (typeof window.criarNovaNotaObsidian === 'function') {
+    window.criarNovaNotaObsidian(companyId);
+  }
+};
+
+// Fecha os modais centralizados (Resumo da Empresa / Edição Obsidian) ao pressionar ESC
 if (!window._companySummaryDrawerEscBound) {
   window._companySummaryDrawerEscBound = true;
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && state.companySummaryDrawer && state.companySummaryDrawer.isOpen) {
-      window.closeCompanySummaryDrawer();
+    if (e.key === 'Escape') {
+      if (state.companySummaryDrawer && state.companySummaryDrawer.isOpen) {
+        window.closeCompanySummaryDrawer();
+      } else if (state.activeTab === 'obsidian' && state.obsidianState && state.obsidianState.isEditing) {
+        state.obsidianState.isEditing = false;
+        render();
+      }
     }
   });
 }
@@ -20202,7 +21416,7 @@ function renderCompanySummaryDrawer() {
   const isLucroRealTrim = regimeNorm === 'Lucro Real Trimestral';
   const isInEcdScope = isLucroReal || (Array.isArray(state.ecdEcfExtraIds) && state.ecdEcfExtraIds.includes(c.id));
 
-  // 1. Situação do Fechamento Contábil
+  // 1. Informações de Último Fechamento (Mensal + Histórico IA)
   const fechStatus = getFechamentoStatus(c.fechamento);
   const fechMeta = getCompanyFechamentoMeta(c.id, c.fechamento);
   const estagioObj = FECHAMENTO_ESTAGIOS.find(e => e.id === fechMeta.estagio) || FECHAMENTO_ESTAGIOS[0];
@@ -20210,21 +21424,27 @@ function renderCompanySummaryDrawer() {
     ? `${c.fechamento.split('-')[1]}/${c.fechamento.split('-')[0]}`
     : (c.fechamento || 'Não informado');
 
+  const fHistory = (state.auditoriaBalancete && state.auditoriaBalancete.historicoFechamentos)
+    ? state.auditoriaBalancete.historicoFechamentos
+    : JSON.parse(localStorage.getItem('control_historico_fechamentos_ia_v2') || '{}');
+  const iaAuditsList = Array.isArray(fHistory[String(c.id)]) ? fHistory[String(c.id)] : [];
+  const latestIaAudit = iaAuditsList.length > 0 ? iaAuditsList[0] : null;
+
   // 2. Obrigações: PIS/COFINS
   const pisComp = state.selPisComp || autoComp.monthlyComp;
   const pisRec = (state.pisCofinsData || {})[`${c.id}_${pisComp}`] || null;
-  let pisBadge = { label: 'Não aplicável', css: 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700', sub: 'Regime fora do escopo Lucro Real' };
+  let pisBadge = { label: 'Não aplicável', css: 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700', sub: 'Fora do escopo Lucro Real' };
   if (isLucroReal) {
     if (pisRec?.saldoCredor) {
       pisBadge = { label: '🟣 Saldo Credor', css: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30', sub: pisRec.updatedAt ? `Atualizado em ${pisRec.updatedAt}` : 'Dispensado de DARF' };
     } else if (pisRec?.darfEnviado || pisRec?.status === 'Concluída') {
-      pisBadge = { label: '🟢 Concluída (DARF Enviado)', css: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30', sub: pisRec.updatedAt ? `Atualizado em ${pisRec.updatedAt}` : 'Apuração concluída' };
+      pisBadge = { label: '🟢 Concluída', css: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30', sub: pisRec.updatedAt ? `Atualizado em ${pisRec.updatedAt}` : 'DARF enviado' };
     } else if (pisRec?.status === 'Análise') {
       pisBadge = { label: '🟡 Em Análise', css: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30', sub: pisRec.updatedAt ? `Atualizado em ${pisRec.updatedAt}` : 'Em conferência' };
     } else if (pisRec?.status === 'Isenta') {
       pisBadge = { label: '🟣 Isenta', css: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30', sub: 'Isenta na competência' };
     } else {
-      pisBadge = { label: '🔴 Pendente', css: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30', sub: 'Aguardando apuração/envio' };
+      pisBadge = { label: '🔴 Pendente', css: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30', sub: 'Aguardando apuração' };
     }
   }
 
@@ -20255,12 +21475,12 @@ function renderCompanySummaryDrawer() {
       const pagas = [trimRec.p1, trimRec.p2, trimRec.p3].filter(Boolean).length;
       const doneAll = pagas === 3;
       trimBadge = {
-        label: doneAll ? '🟢 3/3 Quotas Enviadas' : `🟡 Parcelado (${pagas}/3 Quotas)`,
+        label: doneAll ? '🟢 3/3 Quotas' : `🟡 Parcelado (${pagas}/3)`,
         css: doneAll ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' : 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
         sub: `1ª: ${trimRec.p1 ? '✓' : '○'} • 2ª: ${trimRec.p2 ? '✓' : '○'} • 3ª: ${trimRec.p3 ? '✓' : '○'}`
       };
     } else if (trimRec?.darfUnica) {
-      trimBadge = { label: '🟢 Concluída (Quota Única)', css: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30', sub: trimRec.updatedAt ? `Atualizado em ${trimRec.updatedAt}` : 'DARF único enviado' };
+      trimBadge = { label: '🟢 Quota Única', css: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30', sub: trimRec.updatedAt ? `Atualizado em ${trimRec.updatedAt}` : 'DARF único enviado' };
     } else {
       trimBadge = { label: '🔴 Pendente', css: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30', sub: 'Aguardando apuração trimestral' };
     }
@@ -20277,374 +21497,537 @@ function renderCompanySummaryDrawer() {
     return 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30';
   };
 
-  // 6. Tarefas, Auditorias IA e Notas Obsidian vinculadas à Empresa
+  // 6. Tarefas vinculadas à Empresa (por empresaId ou menção direta caso sem empresaId)
   const companyTasks = (state.tasks || []).filter(t => t && Number(t.empresaId) === Number(c.id));
   const openTasks = companyTasks.filter(t => !t.concluida);
+  const overdueTasks = openTasks.filter(t => getTaskOverdueInfo(t.data).isOverdue);
   const doneTasks = companyTasks.filter(t => t.concluida);
 
-  const fHistory = (state.auditoriaBalancete && state.auditoriaBalancete.historicoFechamentos)
-    ? state.auditoriaBalancete.historicoFechamentos
-    : JSON.parse(localStorage.getItem('control_historico_fechamentos_ia_v2') || '{}');
-  const iaAuditsCount = (fHistory[String(c.id)] || []).length;
-  const obsidianNotesCount = ((state.obsidianState && state.obsidianState.notes) || []).filter(n => Number(n.empresaId) === Number(c.id)).length;
+  // 7. Notas no Obsidian vinculadas à Empresa
+  const obsidianNotes = ((state.obsidianState && state.obsidianState.notes) || []).filter(n => n && Number(n.empresaId) === Number(c.id));
+  const hasObsidianNotes = obsidianNotes.length > 0;
 
   return `
     <div
-      class="fixed inset-0 z-50 flex justify-end bg-slate-950/55 backdrop-blur-[2px] animate-fadeIn"
+      class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-[3px] animate-fadeIn"
       onclick="closeCompanySummaryDrawer()"
     >
       <div
-        class="drawer-slide-in-right w-full max-w-xl h-full bg-white dark:bg-[#151D2A] border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden"
+        class="w-full max-w-5xl max-h-[92vh] rounded-3xl bg-white dark:bg-[#151D2A] border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden"
         onclick="event.stopPropagation()"
       >
-        <!-- CABEÇALHO FIXO DO DRAWER -->
+        <!-- CABEÇALHO FIXO DO MODAL CENTRALIZADO -->
         <div class="px-6 py-5 border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-r from-slate-50 via-white to-white dark:from-[#1A222C] dark:via-[#151D2A] dark:to-[#151D2A] shrink-0">
-          <div class="flex items-start justify-between gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-2 flex-wrap mb-1.5">
-                <span class="px-2 py-0.5 rounded-md text-[10.5px] font-mono font-extrabold bg-[#F97316]/15 text-[#F97316] border border-[#F97316]/30">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-extrabold bg-[#F97316]/15 text-[#F97316] border border-[#F97316]/30">
                   Cód. ${escapeHtml(c.codigo || c.id)}
                 </span>
-                <span class="px-2 py-0.5 rounded-md text-[10.5px] font-bold bg-[#ECBD56]/15 text-[#B48216] dark:text-[#ECBD56] border border-[#ECBD56]/30">
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-[#ECBD56]/15 text-[#B48216] dark:text-[#ECBD56] border border-[#ECBD56]/30">
                   Classe ${escapeHtml(c.classe || 'A')}
                 </span>
                 ${getRegimeBadge(c.regime)}
               </div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug break-words">
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug break-words">
                 ${escapeHtml(c.nome)}
               </h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                CNPJ: ${escapeHtml(c.cnpj || 'Não informado')}
-              </p>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mt-1">
+                <span class="font-mono">CNPJ: ${escapeHtml(c.cnpj || 'Não informado')}</span>
+                <span>&bull;</span>
+                <span>Responsável: <strong class="text-slate-700 dark:text-slate-200">${escapeHtml(c.colaborador || 'Não atribuído')}</strong></span>
+                ${c.grupo ? `<span>&bull;</span><span>Grupo: <strong class="text-slate-700 dark:text-slate-200">${escapeHtml(c.grupo)}</strong></span>` : ''}
+              </div>
             </div>
 
-            <button
-              type="button"
-              onclick="closeCompanySummaryDrawer()"
-              class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-slate-300 flex items-center justify-center text-sm font-bold transition shrink-0 cursor-pointer"
-              title="Fechar painel (ESC)"
-            >
-              ✕
-            </button>
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <button
+                type="button"
+                onclick="closeCompanySummaryDrawer(); openCompanyModal('edit', ${c.id});"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-[#3C50E0] hover:bg-[#3243be] text-white transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+              >
+                <span>✏️</span>
+                <span>Editar</span>
+              </button>
+              <button
+                type="button"
+                onclick="closeCompanySummaryDrawer(); openFechamentoObsModal(${c.id});"
+                class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>📝</span>
+                <span>Estágio / Nota</span>
+              </button>
+              <button
+                type="button"
+                onclick="closeCompanySummaryDrawer()"
+                class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-slate-300 flex items-center justify-center text-sm font-bold transition cursor-pointer"
+                title="Fechar (ESC)"
+              >
+                ✕
+              </button>
+            </div>
           </div>
 
-          <!-- Ações Rápidas no Topo -->
-          <div class="flex flex-wrap items-center gap-2 mt-4">
-            <button
-              type="button"
-              onclick="closeCompanySummaryDrawer(); openCompanyModal('edit', ${c.id});"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#3C50E0] hover:bg-[#3243be] text-white transition flex items-center gap-1.5 shadow-xs cursor-pointer"
-            >
-              <span>✏️</span>
-              <span>Editar Cadastro</span>
-            </button>
-            <button
-              type="button"
-              onclick="closeCompanySummaryDrawer(); openFechamentoObsModal(${c.id});"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>📝</span>
-              <span>Estágio / Nota</span>
-            </button>
-            <button
-              type="button"
-              onclick="closeCompanySummaryDrawer(); openCompanyModal('view', ${c.id});"
-              class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>📂</span>
-              <span>Histórico Completo</span>
-            </button>
+          <!-- FAIXA DE INDICADORES RÁPIDOS (MOSTRA OBSIDIAN APENAS SE A EMPRESA POSSUIR NOTAS) -->
+          <div class="grid grid-cols-2 ${hasObsidianNotes ? 'md:grid-cols-4' : 'md:grid-cols-3'} gap-3 mt-4">
+            <div class="rounded-2xl bg-white dark:bg-[#121620] border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Último Fechamento</span>
+                <span class="block font-mono text-sm font-black text-slate-900 dark:text-white mt-0.5">${escapeHtml(fechamentoFormatted)}</span>
+              </div>
+              <span class="w-8 h-8 rounded-xl bg-[#F97316]/12 text-[#F97316] flex items-center justify-center text-sm shrink-0">📅</span>
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-[#121620] border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Tarefas</span>
+                <span class="block text-sm font-black ${overdueTasks.length > 0 ? 'text-rose-500' : openTasks.length > 0 ? 'text-amber-500' : 'text-emerald-500'} mt-0.5">
+                  ${openTasks.length} aberta(s) ${overdueTasks.length > 0 ? `<span class="text-[10px] font-bold text-rose-500">(${overdueTasks.length} atr.)</span>` : ''}
+                </span>
+              </div>
+              <span class="w-8 h-8 rounded-xl bg-blue-500/12 text-blue-500 flex items-center justify-center text-sm shrink-0">✓</span>
+            </div>
+
+            ${hasObsidianNotes ? `
+              <div class="rounded-2xl bg-white dark:bg-[#121620] border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Notas no Obsidian</span>
+                  <span class="block text-sm font-black text-purple-600 dark:text-purple-400 mt-0.5">
+                    Sim (${obsidianNotes.length})
+                  </span>
+                </div>
+                <span class="w-8 h-8 rounded-xl bg-purple-500/12 text-purple-500 flex items-center justify-center text-sm shrink-0">🧠</span>
+              </div>
+            ` : ''}
+
+            <div class="rounded-2xl bg-white dark:bg-[#121620] border border-slate-200/80 dark:border-slate-800 px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Auditorias IA</span>
+                <span class="block text-sm font-black text-slate-800 dark:text-white mt-0.5">
+                  ${iaAuditsList.length > 0 ? `${iaAuditsList.length} salva(s)` : 'Sem auditoria'}
+                </span>
+              </div>
+              <span class="w-8 h-8 rounded-xl bg-emerald-500/12 text-emerald-500 flex items-center justify-center text-sm shrink-0">⚡</span>
+            </div>
           </div>
         </div>
 
-        <!-- CORPO ROLÁVEL DO RESUMO -->
-        <div class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <!-- CORPO ROLÁVEL EM 2 COLUNAS EQUILIBRADAS -->
+        <div class="flex-1 overflow-y-auto px-6 py-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-          <!-- BLOCO 1: INFORMAÇÕES BÁSICAS -->
-          <section class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#1A222C]/60 p-4">
-            <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200/70 dark:border-slate-800">
-              <span class="w-6 h-6 rounded-lg bg-[#3C50E0]/10 text-[#3C50E0] dark:text-[#80CAEE] flex items-center justify-center text-xs font-bold">🏢</span>
-              <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                Informações Básicas
-              </h3>
-            </div>
+            <!-- COLUNA ESQUERDA (7 cols): ÚLTIMO FECHAMENTO + TAREFAS + NOTAS OBSIDIAN -->
+            <div class="lg:col-span-7 space-y-5">
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div class="sm:col-span-2 bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Razão Social</span>
-                <span class="block font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(c.nome || '-')}</span>
-              </div>
-
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">CNPJ</span>
-                <span class="block font-mono font-semibold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(c.cnpj || 'Não informado')}</span>
-              </div>
-
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Código Interno</span>
-                <span class="block font-mono font-bold text-[#F97316] mt-0.5">${escapeHtml(c.codigo || c.id)}</span>
-              </div>
-
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Regime Tributário</span>
-                <span class="block font-bold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(c.regime || '-')}</span>
-              </div>
-
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Classe</span>
-                <span class="block font-bold text-slate-800 dark:text-slate-100 mt-0.5">Classe ${escapeHtml(c.classe || 'A')}</span>
-              </div>
-
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Grupo Empresarial</span>
-                <span class="block font-semibold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(c.grupo || 'GERAL')}</span>
-              </div>
-
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Segmento</span>
-                <span class="block font-semibold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(c.segmento || '-')}</span>
-              </div>
-
-              <div class="sm:col-span-2 bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between">
-                <div>
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Responsável / Analista</span>
-                  <span class="block font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(c.colaborador || 'Não atribuído')}</span>
-                </div>
-                <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#80CAEE] text-white font-extrabold text-[11px] flex items-center justify-center shadow-xs">
-                  ${escapeHtml((c.colaborador || 'NA').substring(0, 2).toUpperCase())}
-                </span>
-              </div>
-            </div>
-          </section>
-
-          <!-- BLOCO 2: SITUAÇÃO OPERACIONAL & FECHAMENTO CONTÁBIL -->
-          <section class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#1A222C]/60 p-4 space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-[#F97316]/15 text-[#F97316] flex items-center justify-center text-xs font-bold">📅</span>
-                <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                  Situação Operacional & Fechamento
-                </h3>
-              </div>
-              <button
-                type="button"
-                onclick="goToCompanyInFechamentos(${c.id})"
-                class="text-[11px] font-bold text-[#3C50E0] dark:text-[#80CAEE] hover:underline cursor-pointer"
-              >
-                Abrir em Fechamento →
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Status Atual -->
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Status do Fechamento</span>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold ${fechStatus.css}">
-                  ${fechStatus.label}
-                </span>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
-                  Último mês fechado: <strong class="font-mono text-slate-800 dark:text-white">${escapeHtml(fechamentoFormatted)}</strong>
-                </div>
-              </div>
-
-              <!-- Estágio Atual -->
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Estágio Atual</span>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold border ${estagioObj.css}">
-                  ${estagioObj.label}
-                </span>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
-                  ${fechMeta.updatedAt ? `Atualizado em ${escapeHtml(fechMeta.updatedAt)}` : 'Sem movimentação recente'}
-                </div>
-              </div>
-            </div>
-
-            <!-- Nota Rápida / Gargalo do Fechamento -->
-            ${fechMeta.obs ? `
-              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs">
-                <div class="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
-                  📌 Observação / Pendência Registrada
-                </div>
-                <p class="text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(fechMeta.obs)}</p>
-              </div>
-            ` : `
-              <div class="p-2.5 rounded-xl bg-white/70 dark:bg-[#151D2A]/60 border border-dashed border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
-                <span>Nenhuma observação de gargalo registrada para o fechamento.</span>
-                <button
-                  type="button"
-                  onclick="closeCompanySummaryDrawer(); openFechamentoObsModal(${c.id});"
-                  class="text-[#F97316] font-bold hover:underline shrink-0 ml-2 cursor-pointer"
-                >
-                  + Adicionar nota
-                </button>
-              </div>
-            `}
-          </section>
-
-          <!-- BLOCO 3: OBRIGAÇÕES VINCULADAS (PIS/COFINS, LR MENSAL, LR TRIMESTRAL, ECD/ECF) -->
-          <section class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#1A222C]/60 p-4 space-y-2.5">
-            <div class="flex items-center gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
-              <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">📑</span>
-              <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                Obrigações Fiscais & Acessórias
-              </h3>
-            </div>
-
-            <!-- PIS / COFINS -->
-            <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-                  <span>PIS / COFINS</span>
-                  <span class="text-[10px] font-mono text-slate-400">(${escapeHtml(pisComp)})</span>
-                </div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(pisBadge.sub)}</div>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${pisBadge.css}">
-                ${pisBadge.label}
-              </span>
-            </div>
-
-            <!-- LR Mensal -->
-            ${isLucroRealMensal ? `
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-                    <span>IRPJ / CSLL — LR Mensal</span>
-                    <span class="text-[10px] font-mono text-slate-400">(${escapeHtml(irpjMesComp)})</span>
+              <!-- 1. INFORMAÇÕES DE ÚLTIMO FECHAMENTO -->
+              <section class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#1A222C]/60 p-4 space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-[#F97316]/15 text-[#F97316] flex items-center justify-center text-xs font-bold">📅</span>
+                    <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                      Informações de Último Fechamento
+                    </h3>
                   </div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(mensalBadge.sub)}</div>
+                  <button
+                    type="button"
+                    onclick="goToCompanyInFechamentos(${c.id})"
+                    class="text-[11px] font-bold text-[#3C50E0] dark:text-[#80CAEE] hover:underline cursor-pointer"
+                  >
+                    Abrir em Fechamento →
+                  </button>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${mensalBadge.css}">
-                  ${mensalBadge.label}
-                </span>
-              </div>
-            ` : ''}
 
-            <!-- LR Trimestral -->
-            ${isLucroRealTrim ? `
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-                    <span>IRPJ / CSLL — LR Trimestral</span>
-                    <span class="text-[10px] font-mono text-slate-400">(${escapeHtml(trimComp)})</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Competência Fechada</span>
+                    <div class="text-base font-mono font-black text-slate-900 dark:text-white mt-1">${escapeHtml(fechamentoFormatted)}</div>
+                    <div class="text-[10.5px] text-slate-400 mt-0.5">Ideal: ${escapeHtml(autoComp.monthlyComp)}</div>
                   </div>
-                  <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(trimBadge.sub)}</div>
+
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Situação do Prazo</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold ${fechStatus.css}">
+                      ${fechStatus.label}
+                    </span>
+                  </div>
+
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Estágio Atual</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${estagioObj.css}">
+                      ${estagioObj.label}
+                    </span>
+                    <div class="text-[10px] text-slate-400 mt-1">
+                      ${fechMeta.updatedAt ? `Atualizado: ${escapeHtml(fechMeta.updatedAt)}` : 'Sem movimentação'}
+                    </div>
+                  </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border shrink-0 ${trimBadge.css}">
-                  ${trimBadge.label}
-                </span>
-              </div>
-            ` : ''}
 
-            <!-- ECD / ECF -->
-            <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
-                  <span>ECD / ECF (SPED)</span>
-                  <span class="text-[10px] font-mono text-slate-400">(Exercício ${escapeHtml(shortEcdYear)})</span>
-                </div>
-                ${!isInEcdScope ? `
-                  <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold border bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700">
-                    Fora do escopo
-                  </span>
-                ` : ''}
-              </div>
-
-              ${isInEcdScope ? `
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${getEcdPillClass(ecdRec.ecdStatus)}">
-                    ECD: ${escapeHtml(ecdRec.ecdStatus || 'Pendente')}
-                  </span>
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${getEcdPillClass(ecdRec.ecfStatus)}">
-                    ECF: ${escapeHtml(ecdRec.ecfStatus || 'Pendente')}
-                  </span>
-                </div>
-                ${ecdRec.justificativa ? `
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/[0.03] px-2.5 py-1.5 rounded-lg border border-slate-200/60 dark:border-slate-800">
-                    <strong>Obs.:</strong> ${escapeHtml(ecdRec.justificativa)}
-                  </p>
-                ` : ''}
-              ` : `
-                <p class="text-[11px] text-slate-400">Empresa não obrigada no escopo padrão de Lucro Real.</p>
-              `}
-            </div>
-          </section>
-
-          <!-- BLOCO 4: TAREFAS, AUDITORIAS IA & NOTAS OBSIDIAN -->
-          <section class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#1A222C]/60 p-4 space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
-              <div class="flex items-center gap-2">
-                <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs font-bold">✓</span>
-                <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                  Tarefas & Registros Vinculados
-                </h3>
-              </div>
-              <button
-                type="button"
-                onclick="goToCompanyInTarefas(${c.id})"
-                class="text-[11px] font-bold text-[#3C50E0] dark:text-[#80CAEE] hover:underline cursor-pointer"
-              >
-                Ver Tarefas →
-              </button>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5 text-center">
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <div class="text-lg font-black ${openTasks.length > 0 ? 'text-amber-500' : 'text-emerald-500'}">${openTasks.length}</div>
-                <div class="text-[10px] font-bold text-slate-400 uppercase">Tarefas Abertas</div>
-              </div>
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <div class="text-lg font-black text-[#F97316]">${iaAuditsCount}</div>
-                <div class="text-[10px] font-bold text-slate-400 uppercase">Auditorias IA</div>
-              </div>
-              <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
-                <div class="text-lg font-black text-purple-500">${obsidianNotesCount}</div>
-                <div class="text-[10px] font-bold text-slate-400 uppercase">Notas Obsidian</div>
-              </div>
-            </div>
-
-            ${openTasks.length > 0 ? `
-              <div class="space-y-1.5 pt-1">
-                <div class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Pendências Ativas (${openTasks.length})</div>
-                ${openTasks.slice(0, 4).map(t => {
-                  const ov = getTaskOverdueInfo(t.data);
-                  return `
-                    <div
-                      onclick="goToCompanyInTarefas(${c.id})"
-                      class="p-2.5 rounded-xl bg-white dark:bg-[#151D2A] border border-slate-200/70 dark:border-slate-800/80 hover:border-[#3C50E0]/50 transition cursor-pointer flex items-center justify-between gap-2"
-                    >
-                      <div class="min-w-0">
-                        <div class="text-xs font-bold text-slate-800 dark:text-white truncate">${escapeHtml(t.titulo)}</div>
-                        <div class="text-[10.5px] text-slate-400 mt-0.5">Prazo: ${formatBrazilianDate(t.data) || 'Sem data'}</div>
+                <!-- Observação / Gargalo do Fechamento -->
+                ${fechMeta.obs ? `
+                  <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs flex items-start justify-between gap-3">
+                    <div>
+                      <div class="text-[10px] font-black uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-0.5">
+                        📌 Observação / Gargalo do Fechamento
                       </div>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${ov.css}">
-                        ${ov.label}
+                      <p class="text-slate-700 dark:text-slate-200 leading-relaxed">${escapeHtml(fechMeta.obs)}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="closeCompanySummaryDrawer(); openFechamentoObsModal(${c.id});"
+                      class="text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:underline shrink-0 cursor-pointer"
+                    >
+                      Editar
+                    </button>
+                  </div>
+                ` : `
+                  <div class="p-2.5 rounded-xl bg-white/80 dark:bg-[#151D2A]/60 border border-dashed border-slate-200 dark:border-slate-800 text-[11px] text-slate-400 flex items-center justify-between">
+                    <span>Nenhuma observação de gargalo registrada para o fechamento.</span>
+                    <button
+                      type="button"
+                      onclick="closeCompanySummaryDrawer(); openFechamentoObsModal(${c.id});"
+                      class="text-[#F97316] font-bold hover:underline shrink-0 ml-2 cursor-pointer"
+                    >
+                      + Adicionar nota
+                    </button>
+                  </div>
+                `}
+
+                <!-- Último Pré-Fechamento / Auditoria IA (se houver) -->
+                ${latestIaAudit ? `
+                  <div class="p-3 rounded-xl bg-white dark:bg-[#151D2A] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-[10px] font-black uppercase tracking-wider text-[#3C50E0] dark:text-[#80CAEE]">
+                        ⚡ Última Auditoria IA (${escapeHtml(latestIaAudit.competencia || fechamentoFormatted)})
+                      </div>
+                      <div class="text-xs font-bold text-slate-800 dark:text-white truncate mt-0.5">
+                        ${escapeHtml(latestIaAudit.arquivoNome || latestIaAudit.balanceteNome || 'Balancete Auditado')}
+                      </div>
+                      <div class="text-[10.5px] text-slate-400 mt-0.5">
+                        ${latestIaAudit.dataAuditoria ? `Auditado em ${escapeHtml(latestIaAudit.dataAuditoria)}` : 'Registro salvo no histórico'}
+                        ${latestIaAudit.kpis ? ` &bull; 🔴 ${latestIaAudit.kpis.criticos || 0} crítico(s) &bull; 🟡 ${latestIaAudit.kpis.atencoes || 0} atenção` : ''}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="closeCompanySummaryDrawer(); state.companyModalTab = 'fechamentos'; openCompanyModal('view', ${c.id});"
+                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-[#3C50E0]/10 text-[#3C50E0] dark:text-[#80CAEE] hover:bg-[#3C50E0]/20 transition shrink-0 cursor-pointer"
+                    >
+                      Ver Auditoria
+                    </button>
+                  </div>
+                ` : ''}
+              </section>
+
+              <!-- 2. INFORMAÇÕES DE TAREFAS -->
+              <section class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#1A222C]/60 p-4 space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs font-bold">✓</span>
+                    <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                      Tarefas da Empresa
+                    </h3>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/15 text-blue-600 dark:text-blue-300">
+                      ${openTasks.length} aberta(s) &bull; ${doneTasks.length} concluída(s)
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="goToCompanyInTarefas(${c.id})"
+                    class="text-[11px] font-bold text-[#3C50E0] dark:text-[#80CAEE] hover:underline cursor-pointer"
+                  >
+                    Ver em Tarefas →
+                  </button>
+                </div>
+
+                ${openTasks.length > 0 ? `
+                  <div class="space-y-2">
+                    ${openTasks.slice(0, 5).map(t => {
+                      const ov = getTaskOverdueInfo(t.data);
+                      const urgBadge = t.urgencia === 'Alta'
+                        ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                        : t.urgencia === 'Media'
+                        ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
+                        : 'bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-300';
+                      return `
+                        <div
+                          onclick="goToCompanyInTarefas(${c.id})"
+                          class="p-3 rounded-xl bg-white dark:bg-[#151D2A] border border-slate-200/70 dark:border-slate-800/80 hover:border-[#3C50E0]/50 transition cursor-pointer flex items-start justify-between gap-3"
+                        >
+                          <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="text-xs font-bold text-slate-800 dark:text-white truncate">${escapeHtml(t.titulo)}</span>
+                              <span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold uppercase ${urgBadge}">${escapeHtml(t.urgencia || 'Normal')}</span>
+                            </div>
+                            ${t.descricao ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">${escapeHtml(t.descricao)}</p>` : ''}
+                            <div class="text-[10.5px] text-slate-400 mt-1">
+                              Prazo: <strong class="text-slate-600 dark:text-slate-300">${formatBrazilianDate(t.data) || 'Sem data'}</strong>
+                            </div>
+                          </div>
+                          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${ov.css}">
+                            ${ov.label}
+                          </span>
+                        </div>
+                      `;
+                    }).join('')}
+                    ${openTasks.length > 5 ? `
+                      <div class="text-[11px] text-center text-slate-400">
+                        + ${openTasks.length - 5} tarefa(s) aberta(s) adicional(is)
+                      </div>
+                    ` : ''}
+                  </div>
+                ` : `
+                  <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 font-semibold flex items-center justify-between gap-2">
+                    <span>✓ Nenhuma tarefa pendente para esta empresa (${doneTasks.length} concluída(s)).</span>
+                  </div>
+                `}
+
+                ${doneTasks.length > 0 ? `
+                  <div class="pt-1">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Últimas Concluídas</div>
+                    <div class="space-y-1.5">
+                      ${doneTasks.slice(0, 2).map(t => `
+                        <div class="px-3 py-2 rounded-xl bg-white/70 dark:bg-[#151D2A]/50 border border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between gap-2 text-xs opacity-80">
+                          <span class="truncate line-through text-slate-500 dark:text-slate-400 font-medium">${escapeHtml(t.titulo)}</span>
+                          <span class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 shrink-0">✓ Concluída</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </section>
+
+              <!-- 3. NOTAS NO OBSIDIAN (EXIBE CARDS APENAS SE HOUVER NOTAS; CASO CONTRÁRIO, APENAS BOTÃO "+ ADICIONAR NOVA NOTA") -->
+              ${hasObsidianNotes ? `
+                <section class="rounded-2xl border border-purple-500/25 bg-purple-500/[0.03] dark:bg-[#1A222C]/70 p-4 space-y-3">
+                  <div class="flex items-center justify-between pb-2 border-b border-purple-500/15">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs font-bold">🧠</span>
+                      <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                        Notas no Obsidian
+                      </h3>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-600 text-white">
+                        ✓ ${obsidianNotes.length} nota(s) vinculada(s)
                       </span>
                     </div>
-                  `;
-                }).join('')}
-                ${openTasks.length > 4 ? `
-                  <div class="text-[11px] text-center text-slate-400 pt-0.5">
-                    + ${openTasks.length - 4} tarefa(s) adicional(is)
+                    <button
+                      type="button"
+                      onclick="createCompanyObsidianNote(${c.id})"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-purple-600 hover:bg-purple-500 text-white transition cursor-pointer shadow-2xs"
+                    >
+                      + Adicionar Nova Nota
+                    </button>
+                  </div>
+
+                  <div class="space-y-2">
+                    ${obsidianNotes.slice(0, 4).map(n => `
+                      <div
+                        onclick="openCompanyObsidianNote('${n.id}')"
+                        class="p-3 rounded-xl bg-white dark:bg-[#151D2A] border border-purple-500/20 hover:border-purple-500 transition cursor-pointer space-y-1.5"
+                      >
+                        <div class="flex items-start justify-between gap-2">
+                          <h4 class="text-xs font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(n.titulo || 'Nota sem título')}</h4>
+                          <span class="text-[10px] font-mono text-slate-400 shrink-0">${escapeHtml(n.dataAtualizacao || '')}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                          ${escapeHtml((n.conteudo || '').replace(/[#*`_]/g, ''))}
+                        </p>
+                        <div class="flex items-center justify-between gap-2 pt-1">
+                          <div class="flex flex-wrap gap-1">
+                            ${(n.tags || []).map(tag => `<span class="text-[9.5px] font-mono font-bold text-purple-600 dark:text-purple-400 bg-purple-500/10 px-1.5 py-0.5 rounded">#${escapeHtml(tag)}</span>`).join('')}
+                          </div>
+                          <span class="text-[11px] font-bold text-purple-600 dark:text-purple-400 shrink-0">Abrir no Obsidian →</span>
+                        </div>
+                      </div>
+                    `).join('')}
+                    ${obsidianNotes.length > 4 ? `
+                      <div class="text-[11px] text-center text-purple-500 font-semibold">
+                        + ${obsidianNotes.length - 4} nota(s) adicional(is) no Obsidian
+                      </div>
+                    ` : ''}
+                  </div>
+                </section>
+              ` : `
+                <div class="flex justify-start">
+                  <button
+                    type="button"
+                    onclick="createCompanyObsidianNote(${c.id})"
+                    class="px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-500/10 hover:bg-purple-600 text-purple-600 dark:text-purple-400 hover:text-white border border-purple-500/25 transition flex items-center gap-1.5 cursor-pointer"
+                  >
+                    <span>+</span>
+                    <span>Adicionar Nova Nota</span>
+                  </button>
+                </div>
+              `}
+
+            </div>
+
+            <!-- COLUNA DIREITA (5 cols): INFORMAÇÕES BÁSICAS + OBRIGAÇÕES FISCAIS -->
+            <div class="lg:col-span-5 space-y-5">
+
+              <!-- 4. INFORMAÇÕES BÁSICAS -->
+              <section class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#1A222C]/60 p-4">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                  <span class="w-6 h-6 rounded-lg bg-[#3C50E0]/10 text-[#3C50E0] dark:text-[#80CAEE] flex items-center justify-center text-xs font-bold">🏢</span>
+                  <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    Informações Básicas
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                  <div class="col-span-2 bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Razão Social</span>
+                    <span class="block font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(c.nome || '-')}</span>
+                  </div>
+
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">CNPJ</span>
+                    <span class="block font-mono font-semibold text-slate-800 dark:text-slate-100 mt-0.5 break-all">${escapeHtml(c.cnpj || 'Não informado')}</span>
+                  </div>
+
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Código Interno</span>
+                    <span class="block font-mono font-bold text-[#F97316] mt-0.5">${escapeHtml(c.codigo || c.id)}</span>
+                  </div>
+
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Regime Tributário</span>
+                    <span class="block font-bold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(c.regime || '-')}</span>
+                  </div>
+
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Classe</span>
+                    <span class="block font-bold text-slate-800 dark:text-slate-100 mt-0.5">Classe ${escapeHtml(c.classe || 'A')}</span>
+                  </div>
+
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Grupo Empresarial</span>
+                    <span class="block font-semibold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(c.grupo || 'GERAL')}</span>
+                  </div>
+
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Segmento</span>
+                    <span class="block font-semibold text-slate-800 dark:text-slate-100 mt-0.5">${escapeHtml(c.segmento || '-')}</span>
+                  </div>
+
+                  <div class="col-span-2 bg-white dark:bg-[#151D2A] rounded-xl p-2.5 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between">
+                    <div>
+                      <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Responsável / Analista</span>
+                      <span class="block font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(c.colaborador || 'Não atribuído')}</span>
+                    </div>
+                    <span class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#80CAEE] text-white font-extrabold text-[11px] flex items-center justify-center shadow-xs">
+                      ${escapeHtml((c.colaborador || 'NA').substring(0, 2).toUpperCase())}
+                    </span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 5. OBRIGAÇÕES FISCAIS & ACESSÓRIAS -->
+              <section class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-[#1A222C]/60 p-4 space-y-2.5">
+                <div class="flex items-center gap-2 pb-2 border-b border-slate-200/70 dark:border-slate-800">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-bold">📑</span>
+                  <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    Obrigações Fiscais & Acessórias
+                  </h3>
+                </div>
+
+                <!-- PIS / COFINS -->
+                <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                      <span>PIS / COFINS</span>
+                      <span class="text-[10px] font-mono text-slate-400">(${escapeHtml(pisComp)})</span>
+                    </div>
+                    <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(pisBadge.sub)}</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[10.5px] font-bold border shrink-0 ${pisBadge.css}">
+                    ${pisBadge.label}
+                  </span>
+                </div>
+
+                <!-- LR Mensal -->
+                ${isLucroRealMensal ? `
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                        <span>LR Mensal</span>
+                        <span class="text-[10px] font-mono text-slate-400">(${escapeHtml(irpjMesComp)})</span>
+                      </div>
+                      <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(mensalBadge.sub)}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[10.5px] font-bold border shrink-0 ${mensalBadge.css}">
+                      ${mensalBadge.label}
+                    </span>
                   </div>
                 ` : ''}
-              </div>
-            ` : `
-              <div class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-2.5 text-center">
-                ✓ Nenhuma tarefa pendente para esta empresa (${doneTasks.length} concluída(s)).
-              </div>
-            `}
-          </section>
 
+                <!-- LR Trimestral -->
+                ${isLucroRealTrim ? `
+                  <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                        <span>LR Trimestral</span>
+                        <span class="text-[10px] font-mono text-slate-400">(${escapeHtml(trimComp)})</span>
+                      </div>
+                      <div class="text-[10.5px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${escapeHtml(trimBadge.sub)}</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full text-[10.5px] font-bold border shrink-0 ${trimBadge.css}">
+                      ${trimBadge.label}
+                    </span>
+                  </div>
+                ` : ''}
+
+                <!-- ECD / ECF -->
+                <div class="bg-white dark:bg-[#151D2A] rounded-xl p-3 border border-slate-200/70 dark:border-slate-800/80 space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1.5">
+                      <span>ECD / ECF</span>
+                      <span class="text-[10px] font-mono text-slate-400">(${escapeHtml(shortEcdYear)})</span>
+                    </div>
+                    ${!isInEcdScope ? `
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700">
+                        Fora do escopo
+                      </span>
+                    ` : ''}
+                  </div>
+
+                  ${isInEcdScope ? `
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold border ${getEcdPillClass(ecdRec.ecdStatus)}">
+                        ECD: ${escapeHtml(ecdRec.ecdStatus || 'Pendente')}
+                      </span>
+                      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-bold border ${getEcdPillClass(ecdRec.ecfStatus)}">
+                        ECF: ${escapeHtml(ecdRec.ecfStatus || 'Pendente')}
+                      </span>
+                    </div>
+                    ${ecdRec.justificativa ? `
+                      <p class="text-[10.5px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/[0.03] px-2.5 py-1.5 rounded-lg border border-slate-200/60 dark:border-slate-800">
+                        <strong>Obs.:</strong> ${escapeHtml(ecdRec.justificativa)}
+                      </p>
+                    ` : ''}
+                  ` : `
+                    <p class="text-[10.5px] text-slate-400">Regime não obrigado no escopo padrão de Lucro Real.</p>
+                  `}
+                </div>
+              </section>
+
+            </div>
+          </div>
         </div>
 
-        <!-- RODAPÉ DO DRAWER -->
+        <!-- RODAPÉ DO MODAL -->
         <div class="px-6 py-3.5 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-[#121620] flex items-center justify-between shrink-0">
-          <span class="text-[11px] text-slate-400">Resumo consolidado em tempo real</span>
+          <button
+            type="button"
+            onclick="closeCompanySummaryDrawer(); openCompanyModal('view', ${c.id});"
+            class="text-xs font-bold text-[#3C50E0] dark:text-[#80CAEE] hover:underline flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>📂</span>
+            <span>Abrir Histórico Completo da Empresa</span>
+          </button>
           <button
             type="button"
             onclick="closeCompanySummaryDrawer()"
-            class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-white/10 hover:bg-slate-300/80 dark:hover:bg-white/15 text-slate-800 dark:text-white transition cursor-pointer"
+            class="px-5 py-2 rounded-xl text-xs font-bold bg-slate-200/80 dark:bg-white/10 hover:bg-slate-300/80 dark:hover:bg-white/15 text-slate-800 dark:text-white transition cursor-pointer"
           >
             Fechar
           </button>
@@ -20699,7 +22082,7 @@ function renderEditTaskModal() {
   const t = state.taskModal.task;
   if (!t) return '';
 
-  const isCalendarContext = state.activeTab === 'calendario' || Boolean(t.isCalendarEvent) || Boolean(t.horaInicio);
+  const isCalendarContext = state.activeTab === 'calendario' || Boolean(t.isCalendarEvent);
 
   return `
     <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn" onclick="closeEditTaskModal()">
@@ -20753,22 +22136,22 @@ function renderEditTaskModal() {
             })}
           </div>
 
-          <!-- Metadados: Data e Urgência (Horários exclusivos para Eventos do Calendário) -->
-          <div class="grid grid-cols-1 ${isCalendarContext ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3 items-end">
-            <div>
-              <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">
-                ${isCalendarContext ? 'Data do Evento *' : 'Data Limite / Prazo *'}
-              </label>
-              <input
-                type="date"
-                id="edit-task-date"
-                required
-                value="${t.data || new Date().toISOString().split('T')[0]}"
-                class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#3C50E0] cursor-pointer"
-              />
-            </div>
+          <!-- Data e Horários: exibidos exclusivamente ao agendar no Calendário -->
+          ${isCalendarContext ? `
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">
+                  Data do Evento *
+                </label>
+                <input
+                  type="date"
+                  id="edit-task-date"
+                  required
+                  value="${t.data || new Date().toISOString().split('T')[0]}"
+                  class="w-full px-3 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#3C50E0] cursor-pointer"
+                />
+              </div>
 
-            ${isCalendarContext ? `
               <!-- Bloco de Horários Otimizado com Validação Dinâmica de Início e Fim -->
               <div class="sm:col-span-2 grid grid-cols-2 gap-2">
                 <div>
@@ -20794,36 +22177,47 @@ function renderEditTaskModal() {
                   />
                 </div>
               </div>
-            ` : ''}
+            </div>
+          ` : ''}
 
-            ${!isCalendarContext ? `
-              <div>
-                <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Nível de Urgência</label>
-                <select
-                  id="edit-task-urgency"
-                  class="w-full px-3.5 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#3C50E0]"
-                >
-                  <option value="Alta" ${t.urgencia === 'Alta' ? 'selected' : ''}>Alta</option>
-                  <option value="Media" ${t.urgencia === 'Media' ? 'selected' : ''}>Média</option>
-                  <option value="Baixa" ${t.urgencia === 'Baixa' ? 'selected' : ''}>Baixa</option>
-                </select>
-              </div>
-            ` : ''}
-          </div>
-
+          <!-- Nível de Urgência / Prioridade (+ Data de Vencimento lado a lado para Tarefas) -->
           ${isCalendarContext ? `
             <div>
               <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Nível de Urgência / Prioridade</label>
               <select
                 id="edit-task-urgency"
-                class="w-full px-3.5 py-2 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#3C50E0]"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#3C50E0]"
               >
                 <option value="Alta" ${t.urgencia === 'Alta' ? 'selected' : ''}>Alta</option>
                 <option value="Media" ${t.urgencia === 'Media' ? 'selected' : ''}>Média</option>
                 <option value="Baixa" ${t.urgencia === 'Baixa' ? 'selected' : ''}>Baixa</option>
               </select>
             </div>
-          ` : ''}
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Nível de Urgência / Prioridade</label>
+                <select
+                  id="edit-task-urgency"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#3C50E0]"
+                >
+                  <option value="Alta" ${t.urgencia === 'Alta' ? 'selected' : ''}>Alta</option>
+                  <option value="Media" ${t.urgencia === 'Media' ? 'selected' : ''}>Média</option>
+                  <option value="Baixa" ${t.urgencia === 'Baixa' ? 'selected' : ''}>Baixa</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">Data de Vencimento</label>
+                <input
+                  type="date"
+                  id="edit-task-date"
+                  value="${t.data || ''}"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/80 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-[#3C50E0] cursor-pointer"
+                />
+              </div>
+            </div>
+          `}
 
           <div class="pt-4 flex items-center justify-end gap-3 border-t border-gray-100 dark:border-gray-800">
             <button
@@ -20838,7 +22232,7 @@ function renderEditTaskModal() {
               id="save-task-btn"
               class="px-6 py-2.5 rounded-xl font-bold text-xs text-white bg-[#12131F] dark:bg-[#ECBD56] dark:text-gray-950 hover:opacity-90 active:scale-95 transition shadow-sm flex items-center gap-2 cursor-pointer"
             >
-              <span>Salvar Alterações</span>
+              <span>${t.id ? 'Salvar Alterações' : (isCalendarContext ? 'Salvar Evento' : 'Criar Tarefa')}</span>
             </button>
           </div>
         </form>
@@ -20961,7 +22355,7 @@ function attachEventHandlers() {
           // Lê matriz de linhas (header: 1) para mapear fielmente as 8 colunas por índice ou por cabeçalho
           const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
           if (!rows || rows.length <= 1) {
-            alert("A planilha selecionada está vazia ou sem dados válidos.");
+            window.showToast("A planilha selecionada está vazia ou sem dados válidos.", 'warning', 'Importação vazia');
             return;
           }
 
@@ -21002,12 +22396,12 @@ function attachEventHandlers() {
             state.companies = imported;
             saveStorage({ replaceCompanies: true });
             render();
-            alert(`Sucesso! ${imported.length} empresas importadas e salvas na nuvem (Supabase) respeitando estritamente a ordem das 8 colunas:\n1. Código\n2. Grupo\n3. Empresa\n4. CNPJ\n5. Classe\n6. Regime Tributário\n7. Responsável\n8. Segmento`);
+            window.showToast(`${imported.length} empresas importadas e sincronizadas com a nuvem.`, 'success', 'Importação concluída');
           } else {
-            alert("Nenhuma empresa válida encontrada na planilha.");
+            window.showToast("Nenhuma empresa válida encontrada na planilha.", 'warning', 'Sem registros');
           }
         } catch (err) {
-          alert('Erro ao processar a planilha. Verifique o arquivo Excel.');
+          window.showToast('Erro ao processar a planilha. Verifique o arquivo Excel.', 'error', 'Falha na importação');
         }
       };
       reader.readAsArrayBuffer(file);
@@ -21086,7 +22480,8 @@ function attachEventHandlers() {
       const title = document.getElementById('edit-task-title').value.trim();
       const desc = document.getElementById('edit-task-desc').value.trim();
       const companyVal = document.getElementById('edit-task-company')?.value;
-      const date = document.getElementById('edit-task-date').value;
+      const dateEl = document.getElementById('edit-task-date');
+      const date = dateEl ? dateEl.value : (id ? (state.taskModal.task.data || '') : '');
       const horaInicio = document.getElementById('edit-task-hora-inicio')?.value || null;
       let horaFim = document.getElementById('edit-task-hora-fim')?.value || null;
       const urg = document.getElementById('edit-task-urgency')?.value || 'Media';
@@ -21095,7 +22490,7 @@ function attachEventHandlers() {
 
       // Validação estrita: se houver hora início e hora fim, hora fim não pode ser menor
       if (horaInicio && horaFim && horaFim < horaInicio) {
-        alert(`⚠️ O horário final (${horaFim}) não pode ser anterior ao horário inicial (${horaInicio}). Ajustando automaticamente.`);
+        window.showToast(`Horário final (${horaFim}) ajustado para não ficar anterior ao inicial (${horaInicio}).`, 'warning', 'Horário ajustado');
         horaFim = horaInicio;
       }
 
@@ -21107,24 +22502,24 @@ function attachEventHandlers() {
           t.titulo = title;
           t.descricao = desc;
           t.empresaId = companyVal ? Number(companyVal) : null;
-          t.data = date;
+          if (dateEl) t.data = date;
           if (horaInicio) t.horaInicio = horaInicio;
           if (horaFim) t.horaFim = horaFim;
           t.urgencia = urg;
           targetTask = t;
         }
       } else {
-        // Create new task (e.g. from Calendário "Adicionar Evento")
+        // Create new task (sem exigir data/hora na aba Tarefas)
         const today = new Date().toISOString().split('T')[0];
         targetTask = {
           id: generateSafeId(),
           titulo: title,
           descricao: desc,
           empresaId: companyVal ? Number(companyVal) : null,
-          data: date,
+          data: date || '',
           urgencia: urg,
           concluida: false,
-          kanbanStatus: 'pendentes',
+          kanbanStatus: state.taskModal.task.kanbanStatus || 'pendentes',
           createdAt: today
         };
         if (horaInicio) targetTask.horaInicio = horaInicio;
@@ -21134,6 +22529,11 @@ function attachEventHandlers() {
 
       // 1. Resposta instantânea e fechamento do modal (sem lentidão para o usuário)
       closeEditTaskModal();
+      window.showToast(
+        id ? `Tarefa "${title}" atualizada.` : `Tarefa "${title}" criada com sucesso.`,
+        'success',
+        id ? 'Tarefa atualizada' : 'Nova tarefa'
+      );
 
       // 2. Persistência em nuvem e armazenamento local em background desacoplado
       const userId = dataService.getActiveUserKey();
@@ -21192,12 +22592,18 @@ function attachEventHandlers() {
           targetComp = state.companies[idx];
         }
       }
+      const wasEdit = state.modal.mode === 'edit';
       const userId = dataService.getActiveUserKey();
       if (userId && targetComp) {
         await dataService.upsertEmpresa(targetComp, userId);
       }
       await saveStorage({ replaceCompanies: true });
       closeCompanyModal();
+      window.showToast(
+        targetComp ? `"${targetComp.nome}" ${wasEdit ? 'atualizada' : 'cadastrada'} com sucesso.` : 'Cadastro salvo com sucesso.',
+        'success',
+        wasEdit ? 'Empresa atualizada' : 'Nova empresa'
+      );
     });
   }
 
@@ -21431,10 +22837,18 @@ window.togglePisSaldoCredorAsync = async (id, checked) => {
   await saveStorage();
 };
 
-window.resetPisMonth = () => {
-  if (confirm(`Resetar todas as empresas para Pendente em ${state.selPisComp}?`)) {
+window.resetPisMonth = async () => {
+  const ok = await window.showConfirmDialog({
+    title: `Resetar PIS / COFINS (${state.selPisComp})?`,
+    message: `Todas as empresas desta competência voltarão para o status Pendente.`,
+    confirmText: 'Resetar competência',
+    cancelText: 'Cancelar',
+    variant: 'warning'
+  });
+  if (ok) {
     state.companies.forEach(c => { state.pisCofinsData[`${c.id}_${state.selPisComp}`] = { status: 'Pendente', darfEnviado: false, saldoCredor: false }; });
     saveStorage(); render();
+    window.showToast(`Competência ${state.selPisComp} resetada para Pendente.`, 'warning', 'PIS / COFINS');
   }
 };
 window.setTrim = (t) => { state.selTrim = t; render(); };
@@ -21571,7 +22985,7 @@ window.saveEcdEcfModal = () => {
   const just = (document.getElementById('ecd-modal-justificativa')?.value || '').trim();
 
   if ((ecdSt === 'Desconsiderada' || ecfSt === 'Desconsiderada') && !just) {
-    alert('Por favor, informe a justificativa para marcar a obrigação como Desconsiderada.');
+    window.showToast('Informe a justificativa para marcar a obrigação como Desconsiderada.', 'warning', 'Justificativa obrigatória');
     document.getElementById('ecd-modal-justificativa')?.focus();
     return;
   }
@@ -21612,7 +23026,7 @@ window.saveEcdEcfModal = () => {
         state.ecdEcfExtraIds.push(targetCompanyId);
       }
     } else {
-      alert('Selecione uma empresa existente na lista ou preencha o Nome da Empresa para cadastrar uma nova.');
+      window.showToast('Selecione uma empresa existente na lista ou preencha o Nome da Empresa.', 'warning', 'Campos obrigatórios');
       return;
     }
   }
@@ -21631,11 +23045,19 @@ window.saveEcdEcfModal = () => {
   saveStorage();
   render();
 };
-window.removeEcdEcfExtraCompany = (id) => {
-  if (confirm('Remover esta empresa avulsa da listagem de ECD / ECF? (O cadastro principal da empresa será mantido)')) {
+window.removeEcdEcfExtraCompany = async (id) => {
+  const ok = await window.showConfirmDialog({
+    title: 'Remover empresa avulsa de ECD / ECF?',
+    message: 'A empresa será removida apenas desta listagem. O cadastro principal será mantido.',
+    confirmText: 'Remover da lista',
+    cancelText: 'Cancelar',
+    variant: 'warning'
+  });
+  if (ok) {
     state.ecdEcfExtraIds = (state.ecdEcfExtraIds || []).filter(x => x !== id);
     saveStorage();
     render();
+    window.showToast('Empresa avulsa removida da listagem ECD / ECF.', 'info', 'ECD / ECF');
   }
 };
 window.openEditCompanyModal = (id) => {
@@ -21684,13 +23106,14 @@ window.bulkCompleteTasks = async () => {
   state.selectedTaskIds = [];
   saveStorage();
   render();
-  alert(`✅ ${count} tarefa(s) concluída(s) com sucesso!`);
+  window.showToast(`${count} tarefa(s) concluída(s) com sucesso!`, 'success', 'Tarefas concluídas');
 };
 
 window.bulkRescheduleTasks = async () => {
   if (state.selectedTaskIds.length === 0) return;
   const newDate = prompt("Digite a nova Data Meta para as tarefas selecionadas (formato AAAA-MM-DD):", new Date().toISOString().split('T')[0]);
   if (!newDate) return;
+  const count = state.selectedTaskIds.length;
   const userId = dataService.getActiveUserKey();
   for (const id of state.selectedTaskIds) {
     const t = state.tasks.find(x => x.id === id);
@@ -21707,12 +23130,20 @@ window.bulkRescheduleTasks = async () => {
   state.selectedTaskIds = [];
   saveStorage();
   render();
-  alert(`📅 Tarefas reagendadas com sucesso para ${formatBrazilianDate(newDate)}!`);
+  window.showToast(`${count} tarefa(s) reagendada(s) para ${formatBrazilianDate(newDate)}.`, 'success', 'Datas atualizadas');
 };
 
 window.bulkDeleteTasks = async () => {
   if (state.selectedTaskIds.length === 0) return;
-  if (!confirm(`Confirma a exclusão de ${state.selectedTaskIds.length} tarefa(s) selecionada(s)?`)) return;
+  const count = state.selectedTaskIds.length;
+  const ok = await window.showConfirmDialog({
+    title: `Excluir ${count} tarefa(s) selecionada(s)?`,
+    message: 'Esta ação removerá permanentemente todas as tarefas marcadas da base local e da nuvem.',
+    confirmText: `Excluir (${count})`,
+    cancelText: 'Cancelar',
+    variant: 'danger'
+  });
+  if (!ok) return;
   const userId = dataService.getActiveUserKey();
   for (const id of state.selectedTaskIds) {
     if (userId) await dataService.deleteTarefa(id, userId);
@@ -21721,6 +23152,7 @@ window.bulkDeleteTasks = async () => {
   state.selectedTaskIds = [];
   saveStorage();
   render();
+  window.showToast(`${count} tarefa(s) excluída(s) com sucesso.`, 'info', 'Tarefas removidas');
 };
 
 // Painel Lateral (Drawer) de Detalhes da Tarefa
@@ -21896,7 +23328,15 @@ window.toggleTaskComplete = async (id) => {
 };
 window.deleteTask = async (id) => {
   state.activeTaskMenuId = null;
-  if (confirm('Deseja excluir esta tarefa?')) {
+  const t = (state.tasks || []).find(x => String(x.id) === String(id));
+  const ok = await window.showConfirmDialog({
+    title: 'Excluir esta tarefa?',
+    message: t ? `A tarefa "${t.titulo}" será removida permanentemente.` : 'Esta tarefa será removida permanentemente.',
+    confirmText: 'Excluir tarefa',
+    cancelText: 'Cancelar',
+    variant: 'danger'
+  });
+  if (ok) {
     state.tasks = (state.tasks || []).filter(x => String(x.id) !== String(id));
     if (state.selectedTaskIds) {
       state.selectedTaskIds = state.selectedTaskIds.filter(x => String(x) !== String(id));
@@ -21911,6 +23351,7 @@ window.deleteTask = async (id) => {
     }
     saveStorage();
     render();
+    window.showToast('Tarefa excluída com sucesso.', 'info', 'Tarefa removida');
   }
 };
 window.toggleTaskMenu = (id, event) => {
@@ -21948,14 +23389,26 @@ window.closeCompanyModal = () => {
   render();
 };
 window.deleteCompany = async (id) => {
-  if (confirm('Confirma a exclusão desta empresa?')) {
+  const comp = (state.companies || []).find(x => x.id === id);
+  const ok = await window.showConfirmDialog({
+    title: 'Excluir cadastro da empresa?',
+    message: comp ? `A empresa "${comp.nome}" (CNPJ ${comp.cnpj || '—'}) será removida permanentemente.` : 'Confirma a exclusão permanente desta empresa?',
+    confirmText: 'Excluir empresa',
+    cancelText: 'Cancelar',
+    variant: 'danger'
+  });
+  if (ok) {
     state.companies = state.companies.filter(x => x.id !== id);
+    if (state.selectedCompaniesIds) {
+      state.selectedCompaniesIds = state.selectedCompaniesIds.filter(x => String(x) !== String(id));
+    }
     const userId = dataService.getActiveUserKey();
     if (userId) {
       await dataService.deleteEmpresa(id, userId);
     }
     await saveStorage({ replaceCompanies: true });
     render();
+    window.showToast(comp ? `"${comp.nome}" removida da base.` : 'Empresa removida da base.', 'info', 'Empresa excluída');
   }
 };
 window.setEmpresasPage = (page) => {
@@ -22064,6 +23517,7 @@ window.exportBackupJSON = () => {
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  window.showToast(`Backup completo (${state.companies.length} empresas) exportado em JSON.`, 'success', 'Backup baixado');
 };
 
 window.exportBackupCSV = () => {
@@ -22084,6 +23538,7 @@ window.exportBackupCSV = () => {
   XLSX.utils.book_append_sheet(wb, ws, "Empresas");
   const d = new Date().toISOString().split('T')[0];
   XLSX.writeFile(wb, `Control_Empresas_Backup_${d}.xlsx`);
+  window.showToast(`Planilha Excel exportada com ${exportRows.length} empresas.`, 'success', 'Excel gerado');
 };
 
 window.handleUniversalImport = (event) => {
@@ -22101,12 +23556,12 @@ window.handleUniversalImport = (event) => {
         if (data && (data.companies || data.users)) {
           applyDataPackage(data);
           render();
-          alert(`✅ SUCESSO!\n\nBackup completo importado com sucesso!\n• ${state.companies.length} empresas atualizadas\n• Tarefas, status de DARFs e usuários sincronizados.`);
+          window.showToast(`Backup restaurado: ${state.companies.length} empresas, tarefas e obrigações sincronizadas.`, 'success', 'Backup importado');
         } else {
-          alert('Arquivo JSON inválido ou não reconhecido como backup do Control Contabilidade.');
+          window.showToast('Arquivo JSON inválido ou não reconhecido como backup do Control Contabilidade.', 'error', 'Arquivo inválido');
         }
       } catch (err) {
-        alert('Erro ao ler arquivo JSON de backup: ' + err.message);
+        window.showToast('Erro ao ler arquivo JSON de backup: ' + err.message, 'error', 'Falha na leitura');
       }
     };
     reader.readAsText(file);
@@ -22124,7 +23579,7 @@ window.handleUniversalImport = (event) => {
       const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "" });
 
       if (!rows || rows.length <= 1) {
-        alert("A planilha selecionada está vazia ou sem dados válidos.");
+        window.showToast("A planilha selecionada está vazia ou sem dados válidos.", 'warning', 'Planilha vazia');
         return;
       }
 
@@ -22163,12 +23618,12 @@ window.handleUniversalImport = (event) => {
         state.companies = imported;
         saveStorage({ replaceCompanies: true });
         render();
-        alert(`✅ SUCESSO!\n\n${imported.length} empresas atualizadas e sincronizadas na nuvem (Supabase)!`);
+        window.showToast(`${imported.length} empresas atualizadas e sincronizadas na nuvem.`, 'success', 'Planilha importada');
       } else {
-        alert("Nenhuma empresa válida encontrada na planilha.");
+        window.showToast("Nenhuma empresa válida encontrada na planilha.", 'warning', 'Sem registros');
       }
     } catch (err) {
-      alert('Erro ao processar arquivo: ' + err.message);
+      window.showToast('Erro ao processar arquivo: ' + err.message, 'error', 'Falha na importação');
     }
   };
   reader.readAsArrayBuffer(file);
@@ -22220,9 +23675,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Sincronização 100% automática em tempo real (Realtime + abas + foco + verificação a cada 5s)
   const isAnyModalOpen = () => Boolean(
+    window._controlConfirmOpen ||
+    (state.commandPalette && state.commandPalette.isOpen) ||
     (state.modal && state.modal.isOpen) ||
     (state.taskModal && state.taskModal.isOpen) ||
     (state.companySummaryDrawer && state.companySummaryDrawer.isOpen) ||
+    (state.obsidianState && state.obsidianState.isEditing) ||
     state.selectedChecklistTaskId
   );
 
