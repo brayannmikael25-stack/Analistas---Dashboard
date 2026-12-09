@@ -1153,9 +1153,21 @@ const dataService = {
     return 1900000000 + (Math.abs(hash) % 90000000);
   },
 
+  // Verifica se existe uma sessão Supabase Auth ativa (evita 401/RLS em tabelas protegidas no modo local)
+  async hasSupabaseAuthSession() {
+    if (!sb || !sb.auth || typeof sb.auth.getSession !== 'function') return false;
+    try {
+      const { data } = await sb.auth.getSession();
+      return Boolean(data && data.session && data.session.access_token);
+    } catch (e) {
+      return false;
+    }
+  },
+
   // Sincroniza o perfil do usuário na tabela 'perfis' (incluindo backup de estado embutido)
   async saveUserProfile(userId, profileData, role = 'analista', syncPackage = null) {
     if (!sb) return false;
+    if (!(await this.hasSupabaseAuthSession())) return false;
     userId = await this.ensureAuthenticatedUserId(userId);
     try {
       const cleanBio = stripProfileSyncBio(profileData.bio || '');
@@ -1372,6 +1384,7 @@ const dataService = {
   // Persiste todas as empresas em lote no Supabase (com IDs 32-bit seguros e limpeza apenas de IDs removidos)
   async upsertEmpresasBatch(companies, userId, replaceAll = false) {
     if (!sb || !Array.isArray(companies)) return false;
+    if (!(await this.hasSupabaseAuthSession())) return false;
     userId = await this.ensureAuthenticatedUserId(userId);
     try {
       const normalized = normalizeCompanyList(companies);
@@ -1422,6 +1435,7 @@ const dataService = {
   // Exclui empresa no Supabase
   async deleteEmpresa(id, userId) {
     if (!sb) return;
+    if (!(await this.hasSupabaseAuthSession())) return;
     userId = await this.ensureAuthenticatedUserId(userId);
     try {
       const safeId = normalizeSafeDbId(id);
@@ -1462,6 +1476,7 @@ const dataService = {
   // Persiste tarefas em lote no Supabase
   async upsertTarefasBatch(tasks, userId) {
     if (!sb || !Array.isArray(tasks)) return false;
+    if (!(await this.hasSupabaseAuthSession())) return false;
     userId = await this.ensureAuthenticatedUserId(userId);
     try {
       const visibleTasks = normalizeTaskList(tasks);
@@ -1528,7 +1543,10 @@ const dataService = {
       // Caso control_sync ainda não exista, continua no fallback abaixo
     }
 
-    // 2. Salva também na linha oculta __CONTROL_SYNC_STATE__ da tabela tarefas
+    // 2. Salva também na linha oculta __CONTROL_SYNC_STATE__ da tabela tarefas (apenas com sessão Auth ativa)
+    if (!(await this.hasSupabaseAuthSession())) {
+      return savedOk;
+    }
     try {
       const serialized = JSON.stringify(syncPackage);
       const today = nowIso.split('T')[0];
@@ -1567,6 +1585,7 @@ const dataService = {
   // Exclui tarefa no Supabase
   async deleteTarefa(id, userId) {
     if (!sb || !userId) return;
+    if (!(await this.hasSupabaseAuthSession())) return;
     try {
       const safeId = normalizeSafeDbId(id);
       await sb.from('tarefas').delete().eq('id', safeId);
@@ -1690,6 +1709,7 @@ const state = {
   fechamentoRegimeFilter: 'todos',
   fechamentoOnlyMine: false,
   fechamentoSortByPriority: true,
+  fechamentoMonthFilter: 'all',
   empresasSearch: '',
   empresasOnlyMine: false,
   welcomeModalOpen: false, // Modal inteligente de boas-vindas e vencimentos pós-login
@@ -2423,7 +2443,7 @@ function updateSyncIndicator() {
     el.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-blue-700 dark:text-blue-300 bg-blue-50/90 dark:bg-blue-500/15 border border-blue-200/80 dark:border-blue-500/30 select-none transition';
   } else if (state.syncStatus === 'saved') {
     el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.75)]"></span> <span class="hidden lg:inline font-semibold">Sincronizado</span>';
-    el.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-500/12 border border-emerald-200/80 dark:border-emerald-500/25 select-none transition';
+    el.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50/80 dark:bg-emerald-500/15 border border-emerald-200/80 dark:border-emerald-500/25 select-none transition';
   } else if (state.syncStatus === 'error') {
     el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> <span class="hidden lg:inline font-semibold">Modo Local</span>';
     el.className = 'flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium text-amber-800 dark:text-amber-300 bg-amber-50/90 dark:bg-amber-500/15 border border-amber-200/80 dark:border-amber-500/30 select-none transition';
@@ -5869,7 +5889,7 @@ function render() {
                   <span class="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">2 alertas ativos</span>
                 </div>
                 <div class="mt-3 space-y-2.5 max-h-72 overflow-y-auto">
-                  <div class="p-3 rounded-xl text-xs border bg-amber-50 dark:bg-amber-500/12 border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200">
+                  <div class="p-3 rounded-xl text-xs border bg-amber-50 dark:bg-amber-500/15 border-amber-200 dark:border-amber-500/30 text-amber-900 dark:text-amber-200">
                     <div class="font-bold mb-1">⚠️ Prazo Tributário: Dias Úteis (Antecipação p/ Sexta)</div>
                     <div>DARFs federais que caem em sábado ou domingo devem ser recolhidos na sexta-feira anterior útil. Limite do dia 25 neste mês: <strong>Dia ${getAdjustedTaxDueDate(25).adjustedDay}</strong>.</div>
                   </div>
@@ -7784,7 +7804,7 @@ function renderObsidianTab(companies) {
                   onclick="selecionarNotaObsidian('${n.id}')"
                   class="p-4 rounded-2xl border transition-all duration-150 cursor-pointer flex flex-col gap-2 ${
                     isSelected
-                      ? 'bg-[#F5F3FF] dark:bg-purple-500/12 border-purple-400/80 dark:border-purple-500/60 shadow-xs ring-1 ring-purple-400/30'
+                      ? 'bg-[#F5F3FF] dark:!bg-[#1E1B3A] border-purple-400/80 dark:border-purple-500/80 shadow-sm ring-1 ring-purple-400/30 dark:ring-purple-500/30'
                       : 'bg-white dark:bg-[#141D2F] border-[#E5E7EB] dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-xs'
                   }"
                 >
@@ -7792,12 +7812,12 @@ function renderObsidianTab(companies) {
                   <div class="flex items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold truncate max-w-[195px] ${
                       isSelected
-                        ? 'bg-purple-100/90 dark:bg-purple-500/20 text-purple-800 dark:text-purple-200'
+                        ? 'bg-purple-100/90 dark:bg-purple-500/25 text-purple-800 dark:text-purple-200 border border-purple-200/80 dark:border-purple-400/30'
                         : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700/70'
                     }">
                       <span class="truncate">${escapeHtml(n.empresaNome || 'Geral')}</span>
                     </span>
-                    <span class="text-[10px] font-mono text-slate-400 dark:text-slate-500 shrink-0">${escapeHtml(n.dataAtualizacao || '')}</span>
+                    <span class="text-[10px] font-mono ${isSelected ? 'text-purple-600/80 dark:text-purple-300/80' : 'text-slate-400 dark:text-slate-500'} shrink-0">${escapeHtml(n.dataAtualizacao || '')}</span>
                   </div>
 
                   <!-- 2. Título em negrito escuro -->
@@ -7806,7 +7826,7 @@ function renderObsidianTab(companies) {
                   </h4>
 
                   <!-- 3. Prévia limitada a 2 linhas -->
-                  <p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                  <p class="text-xs ${isSelected ? 'text-slate-600 dark:text-slate-300' : 'text-slate-500 dark:text-slate-400'} line-clamp-2 leading-relaxed">
                     ${escapeHtml(previewText || 'Sem conteúdo registrado.')}
                   </p>
 
@@ -7817,6 +7837,8 @@ function renderObsidianTab(companies) {
                         <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full ${
                           selectedTag === t.toLowerCase().trim()
                             ? 'bg-purple-600 text-white'
+                            : isSelected
+                            ? 'bg-white/90 dark:bg-purple-950/70 text-purple-700 dark:text-purple-200 border border-purple-200/70 dark:border-purple-500/30'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
                         }">
                           #${escapeHtml(t)}
@@ -8042,9 +8064,9 @@ function renderObsidianTab(companies) {
                 <input
                   type="text"
                   id="obsidian-edit-title"
-                  value="${escapeHtml(activeNote.titulo || '')}"
-                  placeholder="Ex: Simulação Tributária 2027"
-                  class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
+                  value="${escapeHtml((activeNote.titulo === 'Nova Anotação Contábil' ? '' : activeNote.titulo) || '')}"
+                  placeholder="Nova Anotação Contábil — Ex: Simulação Tributária, Particularidades..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
                 />
               </div>
 
@@ -8101,7 +8123,7 @@ function renderObsidianTab(companies) {
                   </div>
                 </div>
 
-                <!-- 2. TEMAS & ASSUNTOS -->
+                <!-- 2. TEMAS & ASSUNTOS (SELEÇÃO EM MODO LISTA VERTICAL) -->
                 <div class="space-y-1.5 min-w-0">
                   <div class="flex items-center justify-between gap-2">
                     <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider">
@@ -8114,15 +8136,25 @@ function renderObsidianTab(companies) {
 
                   <div class="relative">
                     <div class="flex items-center gap-2">
-                      <input
-                        type="text"
-                        id="obsidian-edit-tags"
-                        value="${escapeHtml((activeNote.tags || []).join(', '))}"
-                        placeholder="Digite ou escolha um tema..."
-                        onfocus="window.openObsidianTagSuggestions()"
-                        oninput="window.filterObsidianTagSuggestions(this.value)"
-                        class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
-                      />
+                      <div class="relative flex-1 min-w-0">
+                        <input
+                          type="text"
+                          id="obsidian-edit-tags"
+                          value="${escapeHtml((activeNote.tags || []).join(', '))}"
+                          placeholder="Buscar ou digitar novo tema..."
+                          onfocus="window.openObsidianTagSuggestions()"
+                          oninput="window.filterObsidianTagSuggestions(this.value)"
+                          class="w-full pl-3.5 pr-8 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
+                        />
+                        <button
+                          type="button"
+                          onclick="window.toggleObsidianTagSuggestions(event)"
+                          class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-purple-500 transition cursor-pointer"
+                          title="Abrir lista de temas"
+                        >
+                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                      </div>
                       <button
                         type="button"
                         onclick="window.adicionarTemaDigitadoAoBanco()"
@@ -8134,25 +8166,48 @@ function renderObsidianTab(companies) {
                       </button>
                     </div>
 
+                    <!-- Dropdown de Temas em Modo Lista Vertical -->
                     <div
                       id="obsidian-tag-suggestions-dropdown"
-                      class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-52 overflow-y-auto rounded-xl bg-white dark:bg-[#151D2A] border border-gray-200 dark:border-gray-700 shadow-2xl z-50 p-2.5 space-y-1.5"
+                      class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-60 overflow-y-auto rounded-xl bg-white dark:bg-[#141D2F] border border-slate-200 dark:border-slate-700 shadow-2xl z-50 overflow-hidden"
                     >
-                      <div class="text-[10px] font-bold text-gray-400 uppercase pb-1 border-b border-gray-100 dark:border-gray-800">
-                        💡 Clique para vincular à nota:
+                      <div class="px-3 py-2 bg-slate-50/90 dark:bg-[#0F172A]/90 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        <span>🏷️ Selecione os temas da nota</span>
+                        <span class="font-mono">${todasTags.length} disponível(is)</span>
                       </div>
-                      <div id="obsidian-tag-suggestions-items" class="flex flex-wrap gap-1.5 pt-1">
-                        ${todasTags.length > 0 ? todasTags.map(tag => `
-                          <button
-                            type="button"
-                            onclick="window.toggleTagNaNota('${tag}')"
-                            class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 cursor-pointer ${(activeNote.tags || []).includes(tag) ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-[#101016] text-purple-500 dark:text-purple-400 border border-purple-500/30'}"
-                          >
-                            <span>${(activeNote.tags || []).includes(tag) ? '✓' : '+'}</span>
-                            <span>#${escapeHtml(tag)}</span>
-                          </button>
-                        `).join('') : `
-                          <span class="text-[11px] text-gray-400 italic">Digite um tema e clique em "+ Salvar Tema".</span>
+                      <div id="obsidian-tag-suggestions-items" class="p-1.5 divide-y divide-slate-100 dark:divide-slate-800/70">
+                        ${todasTags.length > 0 ? todasTags.map(tag => {
+                          const jaTem = (activeNote.tags || []).map(t => t.toLowerCase().trim()).includes(tag);
+                          const qtdTag = tagCounts[tag] || 0;
+                          return `
+                            <button
+                              type="button"
+                              data-tag-name="${escapeHtml(tag)}"
+                              onclick="window.toggleTagNaNota('${escapeHtml(tag)}', true)"
+                              class="w-full px-3 py-2 rounded-lg text-left transition flex items-center justify-between gap-2 cursor-pointer ${
+                                jaTem
+                                  ? 'bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-200'
+                                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5'
+                              }"
+                            >
+                              <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-4 h-4 rounded-md border flex items-center justify-center text-[10px] font-black shrink-0 ${
+                                  jaTem
+                                    ? 'bg-purple-600 border-purple-600 text-white'
+                                    : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#0F172A] text-transparent'
+                                }">✓</span>
+                                <span class="font-mono text-xs font-bold truncate">#${escapeHtml(tag)}</span>
+                              </div>
+                              <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-[10px] font-mono text-slate-400">${qtdTag} nota${qtdTag === 1 ? '' : 's'}</span>
+                                ${jaTem ? '<span class="text-[10px] font-bold text-purple-600 dark:text-purple-300">Selecionado</span>' : ''}
+                              </div>
+                            </button>
+                          `;
+                        }).join('') : `
+                          <div class="p-3 text-center text-[11px] text-slate-400 italic">
+                            Nenhum tema criado ainda. Digite um nome acima e clique em "+ Salvar Tema".
+                          </div>
                         `}
                       </div>
                     </div>
@@ -8161,41 +8216,31 @@ function renderObsidianTab(companies) {
 
               </div>
 
-              <!-- Temas Cadastrados no Sistema -->
-              <div class="p-3.5 rounded-2xl bg-purple-500/5 border border-purple-500/20 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[10.5px] font-black text-purple-600 dark:text-purple-400 uppercase flex items-center gap-1.5">
-                    <span>🏷️</span>
-                    <span>Temas Cadastrados (Clique para Adicionar / Remover)</span>
-                  </span>
-                  <span class="text-[10px] text-gray-400 font-mono shrink-0">${todasTags.length} tema(s)</span>
+              <!-- Chips dos Temas Vinculados à Nota (Compacto + Remoção em 1 Clique) -->
+              <div class="flex items-center justify-between gap-2 flex-wrap px-3.5 py-2.5 rounded-xl bg-slate-50/80 dark:bg-[#0F172A]/60 border border-slate-200/80 dark:border-slate-800">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mr-1">Temas vinculados:</span>
+                  ${(activeNote.tags || []).length > 0 ? (activeNote.tags || []).map(tag => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-purple-600 text-white shadow-2xs">
+                      <span>#${escapeHtml(tag)}</span>
+                      <button
+                        type="button"
+                        onclick="window.toggleTagNaNota('${escapeHtml(tag)}', false)"
+                        class="hover:text-rose-200 font-black leading-none cursor-pointer"
+                        title="Remover tema"
+                      >×</button>
+                    </span>
+                  `).join('') : `
+                    <span class="text-[11px] text-slate-400 italic">Nenhum tema selecionado — clique no campo "Temas & Assuntos" acima para escolher na lista.</span>
+                  `}
                 </div>
-
-                ${todasTags.length > 0 ? `
-                  <div class="flex flex-wrap gap-1.5">
-                    ${todasTags.map(tag => {
-                      const jaTem = (activeNote.tags || []).map(t => t.toLowerCase().trim()).includes(tag);
-                      return `
-                        <button
-                          type="button"
-                          onclick="window.toggleTagNaNota('${tag}')"
-                          class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition flex items-center gap-1 cursor-pointer ${
-                            jaTem
-                              ? 'bg-purple-600 text-white shadow-xs ring-1 ring-purple-400'
-                              : 'bg-white dark:bg-[#151D2A] text-purple-600 dark:text-purple-400 border border-purple-500/30 hover:border-purple-500'
-                          }"
-                        >
-                          <span>${jaTem ? '✓' : '+'}</span>
-                          <span>#${escapeHtml(tag)}</span>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-                ` : `
-                  <p class="text-[11px] text-gray-400 italic">
-                    Nenhum tema criado ainda. Digite no campo acima (ex: <code>simulacao-tributaria</code>) e clique em "+ Salvar Tema".
-                  </p>
-                `}
+                <button
+                  type="button"
+                  onclick="window.toggleObsidianTagSuggestions(event)"
+                  class="text-[11px] font-bold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer shrink-0"
+                >
+                  Escolher da lista ▾
+                </button>
               </div>
 
               <!-- Conteúdo da Nota -->
@@ -8207,8 +8252,8 @@ function renderObsidianTab(companies) {
                   id="obsidian-edit-content"
                   rows="10"
                   placeholder="Digite aqui os detalhes, pareceres, simulações ou decisões..."
-                  class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 leading-relaxed resize-y"
-                >${escapeHtml(activeNote.conteudo || '')}</textarea>
+                  class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 leading-relaxed resize-y"
+                >${escapeHtml((activeNote.conteudo === 'Digite aqui os detalhes, pareceres, simulações ou decisões...' ? '' : activeNote.conteudo) || '')}</textarea>
               </div>
             </div>
 
@@ -8279,10 +8324,30 @@ window.openObsidianTagSuggestions = () => {
   if (d) d.classList.remove('hidden');
 };
 
+window.toggleObsidianTagSuggestions = (e) => {
+  if (e) e.stopPropagation();
+  const d = document.getElementById('obsidian-tag-suggestions-dropdown');
+  if (d) d.classList.toggle('hidden');
+};
+
 window.filterObsidianTagSuggestions = (val) => {
   const d = document.getElementById('obsidian-tag-suggestions-dropdown');
   if (!d) return;
   d.classList.remove('hidden');
+  const itemsWrap = document.getElementById('obsidian-tag-suggestions-items');
+  if (!itemsWrap) return;
+  // Filtra pelo último termo digitado após a vírgula
+  const parts = String(val || '').split(',');
+  const lastTerm = (parts[parts.length - 1] || '').replace(/^#+/, '').toLowerCase().trim();
+  const rows = itemsWrap.querySelectorAll('button[data-tag-name]');
+  rows.forEach(btn => {
+    const tagName = (btn.getAttribute('data-tag-name') || '').toLowerCase();
+    if (!lastTerm || tagName.includes(lastTerm)) {
+      btn.classList.remove('hidden');
+    } else {
+      btn.classList.add('hidden');
+    }
+  });
 };
 
 // Fecha dropdowns do Obsidian ao clicar fora
@@ -8311,7 +8376,7 @@ function syncObsidianDraftFieldsToActiveNote() {
   return note;
 }
 
-window.toggleTagNaNota = (tag) => {
+window.toggleTagNaNota = (tag, keepDropdownOpen = false) => {
   const tagsEl = document.getElementById('obsidian-edit-tags');
   if (!tagsEl) return;
   let currentTags = tagsEl.value.split(',').map(t => t.replace('#', '').trim().toLowerCase()).filter(Boolean);
@@ -8327,6 +8392,12 @@ window.toggleTagNaNota = (tag) => {
   if (note) {
     note.tags = currentTags;
     render();
+    if (keepDropdownOpen) {
+      setTimeout(() => {
+        const d = document.getElementById('obsidian-tag-suggestions-dropdown');
+        if (d) d.classList.remove('hidden');
+      }, 0);
+    }
   }
 };
 
@@ -8359,11 +8430,11 @@ window.criarNovaNotaObsidian = (preSelectedEmpresaId = null) => {
   const comp = compId ? state.companies.find(c => Number(c.id) === Number(compId)) : null;
   const newNote = {
     id: 'obs-' + Date.now(),
-    titulo: 'Nova Anotação Contábil',
+    titulo: '',
     empresaId: compId,
     empresaNome: comp ? comp.nome : 'Sem empresa vinculada (Geral)',
     tags: [],
-    conteudo: 'Digite aqui os detalhes, pareceres, simulações ou decisões...',
+    conteudo: '',
     dataAtualizacao: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
   };
 
@@ -8372,6 +8443,10 @@ window.criarNovaNotaObsidian = (preSelectedEmpresaId = null) => {
   state.obsidianState.isEditing = true;
   salvarObsidianStorage();
   render();
+  setTimeout(() => {
+    const titleInp = document.getElementById('obsidian-edit-title');
+    if (titleInp) titleInp.focus();
+  }, 40);
 };
 
 window.salvarNotaEditadaObsidian = (id) => {
@@ -8464,6 +8539,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     nodes.push({
       id: 'tag-' + tag,
       label: '#' + tag,
+      tagName: tag,
       type: 'tag',
       x: Math.cos(angle) * r,
       y: Math.sin(angle) * r,
@@ -8484,6 +8560,8 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     nodes.push({
       id: 'emp-' + eId,
       label: cObj ? (cObj.codigo ? `${cObj.codigo} - ${cObj.nome}` : cObj.nome) : 'Empresa ' + eId,
+      empresaId: eId,
+      empresaNome: cObj ? cObj.nome : ('Empresa ' + eId),
       type: 'empresa',
       x: Math.cos(angle) * r,
       y: Math.sin(angle) * r,
@@ -8501,7 +8579,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     const r = 140 + (idx % 3) * 40;
     const nNode = {
       id: note.id,
-      label: note.titulo,
+      label: note.titulo || 'Sem título',
       type: 'nota',
       x: Math.cos(angle) * r,
       y: Math.sin(angle) * r,
@@ -8705,7 +8783,38 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     };
   }
 
-  // Mouse Move: Detecta Hover e Drag
+  // Estado para diferenciar clique simples de arraste (drag)
+  let pointerDownPos = { x: 0, y: 0 };
+  let pointerDownNode = null;
+
+  function openGraphNodeAction(node) {
+    if (!node) return;
+    if (animId) cancelAnimationFrame(animId);
+    state.obsidianState.viewGraph = false;
+    state.obsidianState.isEditing = false;
+    state.obsidianState.searchQuery = '';
+
+    if (node.type === 'tag') {
+      const tagKey = (node.tagName || node.label.replace(/^#+/, '')).toLowerCase().trim();
+      state.obsidianState.selectedTagFilter = tagKey;
+      state.obsidianState.selectedCompanyFilter = 'todas';
+      render();
+      if (window.showToast) window.showToast(`Exibindo notas vinculadas ao tema #${tagKey}.`, 'info', 'Filtro aplicado pelo Grafo');
+    } else if (node.type === 'empresa') {
+      state.obsidianState.selectedCompanyFilter = String(node.empresaId);
+      state.obsidianState.selectedTagFilter = 'todas';
+      render();
+      if (window.showToast) window.showToast(`Exibindo notas de ${node.empresaNome || node.label}.`, 'info', 'Filtro aplicado pelo Grafo');
+    } else if (node.type === 'nota') {
+      state.obsidianState.selectedTagFilter = 'todas';
+      state.obsidianState.selectedCompanyFilter = 'todas';
+      state.obsidianState.selectedNoteId = node.noteId;
+      render();
+      if (window.showToast) window.showToast(`Nota "${node.label}" aberta para leitura.`, 'info', 'Aberto pelo Grafo');
+    }
+  }
+
+  // Mouse Move: Detecta Hover, Cursor Interativo e Drag
   canvas.onmousemove = (e) => {
     const r = canvas.getBoundingClientRect();
     const mx = e.clientX - r.left;
@@ -8717,6 +8826,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
       draggedNode.y = world.y;
       draggedNode.vx = 0;
       draggedNode.vy = 0;
+      canvas.style.cursor = 'grabbing';
       return;
     }
 
@@ -8724,6 +8834,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
       camera.x += (mx - panStart.x);
       camera.y += (my - panStart.y);
       panStart = { x: mx, y: my };
+      canvas.style.cursor = 'grabbing';
       return;
     }
 
@@ -8732,33 +8843,37 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     const found = nodes.find(n => {
       const dx = n.x - world.x;
       const dy = n.y - world.y;
-      return Math.sqrt(dx * dx + dy * dy) <= (n.radius + 4);
+      return Math.sqrt(dx * dx + dy * dy) <= (n.radius + 6);
     });
 
     hoveredNode = found || null;
+    canvas.style.cursor = found ? 'pointer' : 'grab';
 
     if (found && tooltipEl) {
       tooltipEl.classList.remove('hidden');
-      tooltipEl.style.left = `${mx + 15}px`;
-      tooltipEl.style.top = `${my + 15}px`;
-      
+      const tipX = Math.min(mx + 15, canvas.width - 240);
+      const tipY = Math.min(my + 15, canvas.height - 110);
+      tooltipEl.style.left = `${Math.max(10, tipX)}px`;
+      tooltipEl.style.top = `${Math.max(10, tipY)}px`;
+
       if (found.type === 'tag') {
         tooltipEl.innerHTML = `
-          <div class="font-extrabold text-purple-400 text-xs">🏷️ ${found.label}</div>
+          <div class="font-extrabold text-purple-400 text-xs">🏷️ ${escapeHtml(found.label)}</div>
           <div class="text-gray-300 mt-1">• ${found.connections} conexão(ões) ativas na rede</div>
-          <div class="text-[9.5px] text-gray-400 mt-0.5">Assunto que une empresas e pareceres contábeis</div>
+          <div class="text-purple-300 text-[10px] font-bold mt-1.5">👉 Clique para filtrar notas deste tema</div>
         `;
       } else if (found.type === 'empresa') {
         tooltipEl.innerHTML = `
-          <div class="font-extrabold text-cyan-400 text-xs">🏢 ${found.label}</div>
+          <div class="font-extrabold text-cyan-400 text-xs">🏢 ${escapeHtml(found.label)}</div>
           <div class="text-gray-300 mt-1">• ${found.connections} nota(s) vinculadas</div>
+          <div class="text-cyan-300 text-[10px] font-bold mt-1.5">👉 Clique para filtrar notas desta empresa</div>
         `;
       } else {
         tooltipEl.innerHTML = `
-          <div class="font-extrabold text-white text-xs">📝 ${found.label}</div>
-          <div class="text-gray-300 mt-1">🏢 ${found.noteData ? found.noteData.empresaNome : ''}</div>
-          <div class="text-gray-400 text-[10px] mt-0.5">Última atualização: ${found.noteData ? found.noteData.dataAtualizacao : ''}</div>
-          <div class="text-purple-300 text-[10px] font-bold mt-1.5">👉 Duplo-clique para abrir e editar</div>
+          <div class="font-extrabold text-white text-xs">📝 ${escapeHtml(found.label)}</div>
+          <div class="text-gray-300 mt-1">🏢 ${escapeHtml(found.noteData ? found.noteData.empresaNome : '')}</div>
+          <div class="text-gray-400 text-[10px] mt-0.5">Última atualização: ${escapeHtml(found.noteData ? found.noteData.dataAtualizacao : '')}</div>
+          <div class="text-purple-300 text-[10px] font-bold mt-1.5">👉 Clique para abrir esta nota</div>
         `;
       }
     } else if (tooltipEl) {
@@ -8771,19 +8886,40 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     const mx = e.clientX - r.left;
     const my = e.clientY - r.top;
     const world = screenToWorld(mx, my);
+    pointerDownPos = { x: mx, y: my };
 
     const clicked = nodes.find(n => {
       const dx = n.x - world.x;
       const dy = n.y - world.y;
-      return Math.sqrt(dx * dx + dy * dy) <= (n.radius + 5);
+      return Math.sqrt(dx * dx + dy * dy) <= (n.radius + 6);
     });
 
     if (clicked) {
       isDraggingNode = true;
       draggedNode = clicked;
+      pointerDownNode = clicked;
     } else {
       isPanning = true;
       panStart = { x: mx, y: my };
+      pointerDownNode = null;
+    }
+  };
+
+  canvas.onmouseup = (e) => {
+    const r = canvas.getBoundingClientRect();
+    const mx = e.clientX - r.left;
+    const my = e.clientY - r.top;
+    const movedDist = Math.hypot(mx - pointerDownPos.x, my - pointerDownPos.y);
+    const targetNode = pointerDownNode;
+
+    isDraggingNode = false;
+    draggedNode = null;
+    isPanning = false;
+    pointerDownNode = null;
+
+    // Clique limpo (sem arrastar): navega direto para o filtro do tema/empresa ou abre a nota!
+    if (targetNode && movedDist < 6) {
+      openGraphNodeAction(targetNode);
     }
   };
 
@@ -8791,6 +8927,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     isDraggingNode = false;
     draggedNode = null;
     isPanning = false;
+    pointerDownNode = null;
   });
 
   // Zoom no Scroll
@@ -8798,15 +8935,6 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     e.preventDefault();
     const zoomFactor = e.deltaY < 0 ? 1.15 : 0.88;
     camera.zoom = Math.min(3.5, Math.max(0.25, camera.zoom * zoomFactor));
-  };
-
-  // Duplo-clique para abrir a nota diretamente
-  canvas.ondblclick = (e) => {
-    if (hoveredNode && hoveredNode.type === 'nota') {
-      window.selecionarNotaObsidian(hoveredNode.noteId);
-      state.obsidianState.viewGraph = false;
-      render();
-    }
   };
 };
 
@@ -9281,15 +9409,36 @@ function renderDashboardTab(companies) {
       <!-- Linha 2: Status Fechamento (1/2) + Classificação por Classe (1/2) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="panze-card flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-4">
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="font-bold text-sm md:text-base text-gray-900 dark:text-white">Status dos Fechamentos Mensais</h3>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">Atalho ↗</span>
+          <div class="flex flex-col gap-2.5 mb-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="font-bold text-sm md:text-base text-gray-900 dark:text-white">Fechamentos Mensais por Competência</h3>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">Interativo ↗</span>
+                </div>
+                <p class="text-xs text-gray-400 mt-0.5">Clique em qualquer mês para abrir as empresas naquela competência</p>
               </div>
-              <p class="text-xs text-gray-400 mt-0.5">Clique em <em>Crítico</em>, <em>Atenção</em> ou <em>Em Dia</em> para abrir a lista filtrada</p>
+              <button onclick="navigateToTab('fechamentos')" class="text-xs font-semibold card-action-link shrink-0">Ideal: ${currentComp.monthlyComp} →</button>
             </div>
-            <button onclick="navigateToTab('fechamentos')" class="text-xs font-semibold card-action-link">Ideal: Mês Anterior →</button>
+
+            <!-- Legenda Semântica Clicável: Verde (Em dia), Amarelo (Intermediário), Vermelho (Crítico) -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+              <button type="button" onclick="navigateToFechamentoFilter('em_dia')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 hover:opacity-85 transition cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                <span>Em dia</span>
+                <span class="font-mono">${emDia}</span>
+              </button>
+              <button type="button" onclick="navigateToFechamentoFilter('atencao')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200/80 dark:border-amber-500/30 hover:opacity-85 transition cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>
+                <span>Intermediário</span>
+                <span class="font-mono">${atencao}</span>
+              </button>
+              <button type="button" onclick="navigateToFechamentoFilter('critico')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30 hover:opacity-85 transition cursor-pointer">
+                <span class="w-2 h-2 rounded-full bg-[#EF4444]"></span>
+                <span>Crítico</span>
+                <span class="font-mono">${critico}</span>
+              </button>
+            </div>
           </div>
           <div class="h-56 relative w-full"><canvas id="chartFechamento"></canvas></div>
         </div>
@@ -9796,57 +9945,143 @@ function renderCharts(companies) {
     console.error('Erro chartSegment:', err);
   }
 
-  // 3. Status Fechamento (Barras monocromáticas elegantes da cor principal)
+  // 3. Status Fechamento Detalhado por Competência (Verde = Em Dia, Amarelo = Intermediário, Vermelho = Crítico)
   try {
-    let emDia = 0, atencao = 0, critico = 0;
+    const monthGroups = {};
     companies.forEach(c => {
-      const s = getFechamentoStatus(c.fechamento).status;
-      if (s === 'em_dia') emDia++;
-      else if (s === 'atencao') atencao++;
-      else critico++;
+      const key = (c.fechamento && /^\d{4}-\d{2}$/.test(c.fechamento)) ? c.fechamento : 'sem_registro';
+      if (!monthGroups[key]) monthGroups[key] = [];
+      monthGroups[key].push(c);
     });
+
+    const sortedMonthKeys = Object.keys(monthGroups).sort((a, b) => {
+      if (a === 'sem_registro') return -1;
+      if (b === 'sem_registro') return 1;
+      return a.localeCompare(b);
+    });
+
+    const formatMonthLabel = (k) => {
+      if (k === 'sem_registro') return 'Sem Reg.';
+      const [y, m] = k.split('-');
+      return `${m}/${y}`;
+    };
+
+    const monthLabels = sortedMonthKeys.map(formatMonthLabel);
+    const monthCounts = sortedMonthKeys.map(k => monthGroups[k].length);
+    const monthStatuses = sortedMonthKeys.map(k => getFechamentoStatus(k === 'sem_registro' ? '' : k));
+    const monthBgColors = monthStatuses.map(st =>
+      st.status === 'em_dia' ? '#10B981' : st.status === 'atencao' ? '#F59E0B' : '#EF4444'
+    );
+    const monthHoverColors = monthStatuses.map(st =>
+      st.status === 'em_dia' ? '#059669' : st.status === 'atencao' ? '#D97706' : '#DC2626'
+    );
+
+    const barTopLabelPlugin = {
+      id: 'fechamentoBarTopLabels',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        const meta = chart.getDatasetMeta(0);
+        if (!meta || !meta.data) return;
+        ctx.save();
+        ctx.font = '700 11px "JetBrains Mono", "Inter", sans-serif';
+        ctx.fillStyle = isDark ? '#E2E8F0' : '#334155';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        meta.data.forEach((bar, i) => {
+          const val = monthCounts[i];
+          if (val > 0) {
+            ctx.fillText(String(val), bar.x, bar.y - 5);
+          }
+        });
+        ctx.restore();
+      }
+    };
+
     const el3 = document.getElementById('chartFechamento');
     if (el3) {
       el3.style.cursor = 'pointer';
-      const fechColors = [cColors.primary, dimColor(cColors.primary, 0.65), dimColor(cColors.primary, 0.35)];
+      const totalComps = Math.max(1, companies.length);
       state.charts.c3 = new Chart(el3, {
         type: 'bar',
         data: {
-          labels: ['Em Dia (Ideal)', 'Atenção (1-2m)', 'Crítico (>2m)'],
+          labels: monthLabels,
           datasets: [{
-            data: [emDia, atencao, critico],
-            backgroundColor: fechColors,
+            label: 'Empresas',
+            data: monthCounts,
+            backgroundColor: monthBgColors,
+            hoverBackgroundColor: monthHoverColors,
             borderRadius: 8,
             borderSkipped: false,
-            barPercentage: 0.5
+            maxBarThickness: 48
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { top: 18 } },
           onClick: (evt, elements) => {
             if (elements && elements.length > 0) {
               const idx = elements[0].index;
-              const statusKeys = ['em_dia', 'atencao', 'critico'];
-              const chosen = statusKeys[idx];
-              if (chosen) {
-                navigateToFechamentoFilter(chosen);
+              const chosenKey = sortedMonthKeys[idx];
+              if (chosenKey && typeof window.navigateToFechamentoMonth === 'function') {
+                window.navigateToFechamentoMonth(chosenKey);
               }
             }
           },
           plugins: {
             legend: { display: false },
             tooltip: {
+              backgroundColor: isDark ? '#141D2F' : '#FFFFFF',
+              titleColor: isDark ? '#F8FAFC' : '#0F172A',
+              bodyColor: isDark ? '#CBD5E1' : '#475569',
+              borderColor: isDark ? 'rgba(148,163,184,0.22)' : '#E2E8F0',
+              borderWidth: 1,
+              padding: 12,
+              cornerRadius: 10,
               callbacks: {
-                afterBody: () => '👉 Clique para ver lista de fechamentos deste status'
+                title: (items) => {
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const k = sortedMonthKeys[idx];
+                  return k === 'sem_registro' ? 'Sem competência registrada' : `Competência ${formatMonthLabel(k)}`;
+                },
+                label: (ctx) => {
+                  const idx = ctx.dataIndex;
+                  const count = monthCounts[idx];
+                  const pct = Math.round((count / totalComps) * 100);
+                  const st = monthStatuses[idx];
+                  const emoji = st.status === 'em_dia' ? '🟢' : st.status === 'atencao' ? '🟡' : '🔴';
+                  const stTitle = st.status === 'em_dia' ? 'Em dia' : st.status === 'atencao' ? `Intermediário (${st.label})` : `Crítico (${st.label})`;
+                  return [
+                    `${emoji} Status: ${stTitle}`,
+                    `🏢 ${count} empresa(s) (${pct}% da carteira)`
+                  ];
+                },
+                afterBody: (items) => {
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const k = sortedMonthKeys[idx];
+                  const list = monthGroups[k] || [];
+                  const preview = list.slice(0, 3).map(c => `  • ${c.nome}`);
+                  if (list.length > 3) preview.push(`  • +${list.length - 3} outra(s)...`);
+                  preview.push('');
+                  preview.push('👉 Clique para filtrar esta competência');
+                  return preview;
+                }
               }
             }
           },
           scales: {
-            x: { ticks: { color: textColor, font: { family: 'Rethink Sans', size: 11 } }, grid: { display: false } },
-            y: { ticks: { color: textColor, precision: 0, font: { family: 'Rethink Sans' } }, grid: { color: gridColor, drawBorder: false } }
+            x: {
+              ticks: { color: isDark ? '#94A3B8' : textColor, font: { family: 'JetBrains Mono', size: 11, weight: '600' } },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { color: isDark ? '#94A3B8' : textColor, precision: 0, font: { family: 'Inter', size: 11 } },
+              grid: { color: isDark ? 'rgba(148,163,184,0.1)' : gridColor, drawBorder: false }
+            }
           }
-        }
+        },
+        plugins: [barTopLabelPlugin]
       });
     }
   } catch (err) {
@@ -10309,10 +10544,10 @@ function renderCharts(companies) {
 // ---------------- FECHAMENTOS TAB ----------------
 const FECHAMENTO_ESTAGIOS = [
   { id: 'Em Conciliação', label: '📋 Em Conciliação', css: 'bg-slate-100/80 dark:bg-white/[0.05] text-slate-700 dark:text-slate-200 border-slate-200/90 dark:border-slate-700/80' },
-  { id: 'Aguardando Cliente', label: '⏳ Aguardando Cliente', css: 'bg-amber-50 dark:bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-200/90 dark:border-amber-500/30' },
-  { id: 'Aguardando Fiscal/DP', label: '🔄 Aguardando Fiscal/DP', css: 'bg-purple-50 dark:bg-purple-500/12 text-purple-700 dark:text-purple-300 border-purple-200/90 dark:border-purple-500/30' },
-  { id: 'Em Revisão', label: '🔍 Em Revisão', css: 'bg-sky-50 dark:bg-sky-500/12 text-sky-700 dark:text-sky-300 border-sky-200/90 dark:border-sky-500/30' },
-  { id: 'Fechado', label: '✅ Fechado', css: 'bg-emerald-50 dark:bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border-emerald-200/90 dark:border-emerald-500/30' }
+  { id: 'Aguardando Cliente', label: '⏳ Aguardando Cliente', css: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200/90 dark:border-amber-500/30' },
+  { id: 'Aguardando Fiscal/DP', label: '🔄 Aguardando Fiscal/DP', css: 'bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-200/90 dark:border-purple-500/30' },
+  { id: 'Em Revisão', label: '🔍 Em Revisão', css: 'bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-200/90 dark:border-sky-500/30' },
+  { id: 'Fechado', label: '✅ Fechado', css: 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/90 dark:border-emerald-500/30' }
 ];
 
 function getCompanyFechamentoMeta(companyId, fechamentoStr) {
@@ -10572,15 +10807,35 @@ window.handleEmpresasSearch = (val) => {
   }, 0);
 };
 
+window.navigateToFechamentoMonth = (monthKey) => {
+  state.fechamentoFilter = 'all';
+  state.fechamentoMonthFilter = monthKey || 'all';
+  state.fechamentoEstagioFilter = 'all';
+  state.fechamentoColabFilter = 'todos';
+  state.fechamentoRegimeFilter = 'todos';
+  state.fechamentoOnlyMine = false;
+  state.fechamentoSearch = '';
+  state.activeTab = 'fechamentos';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
 function renderFechamentosTab(companies) {
   // Coleta opções únicas para os selects de filtro
   const allColabs = Array.from(new Set(companies.map(c => c.colaborador).filter(Boolean))).sort();
   const allRegimes = Array.from(new Set(companies.map(c => c.regime).filter(Boolean))).sort();
   const normTxt = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 
-  // Base filtrada por busca, carteira, responsável, regime e estágio (antes do filtro de status, para contadores exatos nas pílulas!)
+  // Base filtrada por busca, carteira, responsável, regime, competência e estágio (antes do filtro de status, para contadores exatos nas pílulas!)
   const baseList = companies.filter(c => {
     if (state.fechamentoOnlyMine && !isCompanyInMyPortfolio(c)) return false;
+    if (state.fechamentoMonthFilter && state.fechamentoMonthFilter !== 'all') {
+      if (state.fechamentoMonthFilter === 'sem_registro') {
+        if (c.fechamento && /^\d{4}-\d{2}$/.test(c.fechamento)) return false;
+      } else if (c.fechamento !== state.fechamentoMonthFilter) {
+        return false;
+      }
+    }
     if (state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all') {
       const meta = getCompanyFechamentoMeta(c.id, c.fechamento);
       if (state.fechamentoEstagioFilter === 'com_obs') {
@@ -10643,6 +10898,7 @@ function renderFechamentosTab(companies) {
   const isSecondaryOpen = !!(state.filterPanelsOpen && state.filterPanelsOpen.fechamentos);
 
   const hasAnyFilter = state.fechamentoFilter !== 'all' ||
+                       (state.fechamentoMonthFilter && state.fechamentoMonthFilter !== 'all') ||
                        state.fechamentoOnlyMine ||
                        (state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all') ||
                        (state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos') ||
@@ -10651,8 +10907,14 @@ function renderFechamentosTab(companies) {
 
   // Chips removíveis de filtros ativos
   const activeChips = [];
+  if (state.fechamentoMonthFilter && state.fechamentoMonthFilter !== 'all') {
+    const mLbl = state.fechamentoMonthFilter === 'sem_registro'
+      ? 'Sem Registro'
+      : `${state.fechamentoMonthFilter.split('-')[1]}/${state.fechamentoMonthFilter.split('-')[0]}`;
+    activeChips.push({ label: `📅 Competência: ${mLbl}`, onRemove: `state.fechamentoMonthFilter = 'all'; render();` });
+  }
   if (state.fechamentoOnlyMine) activeChips.push({ label: '👤 Minha Carteira', onRemove: `state.fechamentoOnlyMine = false; render();` });
-  if (state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos') activeChips.push({ label: `Analista: ${state.fechamentoColabFilter}`, onRemove: `state.fechamentoColabFilter = 'todos'; render();` });
+  if (state.fechamentoColabFilter && state.fechamentoColabFilter !== 'todos') activeChips.push({ label: `Colaborador: ${state.fechamentoColabFilter}`, onRemove: `state.fechamentoColabFilter = 'todos'; render();` });
   if (state.fechamentoRegimeFilter && state.fechamentoRegimeFilter !== 'todos') activeChips.push({ label: state.fechamentoRegimeFilter, onRemove: `state.fechamentoRegimeFilter = 'todos'; render();` });
   if (state.fechamentoEstagioFilter && state.fechamentoEstagioFilter !== 'all') {
     const lbl = state.fechamentoEstagioFilter === 'com_obs' ? 'Com Nota Rápida' : state.fechamentoEstagioFilter;
@@ -10738,9 +11000,9 @@ function renderFechamentosTab(companies) {
           <select
             onchange="state.fechamentoColabFilter = this.value; if (this.value !== 'todos') state.fechamentoOnlyMine = false; render();"
             class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none cursor-pointer max-w-[165px]"
-            title="Filtrar por analista responsável"
+            title="Filtrar por colaborador responsável"
           >
-            <option value="todos">Todos Analistas</option>
+            <option value="todos">Colaboradores</option>
             ${allColabs.map(col => `<option value="${escapeHtml(col)}" ${state.fechamentoColabFilter === col ? 'selected' : ''}>${escapeHtml(col)}</option>`).join('')}
           </select>
 
@@ -10750,7 +11012,7 @@ function renderFechamentosTab(companies) {
             onclick="state.sortColumn = null; state.fechamentoSortByPriority = !(state.fechamentoSortByPriority !== false); render();"
             class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
               sortByPriority
-                ? 'bg-rose-50 dark:bg-rose-500/12 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
+                ? 'bg-rose-50 dark:bg-rose-500/15 border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300'
                 : 'bg-slate-50 dark:bg-[#0F172A] border-slate-200/90 dark:border-slate-700/80 text-slate-600 dark:text-slate-300'
             }"
             title="Alternar ordenação entre Pior Atraso Primeiro e Ordem Alfabética"
@@ -10827,7 +11089,7 @@ function renderFechamentosTab(companies) {
             ${hasAnyFilter ? `
               <button
                 type="button"
-                onclick="state.fechamentoFilter = 'all'; state.fechamentoOnlyMine = false; state.fechamentoEstagioFilter = 'all'; state.fechamentoColabFilter = 'todos'; state.fechamentoRegimeFilter = 'todos'; state.fechamentoSearch = ''; render();"
+                onclick="state.fechamentoFilter = 'all'; state.fechamentoMonthFilter = 'all'; state.fechamentoOnlyMine = false; state.fechamentoEstagioFilter = 'all'; state.fechamentoColabFilter = 'todos'; state.fechamentoRegimeFilter = 'todos'; state.fechamentoSearch = ''; render();"
                 class="text-xs text-amber-700 dark:text-amber-400 hover:underline font-bold cursor-pointer"
               >
                 Limpar filtros
@@ -10845,7 +11107,7 @@ function renderFechamentosTab(companies) {
               <tr class="bg-slate-50/95 dark:bg-[#0F172A]/95 backdrop-blur-sm text-slate-500 dark:text-slate-400 uppercase text-[10.5px] font-bold tracking-wider">
                 ${renderCompanySortHeader('Empresa & CNPJ')}
                 ${renderSortableTh('Regime', 'regime', 'py-3 px-3')}
-                ${renderSortableTh('Analista', 'colaborador', 'py-3 px-3')}
+                ${renderSortableTh('Colaborador', 'colaborador', 'py-3 px-3')}
                 ${renderSortableTh('Competência', 'fechamento', 'py-3 px-3 w-48')}
                 <th class="py-3 px-3 w-32">Status</th>
                 <th class="py-3 px-3">Estágio & Nota</th>
@@ -10959,7 +11221,7 @@ function renderFechamentosTab(companies) {
                         <button
                           type="button"
                           onclick="updateCompanyFechamento(${c.id}, '${auto.fechamento}')"
-                          class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white border border-emerald-200/90 dark:border-emerald-500/30 transition whitespace-nowrap cursor-pointer"
+                          class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white border border-emerald-200/90 dark:border-emerald-500/30 transition whitespace-nowrap cursor-pointer"
                           title="Marcar competência ideal (${auto.monthlyComp}) como fechada"
                         >
                           Em dia (${auto.monthlyComp})
@@ -20734,7 +20996,7 @@ function renderEmpresasTab(companies) {
 
   const activeChips = [];
   if (state.empresasOnlyMine) activeChips.push({ label: '👤 Minha Carteira', onRemove: `state.empresasOnlyMine = false; state.empresasPage = 1; render();` });
-  if (state.crudFilters.responsavel !== 'todos') activeChips.push({ label: `Analista: ${state.crudFilters.responsavel}`, onRemove: `setCrudFilter('responsavel', 'todos')` });
+  if (state.crudFilters.responsavel !== 'todos') activeChips.push({ label: `Colaborador: ${state.crudFilters.responsavel}`, onRemove: `setCrudFilter('responsavel', 'todos')` });
   if (state.crudFilters.regime !== 'todos') activeChips.push({ label: state.crudFilters.regime, onRemove: `setCrudFilter('regime', 'todos')` });
   if (state.crudFilters.classe !== 'todos') activeChips.push({ label: `Classe ${state.crudFilters.classe}`, onRemove: `setCrudFilter('classe', 'todos')` });
   if (state.crudFilters.grupo !== 'todos') activeChips.push({ label: `Grupo: ${state.crudFilters.grupo}`, onRemove: `setCrudFilter('grupo', 'todos')` });
@@ -20824,9 +21086,9 @@ function renderEmpresasTab(companies) {
           <select
             onchange="if (this.value !== 'todos') state.empresasOnlyMine = false; setCrudFilter('responsavel', this.value)"
             class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0F172A] border border-slate-200/90 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-semibold focus:outline-none cursor-pointer max-w-[165px]"
-            title="Filtrar por analista responsável"
+            title="Filtrar por colaborador responsável"
           >
-            <option value="todos">Todos Analistas</option>
+            <option value="todos">Colaboradores</option>
             ${allResponsaveis.map(r => `<option value="${escapeHtml(r)}" ${state.crudFilters.responsavel === r ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
           </select>
 
@@ -23773,6 +24035,7 @@ window.navigateToFechamentoFilter = (statusKey) => {
 
   setTimeout(() => {
     state.fechamentoFilter = statusKey;
+    state.fechamentoMonthFilter = 'all';
     state.activeTab = 'fechamentos';
     state.isTableLoading = true;
     render();
