@@ -2489,8 +2489,8 @@ function getFechamentoStatus(mesStr) {
       monthsLate: 1,
       priority: 10,
       color: 'yellow',
-      dot: 'bg-amber-500',
-      css: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-200/90 dark:border-amber-500/35'
+      dot: 'bg-[#F4B41A]',
+      css: 'bg-[#FFF6DC] dark:bg-[#F4B41A]/15 text-[#0F2537] dark:text-[#F8C434] border border-[#F4B41A]/60 border-l-[3px] border-l-[#F4B41A]'
     };
   } else {
     return {
@@ -2542,37 +2542,45 @@ const THEMES = {
   },
   'carbon': {
     id: 'carbon',
-    name: 'Linear Carbon Dark',
-    desc: 'Tema Escuro Premium estilo Linear/Vercel: Fundo #0B1120, sidebar #0F172A, cards #141D2F com brilho superior sutil',
+    name: 'Petróleo Noturno Dark',
+    desc: 'Tema Escuro Corporativo em Azul Petróleo Profundo (#071724) com destaques em Dourado/Âmbar (#F4B41A)',
     mode: 'dark',
-    dotColor: '#4F6EF7',
+    dotColor: '#0E5075',
     vars: {
-      '--bg-main': '#0B1120',
-      '--bg-sidebar': '#0F172A',
-      '--bg-card': '#141D2F',
-      '--bg-card-hover': '#19243A',
-      '--bg-input': '#0F172A',
-      '--border-color': 'rgba(148, 163, 184, 0.13)',
-      '--border-accent': '#4F6EF7',
-      '--text-main': '#F8FAFC',
+      '--bg-main': '#071521',
+      '--bg-sidebar': '#0A1C2B',
+      '--bg-card': '#0F2436',
+      '--bg-card-hover': '#132D44',
+      '--bg-input': '#0A1C2B',
+      '--border-color': 'rgba(148, 184, 212, 0.15)',
+      '--border-accent': '#F4B41A',
+      '--text-main': '#F4F7FA',
       '--text-muted': '#94A3B8',
       '--text-sidebar': '#94A3B8',
-      '--primary-accent': '#4F6EF7',
-      '--primary-hover': '#637EF9',
+      '--primary-accent': '#2C82A8',
+      '--primary-hover': '#3A9BC4',
+      '--petrol-gradient': 'linear-gradient(135deg, #072A40 0%, #0E5075 100%)',
+      '--amber-accent': '#F4B41A',
+      '--amber-gradient': 'linear-gradient(180deg, #F8C434 0%, #E5A00D 100%)',
+      '--amber-soft': 'rgba(244, 180, 26, 0.14)',
+      '--info-soft': 'rgba(12, 75, 110, 0.28)',
       '--chart-text': '#94A3B8',
-      '--chart-grid': 'rgba(148, 163, 184, 0.1)'
+      '--chart-grid': 'rgba(148, 184, 212, 0.12)'
     },
     charts: {
-      primary: '#4F6EF7',
-      primaryHover: '#637EF9',
-      secondary: '#00C5FF',
-      cyan: '#80CAEE',
-      purple: '#8B5CF6',
-      success: '#10B981',
-      warning: '#F59E0B',
-      danger: '#FB5454',
-      palette: ['#4F6EF7', '#00C5FF', '#8B5CF6', '#10B981', '#F59E0B', '#FB5454'],
-      classes: ['#4F6EF7', '#00C5FF', '#8B5CF6', '#10B981', '#F59E0B']
+      primary: '#2C82A8',
+      primaryHover: '#3A9BC4',
+      secondary: '#54B2D4',
+      accent: '#F4B41A',
+      teal: '#2EC4B6',
+      slate: '#94A3B8',
+      cyan: '#54B2D4',
+      purple: '#64748B',
+      success: '#2EC4B6',
+      warning: '#F4B41A',
+      danger: '#EF4444',
+      palette: ['#2C82A8', '#54B2D4', '#F4B41A', '#2EC4B6', '#94A3B8', '#0E5075', '#E5A00D'],
+      classes: ['#2C82A8', '#54B2D4', '#F4B41A', '#2EC4B6', '#94A3B8']
     }
   },
   'navy': {
@@ -2641,34 +2649,43 @@ const THEMES = {
   },
   'corporate': {
     id: 'corporate',
-    name: 'Stripe Clean Light',
-    desc: 'Estilo editorial limpo (Stripe/Apple): fundo #F6F8FB, cards brancos nítidos, sombras multicamadas e azul royal',
+    name: 'Control Petróleo & Âmbar',
+    desc: 'Identidade executiva tributária: fundo #F4F7FA, cards brancos nítidos, Azul Petróleo #0C4B6E e Dourado/Âmbar #F4B41A',
     mode: 'light',
-    dotColor: '#3C50E0',
+    dotColor: '#0C4B6E',
     vars: {
-      '--bg-main': '#F6F8FB',
+      '--bg-main': '#F4F7FA',
       '--bg-sidebar': '#FFFFFF',
       '--bg-card': '#FFFFFF',
       '--bg-card-hover': '#FAFBFD',
       '--bg-input': '#FFFFFF',
-      '--border-color': 'rgba(15, 23, 42, 0.08)',
-      '--border-accent': '#3C50E0',
-      '--text-main': '#0F172A',
+      '--border-color': '#E6ECF2',
+      '--border-accent': '#0C4B6E',
+      '--text-main': '#0F2537',
       '--text-muted': '#64748B',
-      '--text-sidebar': '#64748B',
-      '--primary-accent': '#3C50E0',
-      '--primary-hover': '#2E41C7',
+      '--text-sidebar': '#334E68',
+      '--primary-accent': '#0C4B6E',
+      '--primary-hover': '#08334C',
+      '--petrol-gradient': 'linear-gradient(135deg, #072A40 0%, #0E5075 100%)',
+      '--amber-accent': '#F4B41A',
+      '--amber-gradient': 'linear-gradient(180deg, #F8C434 0%, #E5A00D 100%)',
+      '--amber-soft': '#FFF6DC',
+      '--info-soft': '#EEF4F8',
       '--chart-text': '#64748B',
-      '--chart-grid': 'rgba(15, 23, 42, 0.06)'
+      '--chart-grid': 'rgba(12, 75, 110, 0.08)'
     },
     charts: {
-      primary: '#3C50E0',
-      primaryHover: '#2E41C7',
-      success: '#10B981',
-      warning: '#F59E0B',
-      danger: '#EF4444',
-      palette: ['#3C50E0', '#80CAEE', '#10B981', '#F59E0B', '#64748B', '#8B5CF6'],
-      classes: ['#3C50E0', '#80CAEE', '#64748B', '#94A3B8', '#CBD5E1']
+      primary: '#0C4B6E',
+      primaryHover: '#08334C',
+      secondary: '#1E7898',
+      accent: '#F4B41A',
+      teal: '#2A9D8F',
+      slate: '#64748B',
+      success: '#2A9D8F',
+      warning: '#F4B41A',
+      danger: '#DC2626',
+      palette: ['#0C4B6E', '#1E7898', '#F4B41A', '#2A9D8F', '#64748B', '#072A40', '#5499B5'],
+      classes: ['#0C4B6E', '#1E7898', '#F4B41A', '#2A9D8F', '#64748B']
     }
   },
   'titanium': {
@@ -2869,67 +2886,274 @@ function injectDesignSystemStyles() {
       font-variant-numeric: tabular-nums;
     }
     
-    /* Fundo geral Editorial e suavização de fonte */
+    /* Fundo geral Corporativo Tributário (Azul Petróleo + Dourado/Âmbar) */
+    :root {
+      --bg-main: #F4F7FA;
+      --bg-sidebar: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --border-color: #E6ECF2;
+      --primary-accent: #0C4B6E;
+      --primary-hover: #08334C;
+      --petrol-gradient: linear-gradient(135deg, #072A40 0%, #0E5075 100%);
+      --amber-accent: #F4B41A;
+      --amber-gradient: linear-gradient(180deg, #F8C434 0%, #E5A00D 100%);
+      --amber-soft: #FFF6DC;
+      --info-soft: #EEF4F8;
+      --text-main: #0F2537;
+      --text-muted: #64748B;
+    }
+
     body {
-      background-color: var(--bg-main, #F6F8FB) !important;
-      color: var(--text-main, #0F172A) !important;
+      background-color: var(--bg-main, #F4F7FA) !important;
+      color: var(--text-main, #0F2537) !important;
       overflow-x: hidden;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.25s cubic-bezier(0.4, 0, 0.2, 1);
       position: relative;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    /* Luz Ambiente Sutil no Topo do Conteúdo Principal */
+    html:not(.dark) h1,
+    html:not(.dark) h2,
+    html:not(.dark) h3 {
+      color: #0F2537;
+    }
+
+    /* Luz Ambiente Sutil em Azul Petróleo no Topo do Conteúdo Principal */
     #main-content {
-      background-image: radial-gradient(ellipse 75% 28% at 50% -6%, rgba(60, 80, 224, 0.045), transparent 72%);
+      background-image: radial-gradient(ellipse 75% 28% at 50% -6%, rgba(12, 75, 110, 0.055), transparent 72%);
       background-repeat: no-repeat;
     }
     html.dark #main-content {
-      background-image: radial-gradient(ellipse 70% 30% at 50% -8%, rgba(79, 110, 247, 0.11), transparent 72%);
+      background-image: radial-gradient(ellipse 70% 30% at 50% -8%, rgba(14, 80, 117, 0.22), transparent 72%);
     }
 
-    /* Cartões Flutuantes com Profundidade Sutil (Linear / Stripe / Apple) */
+    /* Cartões Flutuantes com Sombra Difusa Elegante (Design System Petróleo & Âmbar) */
     .panze-card {
       background: var(--bg-card, #FFFFFF) !important;
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 24px;
-      border: 1px solid var(--border-color, rgba(15, 23, 42, 0.08)) !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
-      transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      border: 1px solid var(--border-color, #E6ECF2) !important;
+      box-shadow: 0 4px 20px rgba(10, 61, 98, 0.05);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      position: relative;
     }
-    
+
     .panze-card:hover {
-      border-color: rgba(15, 23, 42, 0.13) !important;
-      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.04), 0 10px 24px -8px rgba(15, 23, 42, 0.08) !important;
+      border-color: rgba(12, 75, 110, 0.22) !important;
+      box-shadow: 0 10px 28px -6px rgba(10, 61, 98, 0.11), 0 0 0 1px rgba(12, 75, 110, 0.06) !important;
     }
 
     html.dark .panze-card {
-      background: #141D2F !important;
-      border-color: rgba(148, 163, 184, 0.13) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+      background: var(--bg-card, #0F2436) !important;
+      border-color: var(--border-color, rgba(148, 184, 212, 0.15)) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px -8px rgba(3, 14, 24, 0.55);
     }
 
     html.dark .panze-card:hover {
-      border-color: rgba(148, 163, 184, 0.22) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 14px 32px -10px rgba(0, 0, 0, 0.55) !important;
+      border-color: rgba(244, 180, 26, 0.32) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 14px 32px -10px rgba(3, 14, 24, 0.68) !important;
+    }
+
+    /* Cards de KPI / Resumo: Elevação -3px + Iluminação de Borda + Barra Vertical Dourada à Esquerda no Hover */
+    .kpi-petrol-card {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    .kpi-petrol-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #F8C434 0%, #F4B41A 60%, #E5A00D 100%);
+      opacity: 0;
+      transform: scaleY(0.35);
+      transform-origin: center;
+      transition: opacity 0.28s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 15px 0 0 15px;
+      pointer-events: none;
+    }
+    .kpi-petrol-card:hover {
+      transform: translateY(-3px) !important;
+      border-color: rgba(244, 180, 26, 0.45) !important;
+      box-shadow: 0 14px 30px -8px rgba(10, 61, 98, 0.14), 0 0 0 1px rgba(244, 180, 26, 0.2) !important;
+    }
+    .kpi-petrol-card:hover::before {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+    html.dark .kpi-petrol-card:hover {
+      border-color: rgba(244, 180, 26, 0.48) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 16px 34px -10px rgba(3, 14, 24, 0.72), 0 0 20px -6px rgba(244, 180, 26, 0.18) !important;
+    }
+
+    /* Card Interativo / Destaque Ativo em Gradiente Azul Petróleo Escuro + Barra Dourada */
+    .card-focus-petrol,
+    .card-focus-petrol-hover:hover {
+      background: linear-gradient(135deg, #072A40 0%, #0E5075 100%) !important;
+      border-color: rgba(14, 80, 117, 0.8) !important;
+      border-left: 4px solid #F4B41A !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 16px 36px -8px rgba(7, 42, 64, 0.42), 0 4px 12px rgba(12, 75, 110, 0.22) !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    .card-focus-petrol *,
+    .card-focus-petrol-hover:hover h3,
+    .card-focus-petrol-hover:hover .focus-invert-title {
+      color: #FFFFFF !important;
+    }
+    .card-focus-petrol .focus-invert-muted,
+    .card-focus-petrol-hover:hover .focus-invert-muted {
+      color: rgba(226, 238, 248, 0.82) !important;
+    }
+
+    /* Botão Principal Dourado / Âmbar Quente (ex: Empresas na Sidebar) */
+    .btn-amber-gold {
+      background: linear-gradient(180deg, #F8C434 0%, #E5A00D 100%) !important;
+      color: #0F2537 !important;
+      font-weight: 800 !important;
+      border-radius: 11px !important;
+      border: 1px solid rgba(229, 160, 13, 0.55) !important;
+      box-shadow: 0 4px 14px -2px rgba(244, 180, 26, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    .btn-amber-gold:hover {
+      transform: translateY(-1.5px) !important;
+      box-shadow: 0 8px 22px -3px rgba(244, 180, 26, 0.52), 0 0 18px rgba(248, 196, 52, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+      filter: brightness(1.03);
+    }
+    .btn-amber-gold.is-active {
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(244, 180, 26, 0.55), 0 6px 18px -2px rgba(244, 180, 26, 0.45) !important;
+    }
+    html.dark .btn-amber-gold.is-active {
+      box-shadow: 0 0 0 2px #0A1C2B, 0 0 0 4px rgba(244, 180, 26, 0.6), 0 6px 20px -2px rgba(244, 180, 26, 0.4) !important;
+    }
+
+    /* Botão Executivo Azul Petróleo com Badge Circular Dourado + Seta Animada */
+    .btn-petrol-exec {
+      background: linear-gradient(135deg, #0C4B6E 0%, #08334C 100%) !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+      border-radius: 11px !important;
+      border: 1px solid rgba(12, 75, 110, 0.9) !important;
+      box-shadow: 0 4px 14px -3px rgba(7, 42, 64, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+    .btn-petrol-exec:hover {
+      background: linear-gradient(135deg, #0E5075 0%, #072A40 100%) !important;
+      transform: translateY(-1.5px) !important;
+      box-shadow: 0 8px 22px -4px rgba(7, 42, 64, 0.46), 0 0 0 1px rgba(244, 180, 26, 0.25) !important;
+    }
+    .btn-petrol-exec-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #F4B41A;
+      color: #0F2537;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(244, 180, 26, 0.4);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease !important;
+    }
+    .btn-petrol-exec:hover .btn-petrol-exec-badge {
+      transform: translateX(3px);
+      background: #F8C434;
+    }
+
+    /* Alertas & Badges com Barra Lateral Vertical (Referência Corporativa) */
+    .alert-amber-bar {
+      background-color: #FFF6DC !important;
+      border: 1px solid rgba(244, 180, 26, 0.45) !important;
+      border-left: 4px solid #F4B41A !important;
+      color: #0F2537 !important;
+      border-radius: 12px;
+    }
+    html.dark .alert-amber-bar {
+      background-color: rgba(244, 180, 26, 0.12) !important;
+      border-color: rgba(244, 180, 26, 0.3) !important;
+      border-left: 4px solid #F4B41A !important;
+      color: #FEF3C7 !important;
+    }
+    .alert-petrol-bar {
+      background-color: #EEF4F8 !important;
+      border: 1px solid rgba(12, 75, 110, 0.18) !important;
+      border-left: 4px solid #0C4B6E !important;
+      color: #0F2537 !important;
+      border-radius: 12px;
+    }
+    html.dark .alert-petrol-bar {
+      background-color: rgba(12, 75, 110, 0.26) !important;
+      border-color: rgba(56, 148, 184, 0.32) !important;
+      border-left: 4px solid #3894B8 !important;
+      color: #E0F2FE !important;
+    }
+
+    /* Calendário Corporativo: Dias com Obrigação, Dia Atual e Rodapé Petróleo */
+    .cal-day-obligation {
+      background-color: #FFF6DC !important;
+      border-bottom: 3px solid #F4B41A !important;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .cal-day-obligation:hover {
+      background-color: #FEF0C3 !important;
+    }
+    html.dark .cal-day-obligation {
+      background-color: rgba(244, 180, 26, 0.13) !important;
+      border-bottom: 3px solid #F4B41A !important;
+    }
+    html.dark .cal-day-obligation:hover {
+      background-color: rgba(244, 180, 26, 0.2) !important;
+    }
+    .cal-day-today {
+      border: 1.5px solid #0C4B6E !important;
+      box-shadow: inset 0 0 0 1px rgba(12, 75, 110, 0.14);
+      position: relative;
+      z-index: 2;
+    }
+    html.dark .cal-day-today {
+      border: 1.5px solid #3894B8 !important;
+      box-shadow: inset 0 0 0 1px rgba(56, 148, 184, 0.25);
+    }
+    .cal-legend-footer {
+      background: linear-gradient(135deg, #072A40 0%, #0C4B6E 100%) !important;
+      color: #FFFFFF !important;
+    }
+
+    .card-action-link {
+      color: #0C4B6E !important;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .card-action-link:hover {
+      color: #08334C !important;
+    }
+    html.dark .card-action-link {
+      color: #F4B41A !important;
+    }
+    html.dark .card-action-link:hover {
+      color: #F8C434 !important;
     }
 
     /* Barra Lateral Limpa e Compacta */
     .panze-sidebar {
       background: var(--bg-sidebar, #FFFFFF) !important;
-      color: var(--text-sidebar, #64748B) !important;
+      color: var(--text-sidebar, #334E68) !important;
       width: 248px;
       min-width: 248px;
-      transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
-      border-right: 1px solid var(--border-color, rgba(15, 23, 42, 0.08)) !important;
-      box-shadow: none !important;
+      transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.24s ease;
+      border-right: 1px solid var(--border-color, #E6ECF2) !important;
+      box-shadow: 2px 0 16px rgba(10, 61, 98, 0.03) !important;
     }
 
     html.dark .panze-sidebar {
-      background: #0F172A !important;
-      border-right-color: rgba(148, 163, 184, 0.11) !important;
+      background: var(--bg-sidebar, #0A1C2B) !important;
+      border-right-color: rgba(148, 184, 212, 0.12) !important;
       color: #94A3B8 !important;
+      box-shadow: none !important;
     }
 
     /* Item de Navegação: alinhado estritamente à esquerda com texto junto ao ícone */
@@ -2944,7 +3168,7 @@ function injectDesignSystemStyles() {
       font-size: 13.5px;
       font-weight: 500;
       color: #475569 !important;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
       user-select: none;
       margin-bottom: 2px;
@@ -2957,48 +3181,48 @@ function injectDesignSystemStyles() {
     }
 
     .panze-nav-item:hover {
-      color: #0D2A4A !important;
-      background: #F4F7FB !important;
+      color: #0C4B6E !important;
+      background: #F0F6FA !important;
       transform: none !important;
     }
 
     html.dark .panze-nav-item:hover {
-      color: #F8FAFC !important;
-      background: rgba(255, 255, 255, 0.055) !important;
+      color: #F4F7FA !important;
+      background: rgba(255, 255, 255, 0.06) !important;
     }
 
     .panze-nav-item:hover .nav-icon {
-      color: #0D2A4A !important;
+      color: #0C4B6E !important;
       transform: none !important;
     }
 
     html.dark .panze-nav-item:hover .nav-icon {
-      color: #E2E8F0 !important;
+      color: #F4B41A !important;
     }
 
     .panze-nav-item.active {
-      color: #0D2A4A !important;
-      background: #EEF5FF !important;
+      color: #0C4B6E !important;
+      background: #EAF3F8 !important;
       border: none !important;
       border-radius: 11px !important;
-      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.12) !important;
+      box-shadow: inset 0 0 0 1px rgba(12, 75, 110, 0.14) !important;
       font-weight: 700 !important;
     }
 
     html.dark .panze-nav-item.active {
       color: #FFFFFF !important;
-      background: rgba(79, 110, 247, 0.17) !important;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px rgba(99, 126, 249, 0.22) !important;
+      background: linear-gradient(90deg, rgba(14, 80, 117, 0.52) 0%, rgba(12, 75, 110, 0.24) 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(244, 180, 26, 0.24) !important;
       font-weight: 700 !important;
     }
 
     .panze-nav-item.active .nav-icon {
-      color: #0D2A4A !important;
+      color: #0C4B6E !important;
       filter: none !important;
     }
 
     html.dark .panze-nav-item.active .nav-icon {
-      color: #80CAEE !important;
+      color: #F4B41A !important;
     }
 
     .panze-nav-item .nav-icon {
@@ -3008,7 +3232,7 @@ function injectDesignSystemStyles() {
       align-items: center;
       justify-content: center;
       color: #64748B;
-      transition: color 0.15s ease;
+      transition: color 0.18s ease;
       flex-shrink: 0;
     }
 
@@ -3016,14 +3240,17 @@ function injectDesignSystemStyles() {
       color: #8A99AD;
     }
 
-    /* Barra indicadora laranja animada na aba ativa */
+    /* Barra indicadora Dourada animada (4px arredondada) na aba ativa */
     @keyframes sidebarBarGrow {
       from { transform: translateY(-50%) scaleY(0.25); opacity: 0; }
       to { transform: translateY(-50%) scaleY(1); opacity: 1; }
     }
     .sidebar-active-bar {
-      animation: sidebarBarGrow 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: sidebarBarGrow 240ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
       transform-origin: center;
+      background: #F4B41A !important;
+      width: 4px !important;
+      border-radius: 0 9999px 9999px 0 !important;
     }
 
     .panze-chevron {
@@ -3035,23 +3262,23 @@ function injectDesignSystemStyles() {
     .panze-nav-item:hover .panze-chevron,
     .panze-nav-item.active .panze-chevron {
       opacity: 0.85;
-      color: #3C50E0;
+      color: #0C4B6E;
     }
 
     /* Topbar Header Glassmorphism Inteligente (Light & Dark) */
     .panze-topbar {
-      background-color: rgba(255, 255, 255, 0.82) !important;
+      background-color: rgba(255, 255, 255, 0.88) !important;
       backdrop-filter: blur(14px) saturate(160%) !important;
       -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-      border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+      border-bottom: 1px solid #E6ECF2 !important;
+      box-shadow: 0 2px 12px rgba(10, 61, 98, 0.035);
       transition: background-color 0.22s ease, border-color 0.22s ease;
     }
 
     html.dark .panze-topbar {
-      background-color: rgba(15, 23, 42, 0.82) !important;
-      border-bottom-color: rgba(148, 163, 184, 0.12) !important;
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 4px 16px rgba(0, 0, 0, 0.22);
+      background-color: rgba(10, 28, 43, 0.86) !important;
+      border-bottom-color: rgba(148, 184, 212, 0.14) !important;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04), 0 4px 16px rgba(3, 14, 24, 0.35);
     }
 
     /* Custom scrollbar suave */
@@ -3137,24 +3364,33 @@ function injectDesignSystemStyles() {
       animation: panzeFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Entrada escalonada (Stagger) para os cards de KPI em grids */
-    .grid > .panze-card:nth-child(1) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.02s backwards; }
-    .grid > .panze-card:nth-child(2) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards; }
-    .grid > .panze-card:nth-child(3) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.08s backwards; }
-    .grid > .panze-card:nth-child(4) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.11s backwards; }
-    .grid > .panze-card:nth-child(5) { animation: panzeFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.14s backwards; }
+    /* Entrada escalonada (Stagger) para os cards de KPI e Gráficos em grids */
+    .grid > .panze-card:nth-child(1) { animation: panzeFadeIn 0.38s cubic-bezier(0.4, 0, 0.2, 1) 0.02s backwards; }
+    .grid > .panze-card:nth-child(2) { animation: panzeFadeIn 0.38s cubic-bezier(0.4, 0, 0.2, 1) 0.07s backwards; }
+    .grid > .panze-card:nth-child(3) { animation: panzeFadeIn 0.38s cubic-bezier(0.4, 0, 0.2, 1) 0.12s backwards; }
+    .grid > .panze-card:nth-child(4) { animation: panzeFadeIn 0.38s cubic-bezier(0.4, 0, 0.2, 1) 0.17s backwards; }
+    .grid > .panze-card:nth-child(5) { animation: panzeFadeIn 0.38s cubic-bezier(0.4, 0, 0.2, 1) 0.22s backwards; }
+    .grid > .panze-card:nth-child(6) { animation: panzeFadeIn 0.38s cubic-bezier(0.4, 0, 0.2, 1) 0.27s backwards; }
 
     /* 2. Efeitos de Hover refinados e contidos nos Cards */
     .bg-white.dark\\:bg-\\[\\#15151C\\],
     .bg-white.dark\\:bg-\\[\\#171825\\] {
-      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), 
-                  box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), 
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), 
+                  box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1), 
                   border-color 0.24s ease, 
                   background-color 0.24s ease !important;
     }
 
     .grid > .panze-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-2.5px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* 3. Interatividade nos Botões (Microinterações de Clique e Hover) */
@@ -3216,14 +3452,14 @@ function injectDesignSystemStyles() {
 
     html:not(.dark) tbody tr:hover {
       transform: none !important;
-      background-color: rgba(60, 80, 224, 0.03) !important;
-      box-shadow: inset 2.5px 0 0 0 #F58220;
+      background-color: rgba(12, 75, 110, 0.035) !important;
+      box-shadow: inset 3px 0 0 0 #F4B41A;
     }
 
     html.dark tbody tr:hover {
       transform: none !important;
       background-color: rgba(255, 255, 255, 0.035) !important;
-      box-shadow: inset 2.5px 0 0 0 #F58220;
+      box-shadow: inset 3px 0 0 0 #F4B41A;
     }
 
     /* 4. Transições de Modais e Telas de Autenticação */
@@ -3246,7 +3482,7 @@ function injectDesignSystemStyles() {
     }
 
     input:focus, select:focus, textarea:focus {
-      box-shadow: 0 0 0 3px rgba(60, 80, 224, 0.16) !important;
+      box-shadow: 0 0 0 3px rgba(12, 75, 110, 0.18) !important;
     }
 
     /* ==========================================================================
@@ -5058,10 +5294,10 @@ window.showToast = function(message, type = 'info', title = '', duration = 3800)
   }
 
   const palette = {
-    success: { icon: '✅', defaultTitle: 'Concluído', bar: '#10B981', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/25' },
-    error:   { icon: '❌', defaultTitle: 'Erro',      bar: '#EF4444', badge: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/25' },
-    warning: { icon: '⚠️', defaultTitle: 'Atenção',   bar: '#F59E0B', badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/25' },
-    info:    { icon: 'ℹ️', defaultTitle: 'Aviso',     bar: '#3C50E0', badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/25' }
+    success: { icon: '✅', defaultTitle: 'Concluído', bar: '#2A9D8F', badge: 'bg-[#2A9D8F]/15 text-[#2A9D8F] dark:text-[#2EC4B6] border-[#2A9D8F]/30' },
+    error:   { icon: '❌', defaultTitle: 'Erro',      bar: '#DC2626', badge: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/25' },
+    warning: { icon: '⚠️', defaultTitle: 'Atenção',   bar: '#F4B41A', badge: 'bg-[#FFF6DC] text-[#0F2537] dark:bg-[#F4B41A]/15 dark:text-[#F8C434] border-[#F4B41A]/50' },
+    info:    { icon: 'ℹ️', defaultTitle: 'Aviso',     bar: '#0C4B6E', badge: 'bg-[#EEF4F8] text-[#0C4B6E] dark:bg-[#0C4B6E]/30 dark:text-[#54B2D4] border-[#0C4B6E]/25' }
   };
   const cfg = palette[type] || palette.info;
   const safeTitle = escapeHtml(title || cfg.defaultTitle);
@@ -5959,7 +6195,7 @@ function render() {
               onclick="toggleUserMenu(event)"
               class="flex items-center gap-2 p-1 rounded-xl hover:bg-slate-100/90 dark:hover:bg-slate-800/80 transition cursor-pointer select-none"
             >
-              <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#637EF9] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs ring-2 ring-[#3C50E0]/20">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#072A40] to-[#0E5075] text-[#F4B41A] flex items-center justify-center font-extrabold text-xs shrink-0 shadow-xs ring-2 ring-[#F4B41A]/30">
                 ${(state.userProfile?.firstName ? state.userProfile.firstName.charAt(0) : (state.user ? state.user.charAt(0) : 'U')).toUpperCase()}
               </div>
               <div class="hidden sm:block text-left leading-tight pr-1">
@@ -5980,7 +6216,7 @@ function render() {
               >
                 <!-- Cabeçalho do Perfil -->
                 <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#637EF9] text-white flex items-center justify-center font-bold text-sm shrink-0 shadow-xs">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#072A40] to-[#0E5075] text-[#F4B41A] flex items-center justify-center font-extrabold text-sm shrink-0 shadow-xs ring-2 ring-[#F4B41A]/25">
                     ${(state.userProfile?.firstName ? state.userProfile.firstName.charAt(0) : 'U').toUpperCase()}
                   </div>
                   <div class="min-w-0 flex-1">
@@ -6052,34 +6288,34 @@ function render() {
             <!-- 1. BLOCO SUPERIOR UNIFICADO: BOTÃO DE EXPANSÃO + LOGOMARCA EM DESTAQUE -->
             ${state.sidebarCollapsed ? `
               <!-- Modo Minimizado (64px / w-16): Botão >> no topo e Símbolo Reduzido logo abaixo -->
-              <div class="flex flex-col items-center gap-2.5 pb-3 border-b border-gray-100 dark:border-gray-800/80">
+              <div class="flex flex-col items-center gap-2.5 pb-3 border-b border-[#E6ECF2] dark:border-slate-800/80">
                 <button
                   type="button"
                   onclick="window.toggleSidebar()"
-                  class="w-8 h-8 rounded-xl bg-gray-100 dark:bg-gray-800/80 hover:bg-[#F97316]/10 hover:text-[#F97316] text-gray-500 dark:text-gray-300 transition flex items-center justify-center font-black text-xs cursor-pointer shadow-2xs"
+                  class="w-8 h-8 rounded-xl bg-[#F4F7FA] dark:bg-white/5 hover:bg-[#FFF6DC] hover:text-[#0C4B6E] dark:hover:bg-[#F4B41A]/15 dark:hover:text-[#F4B41A] text-slate-500 dark:text-slate-300 transition flex items-center justify-center font-black text-xs cursor-pointer shadow-2xs"
                   title="Expandir Menu Lateral (>>)"
                 >
                   »
                 </button>
                 <div
                   onclick="switchTab('dashboard')"
-                  class="w-10 h-10 rounded-xl bg-[#0D2A4A] shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition"
+                  class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#072A40] to-[#0E5075] shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition border border-[#F4B41A]/30"
                   title="Control Contabilidade"
                 >
-                  <svg class="w-6 h-6 text-[#F58220]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="w-6 h-6 text-[#F4B41A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
                 </div>
               </div>
             ` : `
               <!-- Modo Expandido: Cabeçalho com Navegação + Botão << e Logo Oficial Ampliada -->
-              <div class="pb-3 border-b border-gray-100 dark:border-gray-800/80 space-y-2.5">
+              <div class="pb-3 border-b border-[#E6ECF2] dark:border-slate-800/80 space-y-2.5">
                 <div class="flex items-center justify-between px-1">
                   <span class="text-[10.5px] font-bold tracking-[0.12em] text-slate-400 uppercase">Navegação</span>
                   <button
                     type="button"
                     onclick="window.toggleSidebar()"
-                    class="w-7 h-7 rounded-lg bg-slate-100/80 dark:bg-gray-800/80 hover:bg-[#F97316]/10 hover:text-[#F97316] text-slate-500 dark:text-gray-300 transition flex items-center justify-center font-black text-xs cursor-pointer"
+                    class="w-7 h-7 rounded-lg bg-[#F4F7FA] dark:bg-white/5 hover:bg-[#FFF6DC] hover:text-[#0C4B6E] dark:hover:bg-[#F4B41A]/15 dark:hover:text-[#F4B41A] text-slate-500 dark:text-slate-300 transition flex items-center justify-center font-black text-xs cursor-pointer"
                     title="Recolher Menu Lateral (<<)"
                   >
                     «
@@ -6091,7 +6327,7 @@ function render() {
               </div>
             `}
 
-            <!-- 2. BOTÃO DE DESTAQUE: EMPRESAS (LARANJA #F97316) -->
+            <!-- 2. BOTÃO DE DESTAQUE: EMPRESAS (DOURADO / ÂMBAR QUENTE COM GRADIENTE) -->
             <div class="nav-item-wrapper relative flex items-center justify-center">
               <button
                 type="button"
@@ -6099,9 +6335,9 @@ function render() {
                 onclick="window.hideSidebarTooltip(); switchTab('empresas')"
                 onmouseenter="window.showSidebarTooltip(this, 'Empresas (${state.companies.length})')"
                 onmouseleave="window.hideSidebarTooltip()"
-                class="tab-btn ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center shrink-0' : 'w-full px-3.5 py-2.5 justify-start gap-3'} flex items-center rounded-xl bg-[#F97316] hover:bg-[#ea580c] active:scale-[0.98] text-white font-bold text-sm shadow-md shadow-[#F97316]/20 transition cursor-pointer select-none text-left ${state.activeTab === 'empresas' ? 'ring-2 ring-[#F97316]/40 ring-offset-2 dark:ring-offset-[#1C2434]' : ''}"
+                class="tab-btn btn-amber-gold ${state.activeTab === 'empresas' ? 'is-active' : ''} ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center shrink-0' : 'w-full px-3.5 py-2.5 justify-start gap-3'} flex items-center text-sm cursor-pointer select-none text-left"
               >
-                <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-5 h-5'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-5 h-5'} shrink-0 text-[#0F2537]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
                   <path d="M9 22v-4h6v4"></path>
                   <path d="M8 6h.01"></path>
@@ -6112,8 +6348,8 @@ function render() {
                   <path d="M16 14h.01"></path>
                 </svg>
                 ${!state.sidebarCollapsed ? `
-                  <span class="tracking-wide font-extrabold truncate text-[13.5px]">Empresas</span>
-                  <span class="text-[11px] font-black bg-white/95 text-[#F97316] px-2.5 py-0.5 rounded-full ml-auto shadow-2xs">${state.companies.length}</span>
+                  <span class="tracking-wide font-extrabold truncate text-[13.5px] text-[#0F2537]">Empresas</span>
+                  <span class="text-[11px] font-black bg-[#0F2537] text-[#F8C434] px-2.5 py-0.5 rounded-full ml-auto shadow-2xs font-mono">${state.companies.length}</span>
                 ` : ''}
               </button>
             </div>
@@ -6138,7 +6374,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'dashboard' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'dashboard' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'dashboard' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Dashboard</span>' : ''}
                     </div>
@@ -6153,11 +6389,11 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'tarefas' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'tarefas' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'tarefas' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
                       ${!state.sidebarCollapsed ? `
                         <span class="truncate">Tarefas</span>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 ml-auto shrink-0">${pendingTasksCount}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FFF6DC] text-[#0F2537] border border-[#F4B41A]/55 dark:bg-[#F4B41A]/20 dark:text-[#F8C434] dark:border-[#F4B41A]/35 ml-auto shrink-0 font-mono">${pendingTasksCount}</span>
                       ` : ''}
                     </div>
                   </div>
@@ -6171,7 +6407,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'calendario' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'calendario' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'calendario' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Calendário</span>' : ''}
                     </div>
@@ -6197,7 +6433,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'fechamentos' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'fechamentos' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'fechamentos' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">Fechamento</span>' : ''}
                     </div>
@@ -6212,7 +6448,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'piscofins' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'piscofins' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'piscofins' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">PIS / COFINS</span>' : ''}
                     </div>
@@ -6227,7 +6463,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'irpj_mensal' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'irpj_mensal' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'irpj_mensal' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">LR Mensal</span>' : ''}
                     </div>
@@ -6242,7 +6478,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'irpj_trim' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'irpj_trim' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'irpj_trim' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">LR Trimestral</span>' : ''}
                     </div>
@@ -6257,7 +6493,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'ecd_ecf' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'ecd_ecf' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'ecd_ecf' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="nav-icon ${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>
                       ${!state.sidebarCollapsed ? '<span class="truncate">ECD / ECF</span>' : ''}
                     </div>
@@ -6284,11 +6520,11 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'fechamento_ia' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'fechamento_ia' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
-                      <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0 text-[#3C50E0]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg>
+                      ${state.activeTab === 'fechamento_ia' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
+                      <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0 text-[#0C4B6E] dark:text-[#F4B41A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg>
                       ${!state.sidebarCollapsed ? `
                         <span class="truncate">Fechamento IA</span>
-                        <span class="bg-[#10B981]/15 text-[#10B981] text-[9.5px] font-bold px-2 py-0.5 rounded-md font-mono ml-auto shrink-0">NEW</span>
+                        <span class="bg-[#0C4B6E]/10 text-[#0C4B6E] dark:bg-[#2EC4B6]/15 dark:text-[#2EC4B6] text-[9.5px] font-bold px-2 py-0.5 rounded-md font-mono ml-auto shrink-0">NEW</span>
                       ` : ''}
                     </div>
                   </div>
@@ -6303,7 +6539,7 @@ function render() {
                       onmouseleave="window.hideSidebarTooltip()"
                       class="panze-nav-item tab-btn ${state.activeTab === 'obsidian' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
-                      ${state.activeTab === 'obsidian' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-[3.5px] h-6 rounded-r-full bg-[#F97316]"></span>' : ''}
+                      ${state.activeTab === 'obsidian' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
                       <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 2a10 10 0 0 1 10 10h-10V2z"></path><path d="M12 12 2.5 7.5"></path><path d="m12 12 9.5-4.5"></path><path d="m12 12-5 9.5"></path><path d="m12 12 5 9.5"></path></svg>
                       ${!state.sidebarCollapsed ? `
                         <span class="truncate">Obsidian</span>
@@ -6318,13 +6554,13 @@ function render() {
           </div>
 
           <!-- 4. RODAPÉ FIXO DO USUÁRIO -->
-          <div class="pt-2 border-t border-gray-200/80 dark:border-gray-800 flex items-center ${state.sidebarCollapsed ? 'justify-center flex-col gap-2 p-1' : 'justify-between p-1.5'} rounded-xl bg-gray-50/70 dark:bg-white/5 mt-2">
+          <div class="pt-2 border-t border-[#E6ECF2] dark:border-slate-800 flex items-center ${state.sidebarCollapsed ? 'justify-center flex-col gap-2 p-1' : 'justify-between p-1.5'} rounded-xl bg-[#F4F7FA]/80 dark:bg-white/5 mt-2">
             <div
               onmouseenter="window.showSidebarTooltip(this, '${escapeHtml(state.userProfile?.firstName ? `${state.userProfile.firstName} ${state.userProfile.lastName || ''}`.trim() : 'Brayann Mikael')} (Dep. Contábil)')"
               onmouseleave="window.hideSidebarTooltip()"
               class="nav-item-wrapper relative flex items-center ${state.sidebarCollapsed ? 'justify-center' : 'gap-2'} min-w-0"
             >
-              <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#80CAEE] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+              <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#072A40] to-[#0E5075] text-[#F4B41A] font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs ring-1 ring-[#F4B41A]/35">
                 ${(state.userProfile?.firstName ? state.userProfile.firstName.substring(0, 2) : (state.user ? state.user.substring(0, 2) : 'BM')).toUpperCase()}
               </div>
               ${!state.sidebarCollapsed ? `
@@ -9096,10 +9332,10 @@ function renderDashboardTab(companies) {
                 onclick="window.toggleFilterPanel('dashboard')"
                 class="px-3.5 py-2 rounded-xl font-bold text-xs transition flex items-center gap-2 border shadow-xs cursor-pointer ${
                   isOpen
-                    ? 'bg-[#0D2A4A] border-[#0D2A4A] text-white shadow-md'
+                    ? 'bg-[#0C4B6E] border-[#0C4B6E] text-white shadow-md'
                     : activeCount > 0
-                    ? 'bg-[#F97316]/15 border-[#F97316]/50 text-[#F97316]'
-                    : 'bg-white dark:bg-[#171825] border-gray-200/80 dark:border-gray-800 text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
+                    ? 'bg-[#FFF6DC] border-[#F4B41A] text-[#0F2537] dark:bg-[#F4B41A]/15 dark:text-[#F8C434]'
+                    : 'bg-white dark:bg-[#0F2436] border-[#E6ECF2] dark:border-slate-700/80 text-[#0F2537] dark:text-slate-200 hover:border-[#0C4B6E]/40 hover:bg-[#F4F7FA] dark:hover:bg-white/5'
                 }"
                 title="Alternar painel de filtros do Dashboard"
               >
@@ -9108,23 +9344,29 @@ function renderDashboardTab(companies) {
                 </svg>
                 <span>Filtros</span>
                 ${activeCount > 0 ? `
-                  <span class="px-1.5 py-0.2 rounded-full bg-[#F97316] text-white font-black text-[10px] leading-none">
+                  <span class="px-1.5 py-0.5 rounded-full bg-[#F4B41A] text-[#0F2537] font-black text-[10px] leading-none font-mono">
                     ${activeCount}
                   </span>
                 ` : ''}
-                <span class="text-[10px] ${isOpen ? 'text-white' : 'text-gray-400'} font-mono">${isOpen ? '▲' : '▼'}</span>
+                <span class="text-[10px] ${isOpen ? 'text-white' : 'text-slate-400'} font-mono">${isOpen ? '▲' : '▼'}</span>
               </button>
             `;
           })()}
 
-          <!-- Botão Gerar Relatório Executivo -->
+          <!-- Botão Gerar Relatório Executivo (Azul Petróleo #0C4B6E + Badge Circular Dourado com Seta Animada) -->
           <button
             onclick="triggerExecutiveReport()"
-            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition flex items-center gap-1.5 cursor-pointer"
+            class="btn-petrol-exec px-4 py-2 text-xs flex items-center gap-2.5 cursor-pointer"
             title="Gerar Relatório de Fechamento em PDF / Impressão para Diretoria"
           >
             <span>📄</span>
-            <span class="hidden md:inline">Relatório Executivo</span>
+            <span class="hidden md:inline font-bold tracking-tight">Relatório Executivo</span>
+            <span class="btn-petrol-exec-badge" aria-hidden="true">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
           </button>
         </div>
       </div>
@@ -9207,16 +9449,16 @@ function renderDashboardTab(companies) {
         `;
       })()}
 
-      <!-- 4 CARTÕES SUPERIORES DE INDICADORES (DESIGN SYSTEM TAILADMIN) -->
+      <!-- 4 CARTÕES SUPERIORES DE INDICADORES (DESIGN SYSTEM PETRÓLEO & ÂMBAR) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
         <!-- Card 1: PIS / COFINS -->
-        <div onclick="switchTab('piscofins')" class="panze-card cursor-pointer group relative overflow-hidden flex flex-col justify-between">
+        <div onclick="switchTab('piscofins')" class="panze-card kpi-petrol-card cursor-pointer group flex flex-col justify-between">
           <div>
             <!-- Linha Superior: Nome do indicador à esquerda e ícone da categoria alinhado à direita com cor suave -->
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium uppercase tracking-wider text-[#64748B] dark:text-[#8A99AD]">STATUS DE APURAÇÃO</span>
-              <div class="w-10 h-10 rounded-full bg-[#3C50E0]/10 flex items-center justify-center text-[#3C50E0]">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">STATUS DE APURAÇÃO</span>
+              <div class="w-10 h-10 rounded-xl bg-[#0C4B6E]/10 dark:bg-[#2C82A8]/20 flex items-center justify-center text-[#0C4B6E] dark:text-[#54B2D4] border border-[#0C4B6E]/10 dark:border-[#54B2D4]/20">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"></path>
                   <path d="M14 8H8"></path>
@@ -9226,23 +9468,23 @@ function renderDashboardTab(companies) {
               </div>
             </div>
 
-            <!-- Linha Central: Valor numérico em corpo grande e espesso (text-3xl font-bold text-white) -->
+            <!-- Linha Central: Valor numérico em corpo grande e espesso -->
             <div class="mt-3">
-              <div class="text-xs font-semibold text-[#64748B] dark:text-[#8A99AD] mb-0.5">PIS / COFINS</div>
+              <div class="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-0.5">PIS / COFINS</div>
               <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-bold text-[#1C2434] dark:text-white tabular-nums animate-counter" data-counter-target="${conclPis}">${conclPis}</span>
-                <span class="text-xs text-[#64748B] dark:text-[#8A99AD] font-medium">/ ${realCompanies.length}</span>
+                <span class="text-3xl font-extrabold text-[#0F2537] dark:text-white tabular-nums animate-counter" data-counter-target="${conclPis}">${conclPis}</span>
+                <span class="text-xs text-[#64748B] dark:text-[#94A3B8] font-medium">/ ${realCompanies.length}</span>
               </div>
             </div>
           </div>
 
           <!-- Linha Inferior: Período à esquerda e badge/tendência à direita -->
-          <div class="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#2E3A47] flex items-center justify-between text-xs">
-            <span class="text-[#64748B] dark:text-[#8A99AD] font-medium flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-[#64748B] dark:text-[#8A99AD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <div class="mt-4 pt-3 border-t border-[#E6ECF2] dark:border-slate-700/60 flex items-center justify-between text-xs">
+            <span class="text-[#64748B] dark:text-[#94A3B8] font-medium flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#0C4B6E]/70 dark:text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
               Dia ${getAdjustedTaxDueDate(25).adjustedDay} Útil
             </span>
-            <span class="inline-flex items-center gap-1 font-semibold text-[#10B981] bg-[#10B981]/15 px-2 py-0.5 rounded-full text-xs">
+            <span class="inline-flex items-center gap-1 font-bold text-[#2A9D8F] dark:text-[#2EC4B6] bg-[#2A9D8F]/12 px-2 py-0.5 rounded-full text-xs">
               <span>↑</span>
               <span>${realCompanies.length ? Math.round((conclPis / realCompanies.length) * 100) : 0}%</span>
             </span>
@@ -9250,12 +9492,12 @@ function renderDashboardTab(companies) {
         </div>
 
         <!-- Card 2: IRPJ Mensal -->
-        <div onclick="switchTab('irpj_mensal')" class="panze-card cursor-pointer group relative overflow-hidden flex flex-col justify-between">
+        <div onclick="switchTab('irpj_mensal')" class="panze-card kpi-petrol-card cursor-pointer group flex flex-col justify-between">
           <div>
             <!-- Linha Superior: Nome do indicador à esquerda e ícone da categoria alinhado à direita com cor suave -->
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium uppercase tracking-wider text-[#64748B] dark:text-[#8A99AD]">STATUS DE APURAÇÃO</span>
-              <div class="w-10 h-10 rounded-full bg-[#80CAEE]/15 flex items-center justify-center text-[#259AE6] dark:text-[#00C5FF]">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">STATUS DE APURAÇÃO</span>
+              <div class="w-10 h-10 rounded-xl bg-[#1E7898]/12 dark:bg-[#54B2D4]/15 flex items-center justify-center text-[#1E7898] dark:text-[#54B2D4] border border-[#1E7898]/15 dark:border-[#54B2D4]/20">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <rect width="16" height="20" x="4" y="2" rx="2"></rect>
                   <line x1="8" x2="16" y1="6" y2="6"></line>
@@ -9267,23 +9509,23 @@ function renderDashboardTab(companies) {
               </div>
             </div>
 
-            <!-- Linha Central: Valor numérico em corpo grande e espesso (text-3xl font-bold text-white) -->
+            <!-- Linha Central: Valor numérico em corpo grande e espesso -->
             <div class="mt-3">
-              <div class="text-xs font-semibold text-[#64748B] dark:text-[#8A99AD] mb-0.5">IRPJ Mensal</div>
+              <div class="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-0.5">IRPJ Mensal</div>
               <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-bold text-[#1C2434] dark:text-white tabular-nums animate-counter" data-counter-target="${conclMensal}">${conclMensal}</span>
-                <span class="text-xs text-[#64748B] dark:text-[#8A99AD] font-medium">/ ${mensalCompanies.length}</span>
+                <span class="text-3xl font-extrabold text-[#0F2537] dark:text-white tabular-nums animate-counter" data-counter-target="${conclMensal}">${conclMensal}</span>
+                <span class="text-xs text-[#64748B] dark:text-[#94A3B8] font-medium">/ ${mensalCompanies.length}</span>
               </div>
             </div>
           </div>
 
           <!-- Linha Inferior: Período à esquerda e badge/tendência à direita -->
-          <div class="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#2E3A47] flex items-center justify-between text-xs">
-            <span class="text-[#64748B] dark:text-[#8A99AD] font-medium flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-[#64748B] dark:text-[#8A99AD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <div class="mt-4 pt-3 border-t border-[#E6ECF2] dark:border-slate-700/60 flex items-center justify-between text-xs">
+            <span class="text-[#64748B] dark:text-[#94A3B8] font-medium flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#0C4B6E]/70 dark:text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
               Dia ${getAdjustedTaxDueDate(31).adjustedDay} Útil
             </span>
-            <span class="inline-flex items-center gap-1 font-semibold text-[#10B981] bg-[#10B981]/15 px-2 py-0.5 rounded-full text-xs">
+            <span class="inline-flex items-center gap-1 font-bold text-[#2A9D8F] dark:text-[#2EC4B6] bg-[#2A9D8F]/12 px-2 py-0.5 rounded-full text-xs">
               <span>↑</span>
               <span>${mensalCompanies.length ? Math.round((conclMensal / mensalCompanies.length) * 100) : 0}%</span>
             </span>
@@ -9291,12 +9533,12 @@ function renderDashboardTab(companies) {
         </div>
 
         <!-- Card 3: IRPJ Trimestral -->
-        <div onclick="switchTab('irpj_trim')" class="panze-card cursor-pointer group relative overflow-hidden flex flex-col justify-between">
+        <div onclick="switchTab('irpj_trim')" class="panze-card kpi-petrol-card cursor-pointer group flex flex-col justify-between">
           <div>
             <!-- Linha Superior: Nome do indicador à esquerda e ícone da categoria alinhado à direita com cor suave -->
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium uppercase tracking-wider text-[#64748B] dark:text-[#8A99AD]">STATUS DE APURAÇÃO</span>
-              <div class="w-10 h-10 rounded-full bg-[#10B981]/15 flex items-center justify-center text-[#10B981]">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">STATUS DE APURAÇÃO</span>
+              <div class="w-10 h-10 rounded-xl bg-[#2A9D8F]/12 dark:bg-[#2EC4B6]/15 flex items-center justify-center text-[#2A9D8F] dark:text-[#2EC4B6] border border-[#2A9D8F]/15">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
                   <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
@@ -9304,23 +9546,23 @@ function renderDashboardTab(companies) {
               </div>
             </div>
 
-            <!-- Linha Central: Valor numérico em corpo grande e espesso (text-3xl font-bold text-white) -->
+            <!-- Linha Central: Valor numérico em corpo grande e espesso -->
             <div class="mt-3">
-              <div class="text-xs font-semibold text-[#64748B] dark:text-[#8A99AD] mb-0.5">IRPJ Trimestral</div>
+              <div class="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-0.5">IRPJ Trimestral</div>
               <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-bold text-[#1C2434] dark:text-white tabular-nums animate-counter" data-counter-target="${conclTrim}">${conclTrim}</span>
-                <span class="text-xs text-[#64748B] dark:text-[#8A99AD] font-medium">/ ${trimCompanies.length}</span>
+                <span class="text-3xl font-extrabold text-[#0F2537] dark:text-white tabular-nums animate-counter" data-counter-target="${conclTrim}">${conclTrim}</span>
+                <span class="text-xs text-[#64748B] dark:text-[#94A3B8] font-medium">/ ${trimCompanies.length}</span>
               </div>
             </div>
           </div>
 
           <!-- Linha Inferior: Período à esquerda e badge/tendência à direita -->
-          <div class="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#2E3A47] flex items-center justify-between text-xs">
-            <span class="text-[#64748B] dark:text-[#8A99AD] font-medium flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-[#64748B] dark:text-[#8A99AD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <div class="mt-4 pt-3 border-t border-[#E6ECF2] dark:border-slate-700/60 flex items-center justify-between text-xs">
+            <span class="text-[#64748B] dark:text-[#94A3B8] font-medium flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#0C4B6E]/70 dark:text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
               Dia ${getAdjustedTaxDueDate(31).adjustedDay} Útil
             </span>
-            <span class="inline-flex items-center gap-1 font-semibold text-[#10B981] bg-[#10B981]/15 px-2 py-0.5 rounded-full text-xs">
+            <span class="inline-flex items-center gap-1 font-bold text-[#2A9D8F] dark:text-[#2EC4B6] bg-[#2A9D8F]/12 px-2 py-0.5 rounded-full text-xs">
               <span>↑</span>
               <span>${trimCompanies.length ? Math.round((conclTrim / trimCompanies.length) * 100) : 0}%</span>
             </span>
@@ -9328,12 +9570,12 @@ function renderDashboardTab(companies) {
         </div>
 
         <!-- Card 4: Fechamentos Contábeis -->
-        <div onclick="switchTab('fechamentos')" class="panze-card cursor-pointer group relative overflow-hidden flex flex-col justify-between">
+        <div onclick="switchTab('fechamentos')" class="panze-card kpi-petrol-card cursor-pointer group flex flex-col justify-between">
           <div>
             <!-- Linha Superior: Nome do indicador à esquerda e ícone da categoria alinhado à direita com cor suave -->
             <div class="flex items-center justify-between">
-              <span class="text-xs font-medium uppercase tracking-wider text-[#64748B] dark:text-[#8A99AD]">EFICIÊNCIA GERAL</span>
-              <div class="w-10 h-10 rounded-full bg-[#8B5CF6]/15 flex items-center justify-center text-[#8B5CF6]">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8]">EFICIÊNCIA GERAL</span>
+              <div class="w-10 h-10 rounded-xl bg-[#FFF6DC] dark:bg-[#F4B41A]/15 flex items-center justify-center text-[#B45309] dark:text-[#F4B41A] border border-[#F4B41A]/45 dark:border-[#F4B41A]/30">
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 3v18h18"></path>
                   <path d="m19 9-5 5-4-4-3 3"></path>
@@ -9341,29 +9583,29 @@ function renderDashboardTab(companies) {
               </div>
             </div>
 
-            <!-- Linha Central: Valor numérico em corpo grande e espesso (text-3xl font-bold text-white) -->
+            <!-- Linha Central: Valor numérico em corpo grande e espesso -->
             <div class="mt-3">
-              <div class="text-xs font-semibold text-[#64748B] dark:text-[#8A99AD] mb-0.5">Fechamentos Em Dia</div>
+              <div class="text-xs font-semibold text-[#64748B] dark:text-[#94A3B8] mb-0.5">Fechamentos Em Dia</div>
               <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-bold text-[#1C2434] dark:text-white tabular-nums animate-counter" data-counter-target="${Math.round((emDia/tot)*100)}" data-counter-suffix="%">${Math.round((emDia/tot)*100)}%</span>
-                <span class="text-xs text-[#64748B] dark:text-[#8A99AD] font-medium">(${emDia} de ${companies.length})</span>
+                <span class="text-3xl font-extrabold text-[#0F2537] dark:text-white tabular-nums animate-counter" data-counter-target="${Math.round((emDia/tot)*100)}" data-counter-suffix="%">${Math.round((emDia/tot)*100)}%</span>
+                <span class="text-xs text-[#64748B] dark:text-[#94A3B8] font-medium">(${emDia} de ${companies.length})</span>
               </div>
             </div>
           </div>
 
           <!-- Linha Inferior: Período à esquerda e badge/tendência à direita -->
-          <div class="mt-4 pt-3 border-t border-[#E2E8F0] dark:border-[#2E3A47] flex items-center justify-between text-xs">
-            <span class="text-[#64748B] dark:text-[#8A99AD] font-medium flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5 text-[#64748B] dark:text-[#8A99AD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <div class="mt-4 pt-3 border-t border-[#E6ECF2] dark:border-slate-700/60 flex items-center justify-between text-xs">
+            <span class="text-[#64748B] dark:text-[#94A3B8] font-medium flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-[#0C4B6E]/70 dark:text-[#94A3B8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
               ${companies.length} monitoradas
             </span>
             ${critico > 0 ? `
-              <span class="inline-flex items-center gap-1 font-semibold text-[#FB5454] bg-[#FB5454]/15 px-2 py-0.5 rounded-full text-xs">
+              <span class="inline-flex items-center gap-1 font-bold text-[#DC2626] dark:text-[#FB7185] bg-[#DC2626]/10 px-2 py-0.5 rounded-full text-xs">
                 <span>↓</span>
                 <span>${Math.round((critico/tot)*100)}% crít.</span>
               </span>
             ` : `
-              <span class="inline-flex items-center gap-1 font-semibold text-[#10B981] bg-[#10B981]/15 px-2 py-0.5 rounded-full text-xs">
+              <span class="inline-flex items-center gap-1 font-bold text-[#2A9D8F] dark:text-[#2EC4B6] bg-[#2A9D8F]/12 px-2 py-0.5 rounded-full text-xs">
                 <span>↑ 100%</span>
               </span>
             `}
@@ -9460,51 +9702,51 @@ function renderDashboardTab(companies) {
       <!-- Linha 3: PIS/COFINS (1/3), IRPJ Mensal (1/3) e IRPJ Trimestral (1/3) - Perfeitamente Simétricos -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        <div class="panze-card flex flex-col justify-between cursor-pointer hover:border-[var(--primary-accent)]/50 transition" onclick="navigateToTab('piscofins')" title="Clique para abrir apuração PIS / COFINS">
+        <div class="panze-card kpi-petrol-card flex flex-col justify-between cursor-pointer transition" onclick="navigateToTab('piscofins')" title="Clique para abrir apuração PIS / COFINS">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-1.5">
-              <h3 class="font-bold text-sm text-gray-900 dark:text-white">PIS / COFINS</h3>
-              <span class="text-[9px] font-bold text-gray-400">↗</span>
+              <h3 class="font-bold text-sm text-[#0F2537] dark:text-white">PIS / COFINS</h3>
+              <span class="text-[9px] font-bold text-[#0C4B6E] dark:text-[#F4B41A]">↗</span>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#EEF4F8] dark:bg-[#0C4B6E]/30 text-[#0C4B6E] dark:text-[#54B2D4] border border-[#0C4B6E]/15 dark:border-[#54B2D4]/25 font-mono">
               ${state.selPisComp}
             </span>
           </div>
           <div class="h-48 relative w-full"><canvas id="chartPis"></canvas></div>
-          <div class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 text-center text-xs text-zinc-500 dark:text-zinc-400">
-            <strong class="text-zinc-900 dark:text-zinc-100 font-bold">${conclPis}</strong> concluídos &bull; <span class="text-zinc-500">${pendingPis} pendentes</span>
+          <div class="mt-3 pt-3 border-t border-[#E6ECF2] dark:border-slate-700/60 text-center text-xs text-slate-500 dark:text-slate-400">
+            <strong class="text-[#0F2537] dark:text-white font-bold">${conclPis}</strong> concluídos &bull; <span class="text-slate-500">${pendingPis} pendentes</span>
           </div>
         </div>
 
-        <div class="panze-card flex flex-col justify-between cursor-pointer hover:border-[var(--primary-accent)]/50 transition" onclick="navigateToTab('irpj_mensal')" title="Clique para abrir apuração IRPJ / CSLL Mensal">
+        <div class="panze-card kpi-petrol-card flex flex-col justify-between cursor-pointer transition" onclick="navigateToTab('irpj_mensal')" title="Clique para abrir apuração IRPJ / CSLL Mensal">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-1.5">
-              <h3 class="font-bold text-sm text-gray-900 dark:text-white">IRPJ / CSLL Mensal</h3>
-              <span class="text-[9px] font-bold text-gray-400">↗</span>
+              <h3 class="font-bold text-sm text-[#0F2537] dark:text-white">IRPJ / CSLL Mensal</h3>
+              <span class="text-[9px] font-bold text-[#0C4B6E] dark:text-[#F4B41A]">↗</span>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#EEF4F8] dark:bg-[#0C4B6E]/30 text-[#0C4B6E] dark:text-[#54B2D4] border border-[#0C4B6E]/15 dark:border-[#54B2D4]/25 font-mono">
               ${state.selIrpjMes}
             </span>
           </div>
           <div class="h-48 relative w-full"><canvas id="chartIrpjMensal"></canvas></div>
-          <div class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 text-center text-xs text-zinc-500 dark:text-zinc-400">
-            <strong class="text-zinc-900 dark:text-zinc-100 font-bold">${conclMensal}</strong> concluídos &bull; <span class="text-zinc-500">${pendingMensal} pendentes</span>
+          <div class="mt-3 pt-3 border-t border-[#E6ECF2] dark:border-slate-700/60 text-center text-xs text-slate-500 dark:text-slate-400">
+            <strong class="text-[#0F2537] dark:text-white font-bold">${conclMensal}</strong> concluídos &bull; <span class="text-slate-500">${pendingMensal} pendentes</span>
           </div>
         </div>
 
-        <div class="panze-card flex flex-col justify-between cursor-pointer hover:border-[var(--primary-accent)]/50 transition" onclick="navigateToTab('irpj_trim')" title="Clique para abrir apuração IRPJ / CSLL Trimestral">
+        <div class="panze-card kpi-petrol-card flex flex-col justify-between cursor-pointer transition" onclick="navigateToTab('irpj_trim')" title="Clique para abrir apuração IRPJ / CSLL Trimestral">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-1.5">
-              <h3 class="font-bold text-sm text-gray-900 dark:text-white">IRPJ / CSLL Trimestral</h3>
-              <span class="text-[9px] font-bold text-gray-400">↗</span>
+              <h3 class="font-bold text-sm text-[#0F2537] dark:text-white">IRPJ / CSLL Trimestral</h3>
+              <span class="text-[9px] font-bold text-[#0C4B6E] dark:text-[#F4B41A]">↗</span>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#FFF6DC] dark:bg-[#F4B41A]/15 text-[#0F2537] dark:text-[#F8C434] border border-[#F4B41A]/50 font-mono">
               ${state.selTrim}
             </span>
           </div>
           <div class="h-48 relative w-full"><canvas id="chartIrpjTrim"></canvas></div>
-          <div class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-800 text-center text-xs text-zinc-500 dark:text-zinc-400">
-            <strong class="text-zinc-900 dark:text-zinc-100 font-bold">${conclTrim}</strong> concluídos &bull; <span class="text-zinc-500">${pendingTrim} pendentes</span>
+          <div class="mt-3 pt-3 border-t border-[#E6ECF2] dark:border-slate-700/60 text-center text-xs text-slate-500 dark:text-slate-400">
+            <strong class="text-[#0F2537] dark:text-white font-bold">${conclTrim}</strong> concluídos &bull; <span class="text-slate-500">${pendingTrim} pendentes</span>
           </div>
         </div>
 
@@ -9541,29 +9783,29 @@ function renderDashboardTab(companies) {
               <!-- Legenda Lateral Direita -->
               <div class="space-y-3 text-xs w-full sm:w-auto">
                 <div class="flex items-center gap-2.5 cursor-pointer hover:opacity-80 transition" onclick="navigateToTab('tarefas')">
-                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: #8B5CF6;"></span>
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: #0C4B6E;"></span>
                   <div>
-                    <span class="text-gray-900 dark:text-white font-bold">Pausadas:</span>
-                    <span class="text-gray-600 dark:text-gray-300 font-semibold">${tasksPausadasCount}</span>
-                    <span class="text-gray-400 font-mono text-[11px]">(57,1%)</span>
+                    <span class="text-[#0F2537] dark:text-white font-bold">Pausadas:</span>
+                    <span class="text-slate-600 dark:text-slate-300 font-semibold">${tasksPausadasCount}</span>
+                    <span class="text-slate-400 font-mono text-[11px]">(57,1%)</span>
                   </div>
                 </div>
 
                 <div class="flex items-center gap-2.5 cursor-pointer hover:opacity-80 transition" onclick="navigateToTab('tarefas')">
-                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: #3B82F6;"></span>
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: #1E7898;"></span>
                   <div>
-                    <span class="text-gray-900 dark:text-white font-bold">Em Andamento:</span>
-                    <span class="text-gray-600 dark:text-gray-300 font-semibold">${tasksAndamentoCount}</span>
-                    <span class="text-gray-400 font-mono text-[11px]">(28,6%)</span>
+                    <span class="text-[#0F2537] dark:text-white font-bold">Em Andamento:</span>
+                    <span class="text-slate-600 dark:text-slate-300 font-semibold">${tasksAndamentoCount}</span>
+                    <span class="text-slate-400 font-mono text-[11px]">(28,6%)</span>
                   </div>
                 </div>
 
                 <div class="flex items-center gap-2.5 cursor-pointer hover:opacity-80 transition" onclick="navigateToTab('tarefas')">
-                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: #F59E0B;"></span>
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color: #F4B41A;"></span>
                   <div>
-                    <span class="text-gray-900 dark:text-white font-bold">Pendentes:</span>
-                    <span class="text-gray-600 dark:text-gray-300 font-semibold">${tasksPendentesCount}</span>
-                    <span class="text-gray-400 font-mono text-[11px]">(14,3%)</span>
+                    <span class="text-[#0F2537] dark:text-white font-bold">Pendentes:</span>
+                    <span class="text-slate-600 dark:text-slate-300 font-semibold">${tasksPendentesCount}</span>
+                    <span class="text-slate-400 font-mono text-[11px]">(14,3%)</span>
                   </div>
                 </div>
               </div>
@@ -9816,9 +10058,9 @@ function renderCharts(companies) {
           datasets: [{
             label: 'Empresas Atribuídas',
             data: Object.values(colabMap),
-            backgroundColor: '#3C50E0',
-            hoverBackgroundColor: '#465FFF',
-            borderRadius: { topLeft: 6, topRight: 6 },
+            backgroundColor: isDark ? '#2C82A8' : '#0C4B6E',
+            hoverBackgroundColor: isDark ? '#F4B41A' : '#08334C',
+            borderRadius: { topLeft: 8, topRight: 8 },
             borderSkipped: 'bottom',
             barPercentage: 0.55
           }]
@@ -9880,8 +10122,10 @@ function renderCharts(companies) {
     const segLabels = sortedSegEntries.map(e => e[0]);
     const segValues = sortedSegEntries.map(e => e[1]);
     
-    // Paleta oficial TailAdmin para segmentos
-    const tailadminSegColors = ['#465FFF', '#00C5FF', '#8B5CF6', '#10B981', '#F59E0B', '#80CAEE', '#64748B'];
+    // Paleta corporativa Petróleo, Azul Médio, Dourado/Âmbar, Verde-água e Cinza Ardósia
+    const tailadminSegColors = isDark
+      ? ['#2C82A8', '#54B2D4', '#F4B41A', '#2EC4B6', '#94A3B8', '#0E5075', '#E5A00D']
+      : ['#0C4B6E', '#1E7898', '#F4B41A', '#2A9D8F', '#64748B', '#072A40', '#5499B5'];
     const segColors = segLabels.map((_, i) => tailadminSegColors[i % tailadminSegColors.length]);
 
     const el2 = document.getElementById('chartSegment');
@@ -10111,11 +10355,11 @@ function renderCharts(companies) {
           datasets: [{
             label: 'Empresas por Classe',
             data: clsValues,
-            backgroundColor: isDark ? 'rgba(60, 80, 224, 0.25)' : 'rgba(60, 80, 224, 0.15)',
-            borderColor: '#3C50E0',
+            backgroundColor: isDark ? 'rgba(44, 130, 168, 0.28)' : 'rgba(12, 75, 110, 0.16)',
+            borderColor: isDark ? '#54B2D4' : '#0C4B6E',
             borderWidth: 2,
-            pointBackgroundColor: '#3C50E0',
-            pointBorderColor: '#FFFFFF',
+            pointBackgroundColor: '#F4B41A',
+            pointBorderColor: isDark ? '#0F2436' : '#0C4B6E',
             pointBorderWidth: 2,
             pointRadius: 5,
             pointHoverRadius: 7
@@ -10213,12 +10457,12 @@ function renderCharts(companies) {
           datasets: [{
             data: [conclCountPis, pendPis],
             backgroundColor: [
-              '#465FFF', // Azul Elétrico TailAdmin
-              isDark ? '#1A222C' : '#E2E8F0' // Calha de fundo escuro #1A222C
+              isDark ? '#2C82A8' : '#0C4B6E', // Azul Petróleo Profundo
+              isDark ? '#132D44' : '#E6ECF2'
             ],
             hoverBackgroundColor: [
-              '#3C50E0',
-              isDark ? '#24303F' : '#CBD5E1'
+              isDark ? '#3A9BC4' : '#08334C',
+              isDark ? '#193954' : '#D5E0EA'
             ],
             borderWidth: 0,
             hoverOffset: 3
@@ -10285,7 +10529,7 @@ function renderCharts(companies) {
     const totalMensal = mensalCos.length || 1;
     const pctMensal = ((conclMensal / totalMensal) * 100).toFixed(1) + '%';
 
-    // IRPJ/CSLL Mensal (Ciano Vibrante TailAdmin #00C5FF)
+    // IRPJ/CSLL Mensal (Azul Médio / Petróleo Claro #1E7898)
     const el6Mensal = document.getElementById('chartIrpjMensal');
     if (el6Mensal) {
       el6Mensal.style.cursor = 'pointer';
@@ -10296,12 +10540,12 @@ function renderCharts(companies) {
           datasets: [{
             data: [conclMensal, pendMensal],
             backgroundColor: [
-              '#00C5FF',
-              isDark ? '#1A222C' : '#E2E8F0' // Calha #1A222C
+              isDark ? '#54B2D4' : '#1E7898',
+              isDark ? '#132D44' : '#E6ECF2'
             ],
             hoverBackgroundColor: [
-              '#00B0E6',
-              isDark ? '#24303F' : '#CBD5E1'
+              isDark ? '#70C4E2' : '#0C4B6E',
+              isDark ? '#193954' : '#D5E0EA'
             ],
             borderWidth: 0,
             hoverOffset: 3
@@ -10339,7 +10583,7 @@ function renderCharts(companies) {
       });
     }
 
-    // IRPJ/CSLL Trimestral (Roxo / Violeta #8B5CF6 ou Verde #10B981)
+    // IRPJ/CSLL Trimestral (Dourado / Âmbar Quente #F4B41A)
     const el6Trim = document.getElementById('chartIrpjTrim');
     if (el6Trim) {
       el6Trim.style.cursor = 'pointer';
@@ -10350,12 +10594,12 @@ function renderCharts(companies) {
           datasets: [{
             data: [conclTrim, pendTrim],
             backgroundColor: [
-              '#8B5CF6',
-              isDark ? '#1A222C' : '#E2E8F0' // Calha #1A222C
+              '#F4B41A',
+              isDark ? '#132D44' : '#E6ECF2'
             ],
             hoverBackgroundColor: [
-              '#7C3AED',
-              isDark ? '#24303F' : '#CBD5E1'
+              '#E5A00D',
+              isDark ? '#193954' : '#D5E0EA'
             ],
             borderWidth: 0,
             hoverOffset: 3
@@ -10438,14 +10682,14 @@ function renderCharts(companies) {
           datasets: [{
             data: [4, 2, 1], // 4 Pausadas (57,1%), 2 Em Andamento (28,6%), 1 Pendente (14,3%)
             backgroundColor: [
-              '#8B5CF6',
-              '#3B82F6',
-              '#F59E0B'
+              '#0C4B6E',
+              '#1E7898',
+              '#F4B41A'
             ],
             hoverBackgroundColor: [
-              '#7C3AED',
-              '#2563EB',
-              '#D97706'
+              '#08334C',
+              '#155E78',
+              '#E5A00D'
             ],
             borderWidth: 0,
             hoverOffset: 4
@@ -10494,12 +10738,12 @@ function renderCharts(companies) {
           datasets: [{
             data: [32, 7], // 32 No Prazo (82,1%), 7 Com Atraso (17,9%)
             backgroundColor: [
-              '#10B981',
-              '#EF4444'
+              '#2A9D8F',
+              '#DC2626'
             ],
             hoverBackgroundColor: [
-              '#059669',
-              '#DC2626'
+              '#21867A',
+              '#B91C1C'
             ],
             borderWidth: 0,
             hoverOffset: 4
@@ -19158,10 +19402,10 @@ function renderTarefasTab() {
           <!-- Botão Principal "+ Nova tarefa" -->
           <button
             onclick="openNewTaskModal('pendentes')"
-            class="px-4 py-2 rounded-xl font-bold text-xs text-white bg-[#3C50E0] hover:bg-[#3243be] transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+            class="btn-petrol-exec px-4 py-2 text-xs flex items-center gap-2 cursor-pointer"
           >
-            <span class="text-base font-black leading-none">+</span>
             <span>Nova tarefa</span>
+            <span class="btn-petrol-exec-badge text-xs font-black leading-none">+</span>
           </button>
         </div>
       </div>
@@ -19217,14 +19461,14 @@ function renderTarefasTab() {
 
       <!-- Banner de Aviso quando o filtro de atrasadas estiver ativo -->
       ${state.taskOnlyAtrasadas ? `
-        <div class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-bold animate-fadeIn">
-          <div class="flex items-center gap-2">
+        <div class="alert-amber-bar flex items-center justify-between px-4 py-3 text-xs font-bold animate-fadeIn shadow-2xs">
+          <div class="flex items-center gap-2.5">
             <span class="text-sm">⚠️</span>
             <span>Exibindo exclusivamente as tarefas com prazo vencido / atrasadas (${filteredTasks.length} encontrada(s)).</span>
           </div>
           <button
             onclick="state.taskOnlyAtrasadas = false; render();"
-            class="px-3 py-1 rounded-lg bg-rose-500 text-white hover:bg-rose-600 transition text-[11px] font-bold cursor-pointer"
+            class="px-3 py-1 rounded-lg bg-[#0C4B6E] text-white hover:bg-[#08334C] transition text-[11px] font-bold cursor-pointer"
           >
             ✕ Voltar à visualização padrão (Ver todas)
           </button>
@@ -19635,16 +19879,16 @@ function renderCalendarioTab() {
           
           <!-- Clima e Data Atual -->
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 flex items-center justify-center text-xl shadow-2xs">
+            <div class="w-10 h-10 rounded-xl bg-[#FFF6DC] dark:bg-[#F4B41A]/15 border border-[#F4B41A]/50 text-[#B45309] dark:text-[#F4B41A] flex items-center justify-center text-xl shadow-2xs">
               🌤️
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">24°C Ensolarado</span>
+                <span class="text-xs font-bold text-[#0F2537] dark:text-slate-200">24°C Ensolarado</span>
                 <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
-                <span class="text-[11px] text-slate-400">Tempo real</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Tempo real</span>
               </div>
-              <h2 class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h2 class="text-base font-extrabold text-[#0F2537] dark:text-white tracking-tight">
                 ${viewMode === 'week' ? weekPeriodLabel : viewMode === 'day' ? formatBrazilianDate(selectedDateStr) + ' (' + monthNames[month] + ')' : monthTitle}
               </h2>
             </div>
@@ -19652,23 +19896,23 @@ function renderCalendarioTab() {
 
           <!-- Controles de Navegação de Semana / Mês (< > e Hoje), Escala e Atalhos -->
           <div class="flex items-center gap-2.5 self-start md:self-auto flex-wrap">
-            <div class="inline-flex items-center rounded-xl border border-slate-200 dark:border-strokedark bg-slate-50 dark:bg-[#1A222C] p-1 shadow-2xs">
+            <div class="inline-flex items-center rounded-xl border border-[#E6ECF2] dark:border-slate-700/80 bg-[#F4F7FA] dark:bg-[#0A1C2B] p-1 shadow-2xs">
               <button
                 onclick="changeCalendarPeriod(-1)"
-                class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-[#1C2434] hover:shadow-2xs transition cursor-pointer"
+                class="w-8 h-8 flex items-center justify-center rounded-lg text-[#0F2537] dark:text-slate-300 hover:bg-white dark:hover:bg-[#132D44] hover:shadow-2xs transition cursor-pointer"
                 title="Período Anterior"
               >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
               </button>
               <button
                 onclick="goToCalendarToday()"
-                class="px-3 h-8 text-xs font-bold text-slate-800 dark:text-white hover:bg-white dark:hover:bg-[#1C2434] hover:shadow-2xs rounded-lg transition cursor-pointer"
+                class="px-3 h-8 text-xs font-bold text-[#0C4B6E] dark:text-[#F4B41A] hover:bg-white dark:hover:bg-[#132D44] hover:shadow-2xs rounded-lg transition cursor-pointer"
               >
                 Hoje
               </button>
               <button
                 onclick="changeCalendarPeriod(1)"
-                class="w-8 h-8 flex items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-[#1C2434] hover:shadow-2xs transition cursor-pointer"
+                class="w-8 h-8 flex items-center justify-center rounded-lg text-[#0F2537] dark:text-slate-300 hover:bg-white dark:hover:bg-[#132D44] hover:shadow-2xs transition cursor-pointer"
                 title="Próximo Período"
               >
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -19676,13 +19920,13 @@ function renderCalendarioTab() {
             </div>
 
             <!-- Seletor de Escala (Semana / Mês / Dia) -->
-            <div class="inline-flex rounded-xl border border-slate-200 dark:border-strokedark bg-slate-50 dark:bg-[#1A222C] p-1 shadow-2xs text-xs font-semibold">
+            <div class="inline-flex rounded-xl border border-[#E6ECF2] dark:border-slate-700/80 bg-[#F4F7FA] dark:bg-[#0A1C2B] p-1 shadow-2xs text-xs font-semibold">
               <button
                 onclick="setCalendarViewMode('week')"
                 class="px-3 py-1.5 rounded-lg transition cursor-pointer ${
                   viewMode === 'week' 
-                    ? 'bg-white dark:bg-[#1C2434] text-[#3C50E0] shadow-2xs font-extrabold' 
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#0C4B6E] text-white shadow-2xs font-extrabold' 
+                    : 'text-slate-500 hover:text-[#0C4B6E] dark:hover:text-white'
                 }"
               >
                 Semana
@@ -19691,8 +19935,8 @@ function renderCalendarioTab() {
                 onclick="setCalendarViewMode('month')"
                 class="px-3 py-1.5 rounded-lg transition cursor-pointer ${
                   viewMode === 'month' 
-                    ? 'bg-white dark:bg-[#1C2434] text-[#3C50E0] shadow-2xs font-extrabold' 
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#0C4B6E] text-white shadow-2xs font-extrabold' 
+                    : 'text-slate-500 hover:text-[#0C4B6E] dark:hover:text-white'
                 }"
               >
                 Mês
@@ -19701,8 +19945,8 @@ function renderCalendarioTab() {
                 onclick="setCalendarViewMode('day')"
                 class="px-3 py-1.5 rounded-lg transition cursor-pointer ${
                   viewMode === 'day' 
-                    ? 'bg-white dark:bg-[#1C2434] text-[#3C50E0] shadow-2xs font-extrabold' 
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    ? 'bg-[#0C4B6E] text-white shadow-2xs font-extrabold' 
+                    : 'text-slate-500 hover:text-[#0C4B6E] dark:hover:text-white'
                 }"
               >
                 Dia
@@ -19712,19 +19956,37 @@ function renderCalendarioTab() {
             <!-- Botão Ir para Quadro Kanban -->
             <button
               onclick="switchTab('tarefas')"
-              class="px-3 py-2 rounded-xl border border-slate-200 dark:border-strokedark text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#3C50E0] hover:border-[#3C50E0] transition cursor-pointer"
+              class="px-3 py-2 rounded-xl border border-[#E6ECF2] dark:border-slate-700/80 text-xs font-semibold text-[#0F2537] dark:text-slate-300 hover:text-[#0C4B6E] hover:border-[#0C4B6E] transition cursor-pointer"
             >
               Ir para Quadro Kanban →
             </button>
 
-            <!-- Botão Adicionar Evento -->
+            <!-- Botão Adicionar Evento (Azul Petróleo Executivo com Badge Dourado) -->
             <button
               onclick="openCalendarNewEventModal()"
-              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#3C50E0] hover:bg-[#3243be] transition shadow-xs cursor-pointer"
+              class="btn-petrol-exec inline-flex items-center gap-2 px-4 py-2 text-xs cursor-pointer"
             >
-              <span class="text-base leading-none font-black">+</span>
               <span>Adicionar Evento</span>
+              <span class="btn-petrol-exec-badge text-xs font-black leading-none">+</span>
             </button>
+          </div>
+        </div>
+
+        <!-- Alertas Informativos do Calendário (Padrão Referência: Barra Vertical Dourada & Petróleo) -->
+        <div class="mt-4 pt-3.5 border-t border-[#E6ECF2] dark:border-slate-700/60 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="alert-amber-bar px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold tracking-tight">Existem obrigações neste dia</div>
+              <div class="text-[11px] opacity-80">Dias em destaque creme com barra dourada inferior indicam vencimentos ou tarefas agendadas.</div>
+            </div>
+            <span class="w-3 h-3 rounded-sm bg-[#F4B41A] shrink-0 shadow-2xs"></span>
+          </div>
+          <div class="alert-petrol-bar px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold tracking-tight">Data Atual & Controle de Prazos</div>
+              <div class="text-[11px] opacity-80">Dia corrente em destaque com borda Azul Petróleo. Clique em qualquer dia para agendar.</div>
+            </div>
+            <span class="w-3 h-3 rounded-sm border-2 border-[#0C4B6E] dark:border-[#54B2D4] shrink-0"></span>
           </div>
         </div>
       </div>
@@ -19734,14 +19996,14 @@ function renderCalendarioTab() {
       ${viewMode === 'month' ? renderCalendarMonthView(year, month, todayStr, tasksByDate) : ''}
       ${viewMode === 'day' ? renderCalendarDayView(selectedDateStr, todayStr, tasksByDate) : ''}
 
-      <!-- ================= BOTÃO FLUTUANTE DE CRIAÇÃO RÁPIDA (FAB +) ================= -->
+      <!-- ================= BOTÃO FLUTUANTE DE CRIAÇÃO RÁPIDA (FAB DOURADO +) ================= -->
       <div class="fixed bottom-6 right-8 z-40">
         <button
           onclick="openCalendarNewEventModal()"
-          class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#3C50E0] to-[#5569f2] text-white flex items-center justify-center text-2xl font-bold shadow-2xl hover:shadow-[#3C50E0]/40 hover:scale-105 active:scale-95 transition-all duration-200 group cursor-pointer"
+          class="btn-amber-gold w-14 h-14 !rounded-full flex items-center justify-center text-2xl font-bold shadow-2xl group cursor-pointer"
           title="Criar Novo Evento ou Obrigação (+)"
         >
-          <svg class="w-7 h-7 transition-transform group-hover:rotate-90 duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-7 h-7 text-[#0F2537] transition-transform group-hover:rotate-90 duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
@@ -19792,24 +20054,24 @@ function renderCalendarWeekView(selectedDateStr, todayStr, tasksByDate) {
         const dayTasks = (tasksByDate && tasksByDate[w.dateStr]) || [];
 
         return `
-          <div class="flex flex-col bg-slate-50/70 dark:bg-[#12131F]/50 rounded-2xl border ${
-            w.isToday ? 'border-[#3C50E0]/50 shadow-sm ring-1 ring-[#3C50E0]/30' : 'border-slate-200/70 dark:border-slate-800/80'
-          } p-2.5 min-h-[500px]">
+          <div class="flex flex-col bg-white dark:bg-[#0F2436] rounded-2xl border ${
+            w.isToday ? 'cal-day-today shadow-md' : 'border-[#E6ECF2] dark:border-slate-700/70'
+          } ${dayTasks.length > 0 && !w.isToday ? 'border-b-[3px] border-b-[#F4B41A]' : ''} p-2.5 min-h-[500px] transition-all">
             
             <!-- Cabeçalho Arredondado do Dia com Pill de Contraste para Hoje -->
-            <div class="pb-2.5 mb-2.5 border-b border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between">
+            <div class="pb-2.5 mb-2.5 border-b border-[#E6ECF2] dark:border-slate-700/60 flex items-center justify-between ${dayTasks.length > 0 ? 'bg-[#FFF6DC]/75 dark:bg-[#F4B41A]/10 -mx-2.5 -mt-2.5 px-2.5 pt-2.5 rounded-t-2xl' : ''}">
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   ${w.dayNameShort}
                 </div>
                 <div class="mt-0.5 flex items-center gap-1.5">
                   ${w.isToday ? `
-                    <span class="px-2 py-0.5 rounded-full bg-[#3C50E0] text-white text-xs font-black shadow-xs flex items-center gap-1">
+                    <span class="px-2 py-0.5 rounded-full bg-[#0C4B6E] text-white text-xs font-black shadow-xs flex items-center gap-1">
                       <span>${w.dayNum}</span>
-                      <span class="text-[9px] uppercase font-bold opacity-90">&bull; Hoje</span>
+                      <span class="text-[9px] uppercase font-bold text-[#F8C434]">&bull; Hoje</span>
                     </span>
                   ` : `
-                    <span class="text-base font-extrabold text-slate-800 dark:text-white">
+                    <span class="text-base font-extrabold text-[#0F2537] dark:text-white">
                       ${w.dayNum}
                     </span>
                   `}
@@ -19818,12 +20080,12 @@ function renderCalendarWeekView(selectedDateStr, todayStr, tasksByDate) {
 
               <!-- Contador de Eventos e Botão Rápido (+) -->
               <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-bold text-slate-400 bg-white dark:bg-white/5 px-2 py-0.5 rounded-md border border-slate-200/60 dark:border-slate-800">
+                <span class="text-[10px] font-bold ${dayTasks.length > 0 ? 'text-[#0F2537] bg-[#F4B41A]/25 border-[#F4B41A]/50 dark:text-[#F8C434]' : 'text-slate-400 bg-[#F4F7FA] dark:bg-white/5 border-[#E6ECF2] dark:border-slate-700'} px-2 py-0.5 rounded-md border font-mono">
                   ${dayTasks.length}
                 </span>
                 <button
                   onclick="openCalendarNewEventModal('${w.dateStr}')"
-                  class="w-6 h-6 rounded-lg bg-white dark:bg-white/5 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-[#3C50E0] hover:border-[#3C50E0] flex items-center justify-center text-xs font-bold transition shadow-2xs cursor-pointer"
+                  class="w-6 h-6 rounded-lg bg-white dark:bg-white/5 border border-[#E6ECF2] dark:border-slate-700 text-[#0F2537] dark:text-slate-300 hover:text-[#0C4B6E] hover:border-[#0C4B6E] flex items-center justify-center text-xs font-bold transition shadow-2xs cursor-pointer"
                   title="Adicionar evento no dia ${w.dayNum}"
                 >
                   +
@@ -19950,25 +20212,30 @@ function renderCalendarMonthView(year, month, todayStr, tasksByDate) {
             const dateStr = `${safeYear}-${String(safeMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
             const isToday = dateStr === todayStr;
             const dayTasks = (tasksByDate && tasksByDate[dateStr]) || [];
+            const hasObligations = dayTasks.length > 0;
 
             cells.push(`
               <div
                 onclick="selectCalendarDateAndOpenModal('${dateStr}')"
-                class="min-h-[110px] md:min-h-[125px] p-2 transition-colors duration-150 cursor-pointer flex flex-col justify-between group ${
-                  isToday ? 'bg-[#3C50E0]/5 dark:bg-[#3C50E0]/10' : 'hover:bg-slate-50 dark:hover:bg-[#1A222C]'
+                class="min-h-[112px] md:min-h-[126px] p-2.5 transition-all duration-200 cursor-pointer flex flex-col justify-between group ${
+                  hasObligations ? 'cal-day-obligation' : 'bg-white dark:bg-[#0F2436] hover:bg-[#F4F7FA] dark:hover:bg-[#132D44]'
+                } ${
+                  isToday ? 'cal-day-today' : ''
                 }"
               >
                 <div class="flex items-center justify-between">
-                  <span class="w-6 h-6 flex items-center justify-center text-xs rounded-full font-bold transition ${
+                  <span class="w-7 h-7 flex items-center justify-center text-xs rounded-lg font-extrabold transition ${
                     isToday
-                      ? 'bg-[#3C50E0] text-white shadow-xs font-black'
-                      : 'text-slate-800 dark:text-white group-hover:text-[#3C50E0]'
+                      ? 'bg-[#0C4B6E] text-white shadow-xs'
+                      : hasObligations
+                      ? 'text-[#0F2537] dark:text-[#F8C434]'
+                      : 'text-[#0F2537] dark:text-slate-200 group-hover:text-[#0C4B6E]'
                   }">
                     ${d}
                   </span>
                   <button
                     onclick="event.stopPropagation(); openCalendarNewEventModal('${dateStr}')"
-                    class="opacity-0 group-hover:opacity-100 text-[11px] font-bold text-slate-400 hover:text-[#3C50E0] transition px-1"
+                    class="opacity-0 group-hover:opacity-100 text-[11px] font-bold text-slate-400 hover:text-[#0C4B6E] dark:hover:text-[#F4B41A] transition px-1"
                     title="Adicionar evento"
                   >
                     +
@@ -20015,7 +20282,7 @@ function renderCalendarMonthView(year, month, todayStr, tasksByDate) {
           const remaining = (7 - (totalCells % 7)) % 7;
           for (let nextD = 1; nextD <= remaining; nextD++) {
             cells.push(`
-              <div class="min-h-[110px] md:min-h-[125px] p-2 bg-slate-50/40 dark:bg-[#121721]/40 text-slate-400 dark:text-slate-600 select-none">
+              <div class="min-h-[112px] md:min-h-[126px] p-2.5 bg-[#F4F7FA]/60 dark:bg-[#0A1C2B]/50 text-slate-400 dark:text-slate-600 select-none">
                 <span class="text-xs font-medium">${nextD}</span>
               </div>
             `);
@@ -20023,6 +20290,25 @@ function renderCalendarMonthView(year, month, todayStr, tasksByDate) {
 
           return cells.join('');
         })()}
+      </div>
+
+      <!-- Rodapé de Legenda em Azul Petróleo Escuro (Fiel à Referência Corporativa) -->
+      <div class="cal-legend-footer px-5 py-3 flex flex-wrap items-center justify-between gap-4 text-xs">
+        <span class="text-white/80 font-medium text-[11px]">Clique em um dia destacado para ver ou adicionar obrigações.</span>
+        <div class="flex flex-wrap items-center gap-5 font-semibold text-[11.5px]">
+          <span class="inline-flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm bg-[#F4B41A] shadow-2xs"></span>
+            <span>Existem obrigações neste dia</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm border-[1.5px] border-white/85 bg-white/10"></span>
+            <span>Dia atual</span>
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#2EC4B6]"></span>
+            <span>Concluída</span>
+          </span>
+        </div>
       </div>
     </div>
   `;
@@ -20041,18 +20327,19 @@ function renderCalendarDayView(selectedDateStr, todayStr, tasksByDate) {
   return `
     <div class="panze-card !p-0 overflow-hidden shadow-sm border border-slate-200/80 dark:border-strokedark rounded-2xl">
       <!-- Cabeçalho do Dia Focado -->
-      <div class="p-4 border-b border-slate-200/80 dark:border-strokedark bg-slate-50 dark:bg-[#1A222C] flex items-center justify-between">
+      <div class="p-4 border-b border-[#E6ECF2] dark:border-slate-700/70 bg-[#F4F7FA] dark:bg-[#0A1C2B] flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold text-[#3C50E0] uppercase tracking-wider">Visualização Diária Smart Board</span>
-          <h3 class="text-base font-extrabold text-slate-800 dark:text-white mt-0.5">
+          <span class="text-xs font-bold text-[#0C4B6E] dark:text-[#F4B41A] uppercase tracking-wider">Visualização Diária Smart Board</span>
+          <h3 class="text-base font-extrabold text-[#0F2537] dark:text-white mt-0.5">
             ${formatBrazilianDate(selectedDateStr)} (${dayTasks.length} ${dayTasks.length === 1 ? 'evento agendado' : 'eventos agendados'})
           </h3>
         </div>
         <button
           onclick="openCalendarNewEventModal('${selectedDateStr}')"
-          class="px-4 py-2 rounded-xl bg-[#3C50E0] text-white text-xs font-bold hover:bg-[#3243be] shadow-sm transition"
+          class="btn-petrol-exec px-4 py-2 text-xs flex items-center gap-2 cursor-pointer"
         >
-          + Agendar no Dia
+          <span>Agendar no Dia</span>
+          <span class="btn-petrol-exec-badge text-xs font-black leading-none">+</span>
         </button>
       </div>
 
@@ -21038,10 +21325,10 @@ function renderEmpresasTab(companies) {
 
           <button
             onclick="openCompanyModal('create')"
-            class="px-4 py-2 rounded-xl font-bold text-xs text-white bg-[#3C50E0] hover:bg-[#3243be] transition shadow-xs flex items-center gap-1.5 cursor-pointer"
+            class="btn-petrol-exec px-4 py-2 text-xs flex items-center gap-2 cursor-pointer"
           >
-            <span class="text-sm font-bold leading-none">+</span>
             <span>Cadastrar Empresa</span>
+            <span class="btn-petrol-exec-badge text-xs font-black leading-none">+</span>
           </button>
         </div>
       </div>
