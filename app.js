@@ -6540,10 +6540,10 @@ function render() {
                       class="panze-nav-item tab-btn ${state.activeTab === 'obsidian' ? 'active' : ''} cursor-pointer ${state.sidebarCollapsed ? 'w-10 h-10 p-0 justify-center' : 'w-full py-2.5 px-3 flex items-center justify-start gap-3 text-left'} rounded-xl text-[13.5px] relative transition"
                     >
                       ${state.activeTab === 'obsidian' && !state.sidebarCollapsed ? '<span class="sidebar-active-bar absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 rounded-r-full bg-[#F4B41A]"></span>' : ''}
-                      <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 2a10 10 0 0 1 10 10h-10V2z"></path><path d="M12 12 2.5 7.5"></path><path d="m12 12 9.5-4.5"></path><path d="m12 12-5 9.5"></path><path d="m12 12 5 9.5"></path></svg>
+                      <svg class="${state.sidebarCollapsed ? 'w-6 h-6' : 'w-[19px] h-[19px]'} shrink-0 text-[#0C4B6E] dark:text-[#F4B41A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 2a10 10 0 0 1 10 10h-10V2z"></path><path d="M12 12 2.5 7.5"></path><path d="m12 12 9.5-4.5"></path><path d="m12 12-5 9.5"></path><path d="m12 12 5 9.5"></path></svg>
                       ${!state.sidebarCollapsed ? `
                         <span class="truncate">Obsidian</span>
-                        <span class="bg-purple-500/15 text-purple-600 dark:text-purple-400 text-[9.5px] font-bold px-2 py-0.5 rounded-md font-mono border border-purple-500/20 ml-auto shrink-0">BRAIN</span>
+                        <span class="bg-[#FFF6DC] text-[#0F2537] dark:bg-[#F4B41A]/15 dark:text-[#F8C434] text-[9.5px] font-bold px-2 py-0.5 rounded-md font-mono border border-[#F4B41A]/50 dark:border-[#F4B41A]/30 ml-auto shrink-0">BRAIN</span>
                       ` : ''}
                     </div>
                   </div>
@@ -7480,7 +7480,7 @@ function renderObsidianNoteBody(rawText) {
         urlsFound.push(cleanUrl);
       }
       const safeHref = escapeHtml(cleanUrl);
-      linkedHtml += `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline decoration-indigo-300 dark:decoration-indigo-500/50 underline-offset-2 hover:text-indigo-800 dark:hover:text-indigo-300 break-all font-medium">${safeHref}</a>${escapeHtml(trailing)}`;
+      linkedHtml += `<a href="${safeHref}" target="_blank" rel="noopener noreferrer" class="text-[#0C4B6E] dark:text-[#F4B41A] underline decoration-[#F4B41A]/70 underline-offset-2 hover:text-[#08334C] dark:hover:text-[#F8C434] break-all font-semibold">${safeHref}</a>${escapeHtml(trailing)}`;
     } else {
       linkedHtml += escapeHtml(rawMatch);
     }
@@ -7502,9 +7502,9 @@ function renderObsidianNoteBody(rawText) {
         } catch (e) {}
         const safeUrlAttr = url.replace(/'/g, "\\'").replace(/"/g, '&quot;');
         return `
-          <div class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F4F7FB] dark:bg-slate-800/60 border border-slate-200/90 dark:border-slate-700/80 hover:border-indigo-300 dark:hover:border-indigo-500/50 transition">
+          <div class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F4F7FA] dark:bg-[#0A1C2B] border border-[#E6ECF2] dark:border-slate-700/80 hover:border-[#F4B41A]/70 transition">
             <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-700 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shrink-0 shadow-2xs">
+              <div class="w-9 h-9 rounded-xl bg-white dark:bg-[#0F2436] border border-[#E6ECF2] dark:border-slate-700 flex items-center justify-center text-[#0C4B6E] dark:text-[#F4B41A] shrink-0 shadow-2xs">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
                   <line x1="2" y1="12" x2="22" y2="12"></line>
@@ -7512,7 +7512,7 @@ function renderObsidianNoteBody(rawText) {
                 </svg>
               </div>
               <div class="min-w-0 flex-1">
-                <div class="text-xs font-bold text-[#1F2937] dark:text-white truncate">${escapeHtml(hostLabel)}</div>
+                <div class="text-xs font-bold text-[#0F2537] dark:text-white truncate">${escapeHtml(hostLabel)}</div>
                 <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate mt-0.5" title="${escapeHtml(url)}">${escapeHtml(url)}</div>
               </div>
             </div>
@@ -7520,7 +7520,7 @@ function renderObsidianNoteBody(rawText) {
               <button
                 type="button"
                 onclick="window.copyObsidianLink('${safeUrlAttr}')"
-                class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[11px] font-semibold transition flex items-center gap-1 cursor-pointer"
+                class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0F2436] hover:bg-[#FFF6DC] dark:hover:bg-white/10 text-[#0F2537] dark:text-slate-200 border border-[#E6ECF2] dark:border-slate-700 text-[11px] font-semibold transition flex items-center gap-1 cursor-pointer"
                 title="Copiar endereço do link"
               >
                 <span>📋</span>
@@ -7530,10 +7530,10 @@ function renderObsidianNoteBody(rawText) {
                 href="${escapeHtml(url)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition shadow-2xs flex items-center gap-1 whitespace-nowrap"
+                class="px-3 py-1.5 rounded-lg bg-[#0C4B6E] hover:bg-[#08334C] text-white text-[11px] font-bold transition shadow-2xs flex items-center gap-1 whitespace-nowrap"
               >
                 <span>Acessar Link</span>
-                <span>↗</span>
+                <span class="text-[#F4B41A]">↗</span>
               </a>
             </div>
           </div>
@@ -7665,20 +7665,20 @@ function renderObsidianTab(companies) {
     <div class="space-y-4 animate-fadeIn pb-10">
 
       <!-- 1. CABEÇALHO UNIFICADO: TÍTULO À ESQUERDA + BUSCA & AÇÕES À DIREITA -->
-      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-[#E5E7EB] dark:border-slate-800">
+      <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pb-3 border-b border-[#E6ECF2] dark:border-slate-800">
         <div class="min-w-0">
           <div class="flex items-center gap-2.5 flex-wrap">
-            <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-base shrink-0 border border-indigo-200/70 dark:border-indigo-500/25">
+            <span class="w-9 h-9 rounded-xl bg-[#FFF6DC] dark:bg-[#F4B41A]/15 text-[#0C4B6E] dark:text-[#F4B41A] flex items-center justify-center text-base shrink-0 border border-[#F4B41A]/55 dark:border-[#F4B41A]/30 shadow-2xs">
               🧠
             </span>
-            <h1 class="text-xl md:text-2xl font-extrabold text-[#1F2937] dark:text-white tracking-tight flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl md:text-2xl font-extrabold text-[#0F2537] dark:text-white tracking-tight flex items-center gap-2 flex-wrap">
               <span>Obsidian Contábil</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white">
+              <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#072A40] to-[#0C4B6E] text-[#F8C434] border border-[#F4B41A]/35 shadow-2xs">
                 SEGUNDO CÉREBRO
               </span>
             </h1>
           </div>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">
             Base de conhecimento interconectada: notas vinculadas a empresas e ligadas por temas em comum.
           </p>
         </div>
@@ -7696,10 +7696,10 @@ function renderObsidianTab(companies) {
               value="${escapeHtml(oState.searchQuery || '')}"
               oninput="window.handleObsidianSearch(this.value)"
               placeholder="Buscar notas, empresas ou #tags..."
-              class="w-full pl-9 pr-7 py-2 rounded-xl bg-white dark:bg-[#141D2F] border border-[#E5E7EB] dark:border-slate-700/80 text-[#1F2937] dark:text-white text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 shadow-2xs"
+              class="w-full pl-9 pr-7 py-2 rounded-xl bg-white dark:bg-[#0F2436] border border-[#E6ECF2] dark:border-slate-700/80 text-[#0F2537] dark:text-white text-xs placeholder:text-slate-400 focus:outline-none focus:border-[#0C4B6E] shadow-2xs"
             />
             ${oState.searchQuery ? `
-              <button type="button" onclick="window.handleObsidianSearch('')" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs cursor-pointer">✕</button>
+              <button type="button" onclick="window.handleObsidianSearch('')" class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-[#0F2537] dark:hover:text-white text-xs cursor-pointer">✕</button>
             ` : ''}
           </div>
 
@@ -7709,14 +7709,14 @@ function renderObsidianTab(companies) {
             onclick="window.toggleFilterPanel('obsidian')"
             class="px-3 py-2 rounded-xl font-bold text-xs transition flex items-center gap-1.5 border cursor-pointer shrink-0 ${
               isFilterPanelOpen || activeFiltersCount > 0
-                ? 'bg-indigo-50 dark:bg-indigo-500/15 border-indigo-300 dark:border-indigo-500/50 text-indigo-700 dark:text-indigo-300'
-                : 'bg-white dark:bg-[#141D2F] border-[#E5E7EB] dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'bg-[#FFF6DC] dark:bg-[#F4B41A]/15 border-[#F4B41A] text-[#0F2537] dark:text-[#F8C434]'
+                : 'bg-white dark:bg-[#0F2436] border-[#E6ECF2] dark:border-slate-700/80 text-[#0F2537] dark:text-slate-200 hover:border-[#0C4B6E]/40 hover:bg-[#F4F7FA] dark:hover:bg-white/5'
             }"
             title="Abrir seletor detalhado de Empresa e Tema"
           >
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
             <span>Filtros</span>
-            ${activeFiltersCount > 0 ? `<span class="px-1.5 rounded-full bg-indigo-600 text-white font-mono text-[10px]">${activeFiltersCount}</span>` : ''}
+            ${activeFiltersCount > 0 ? `<span class="px-1.5 rounded-full bg-[#0C4B6E] text-[#F8C434] font-mono text-[10px] font-black">${activeFiltersCount}</span>` : ''}
           </button>
 
           <!-- Botão Grafo de Ligações -->
@@ -7725,60 +7725,60 @@ function renderObsidianTab(companies) {
             onclick="state.obsidianState.viewGraph = !state.obsidianState.viewGraph; render();"
             class="px-3 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer shrink-0 ${
               oState.viewGraph
-                ? 'border-indigo-600 bg-indigo-600 text-white'
-                : 'border-[#E5E7EB] dark:border-slate-700/80 bg-white dark:bg-[#141D2F] text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                ? 'border-[#0C4B6E] bg-[#0C4B6E] text-white shadow-xs'
+                : 'border-[#E6ECF2] dark:border-slate-700/80 bg-white dark:bg-[#0F2436] text-[#0F2537] dark:text-slate-200 hover:border-[#0C4B6E]/45 hover:bg-[#F4F7FA] dark:hover:bg-white/5'
             }"
           >
             <span>🕸️</span>
             <span class="hidden sm:inline">${oState.viewGraph ? 'Voltar para Lista' : 'Grafo de Ligações (Cérebro)'}</span>
           </button>
 
-          <!-- Botão Primário + Nova Nota -->
+          <!-- Botão Primário + Nova Nota (Dourado/Âmbar Corporativo) -->
           <button
             type="button"
             onclick="criarNovaNotaObsidian()"
-            class="px-4 py-2 rounded-xl font-bold text-xs text-white bg-purple-600 hover:bg-purple-500 transition shadow-sm shadow-purple-600/20 flex items-center gap-1.5 cursor-pointer shrink-0"
+            class="btn-amber-gold px-4 py-2 text-xs flex items-center gap-1.5 cursor-pointer shrink-0"
           >
-            <span class="text-sm leading-none">+</span>
+            <span class="text-sm font-black leading-none">+</span>
             <span>Nova Nota</span>
           </button>
         </div>
       </div>
 
       <!-- 2. BARRA HORIZONTAL COMPACTA DE FILTROS (TAGS + EMPRESAS) -->
-      <div class="bg-white dark:bg-[#141D2F] border border-[#E5E7EB] dark:border-slate-800 rounded-2xl px-4 py-3 shadow-2xs space-y-2.5">
+      <div class="bg-white dark:bg-[#0F2436] border border-[#E6ECF2] dark:border-slate-700/80 rounded-2xl px-4 py-3 shadow-[0_4px_20px_rgba(10,61,98,0.04)] space-y-2.5">
         <!-- Linha de Tags -->
         <div class="flex items-center gap-2 overflow-x-auto pb-0.5">
-          <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0 w-16">Tags:</span>
+          <span class="text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider shrink-0 w-16">Tags:</span>
           <div class="flex items-center gap-1.5 flex-nowrap">
             <button
               type="button"
               onclick="state.obsidianState.selectedTagFilter = 'todas'; render();"
-              class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+              class="px-2.5 py-1 rounded-full text-[11.5px] font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                 selectedTag === 'todas'
-                  ? 'bg-purple-600 text-white shadow-2xs'
-                  : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+                  ? 'bg-[#0C4B6E] text-white shadow-2xs border border-[#0C4B6E]'
+                  : 'bg-[#F4F7FA] dark:bg-[#0A1C2B] text-[#0F2537] dark:text-slate-300 border border-[#E6ECF2] dark:border-slate-700 hover:border-[#F4B41A] hover:bg-[#FFF6DC]/60 dark:hover:bg-[#F4B41A]/10'
               }"
             >
-              Todas <span class="opacity-75 font-mono text-[10px] ml-0.5">${notes.length}</span>
+              Todas <span class="${selectedTag === 'todas' ? 'text-[#F8C434]' : 'opacity-70'} font-mono text-[10px] ml-0.5">${notes.length}</span>
             </button>
             ${todasTags.map(tag => `
               <button
                 type="button"
                 onclick="state.obsidianState.selectedTagFilter = '${escapeHtml(tag)}'; render();"
-                class="px-2.5 py-1 rounded-full text-[11.5px] font-mono font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                class="px-2.5 py-1 rounded-full text-[11.5px] font-mono font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedTag === tag
-                    ? 'bg-purple-600 text-white shadow-2xs'
-                    : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+                    ? 'bg-[#0C4B6E] text-white shadow-2xs border border-[#0C4B6E]'
+                    : 'bg-[#F4F7FA] dark:bg-[#0A1C2B] text-[#0F2537] dark:text-slate-300 border border-[#E6ECF2] dark:border-slate-700 hover:border-[#F4B41A] hover:bg-[#FFF6DC]/60 dark:hover:bg-[#F4B41A]/10'
                 }"
               >
-                #${escapeHtml(tag)} <span class="opacity-70 text-[10px] ml-0.5">${tagCounts[tag] || 0}</span>
+                #${escapeHtml(tag)} <span class="${selectedTag === tag ? 'text-[#F8C434]' : 'opacity-70'} text-[10px] ml-0.5">${tagCounts[tag] || 0}</span>
               </button>
             `).join('')}
             <button
               type="button"
               onclick="window.quickAddObsidianTag()"
-              class="px-2.5 py-1 rounded-full text-[11px] font-semibold border border-dashed border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-400 hover:text-purple-600 dark:hover:text-purple-300 hover:border-purple-400 transition cursor-pointer whitespace-nowrap shrink-0"
+              class="px-2.5 py-1 rounded-full text-[11px] font-bold border border-dashed border-[#0C4B6E]/35 dark:border-[#F4B41A]/40 text-[#0C4B6E] dark:text-[#F4B41A] hover:bg-[#FFF6DC] dark:hover:bg-[#F4B41A]/15 hover:border-[#F4B41A] transition cursor-pointer whitespace-nowrap shrink-0"
               title="Criar uma nova tag reutilizável"
             >
               + Adicionar tag
@@ -7787,45 +7787,45 @@ function renderObsidianTab(companies) {
         </div>
 
         <!-- Linha de Empresas -->
-        <div class="flex items-center gap-2 overflow-x-auto pt-2 border-t border-slate-100 dark:border-slate-800/80 pb-0.5">
-          <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider shrink-0 w-16">Empresas:</span>
+        <div class="flex items-center gap-2 overflow-x-auto pt-2 border-t border-[#E6ECF2]/80 dark:border-slate-700/60 pb-0.5">
+          <span class="text-[11px] font-bold text-[#64748B] dark:text-slate-400 uppercase tracking-wider shrink-0 w-16">Empresas:</span>
           <div class="flex items-center gap-1.5 flex-nowrap">
             <button
               type="button"
               onclick="state.obsidianState.selectedCompanyFilter = 'todas'; render();"
-              class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+              class="px-2.5 py-1 rounded-full text-[11.5px] font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                 selectedComp === 'todas'
-                  ? 'bg-purple-600 text-white shadow-2xs'
-                  : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+                  ? 'bg-[#0C4B6E] text-white shadow-2xs border border-[#0C4B6E]'
+                  : 'bg-[#F4F7FA] dark:bg-[#0A1C2B] text-[#0F2537] dark:text-slate-300 border border-[#E6ECF2] dark:border-slate-700 hover:border-[#F4B41A] hover:bg-[#FFF6DC]/60 dark:hover:bg-[#F4B41A]/10'
               }"
             >
-              Todas as Empresas <span class="opacity-75 font-mono text-[10px] ml-0.5">${notes.length}</span>
+              Todas as Empresas <span class="${selectedComp === 'todas' ? 'text-[#F8C434]' : 'opacity-70'} font-mono text-[10px] ml-0.5">${notes.length}</span>
             </button>
             ${semEmpresaCount > 0 ? `
               <button
                 type="button"
                 onclick="state.obsidianState.selectedCompanyFilter = 'geral'; render();"
-                class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap shrink-0 ${
+                class="px-2.5 py-1 rounded-full text-[11.5px] font-bold transition cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedComp === 'geral'
-                    ? 'bg-purple-600 text-white shadow-2xs'
-                    : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+                    ? 'bg-[#0C4B6E] text-white shadow-2xs border border-[#0C4B6E]'
+                    : 'bg-[#F4F7FA] dark:bg-[#0A1C2B] text-[#0F2537] dark:text-slate-300 border border-[#E6ECF2] dark:border-slate-700 hover:border-[#F4B41A] hover:bg-[#FFF6DC]/60 dark:hover:bg-[#F4B41A]/10'
                 }"
               >
-                Geral <span class="opacity-70 font-mono text-[10px] ml-0.5">${semEmpresaCount}</span>
+                Geral <span class="${selectedComp === 'geral' ? 'text-[#F8C434]' : 'opacity-70'} font-mono text-[10px] ml-0.5">${semEmpresaCount}</span>
               </button>
             ` : ''}
             ${linkedCompaniesList.map(c => `
               <button
                 type="button"
                 onclick="state.obsidianState.selectedCompanyFilter = '${c.id}'; render();"
-                class="px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition cursor-pointer whitespace-nowrap shrink-0 max-w-[230px] truncate ${
+                class="px-2.5 py-1 rounded-full text-[11.5px] font-bold transition cursor-pointer whitespace-nowrap shrink-0 max-w-[230px] truncate ${
                   String(selectedComp) === String(c.id)
-                    ? 'bg-purple-600 text-white shadow-2xs'
-                    : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50'
+                    ? 'bg-[#0C4B6E] text-white shadow-2xs border border-[#0C4B6E]'
+                    : 'bg-[#F4F7FA] dark:bg-[#0A1C2B] text-[#0F2537] dark:text-slate-300 border border-[#E6ECF2] dark:border-slate-700 hover:border-[#F4B41A] hover:bg-[#FFF6DC]/60 dark:hover:bg-[#F4B41A]/10'
                 }"
                 title="${escapeHtml(c.nome)}"
               >
-                ${escapeHtml(c.nome)} <span class="opacity-70 font-mono text-[10px] ml-0.5">${empresasComNotas[c.id]}</span>
+                ${escapeHtml(c.nome)} <span class="${String(selectedComp) === String(c.id) ? 'text-[#F8C434]' : 'opacity-70'} font-mono text-[10px] ml-0.5">${empresasComNotas[c.id]}</span>
               </button>
             `).join('')}
           </div>
@@ -7834,15 +7834,15 @@ function renderObsidianTab(companies) {
 
       <!-- PAINEL RETRÁTIL DE FILTROS AVANÇADOS (ABRE QUANDO CLICAR EM "FILTROS") -->
       ${isFilterPanelOpen ? `
-        <div class="bg-white dark:bg-[#141D2F] border border-[#E5E7EB] dark:border-slate-800 rounded-2xl p-4 shadow-sm space-y-3 animate-fadeIn">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-            <span class="text-xs font-bold text-[#1F2937] dark:text-white">Filtrar por Empresa ou Tema</span>
+        <div class="bg-white dark:bg-[#0F2436] border border-[#E6ECF2] dark:border-slate-700/80 rounded-2xl p-4 shadow-sm space-y-3 animate-fadeIn">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#E6ECF2] dark:border-slate-700/60">
+            <span class="text-xs font-bold text-[#0F2537] dark:text-white">Filtrar por Empresa ou Tema</span>
             <div class="flex items-center gap-3">
               ${activeFiltersCount > 0 || search ? `
                 <button
                   type="button"
                   onclick="state.obsidianState.selectedCompanyFilter = 'todas'; state.obsidianState.selectedTagFilter = 'todas'; state.obsidianState.searchQuery = ''; render();"
-                  class="text-xs text-purple-600 dark:text-purple-400 hover:underline font-bold cursor-pointer"
+                  class="text-xs text-[#0C4B6E] dark:text-[#F4B41A] hover:underline font-bold cursor-pointer"
                 >
                   Limpar Filtros
                 </button>
@@ -7850,7 +7850,7 @@ function renderObsidianTab(companies) {
               <button
                 type="button"
                 onclick="window.toggleFilterPanel('obsidian')"
-                class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs cursor-pointer"
+                class="text-slate-400 hover:text-[#0F2537] dark:hover:text-white text-xs cursor-pointer"
               >
                 ✕ Fechar
               </button>
@@ -7862,7 +7862,7 @@ function renderObsidianTab(companies) {
               <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Empresa</label>
               <select
                 onchange="state.obsidianState.selectedCompanyFilter = this.value; render();"
-                class="w-full px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#0F172A] border border-[#E5E7EB] dark:border-slate-700 text-[#1F2937] dark:text-white text-xs font-semibold focus:outline-none focus:border-purple-500 cursor-pointer"
+                class="w-full px-3 py-2 rounded-xl bg-[#F4F7FA] dark:bg-[#0A1C2B] border border-[#E6ECF2] dark:border-slate-700 text-[#0F2537] dark:text-white text-xs font-semibold focus:outline-none focus:border-[#0C4B6E] cursor-pointer"
               >
                 <option value="todas" ${selectedComp === 'todas' ? 'selected' : ''}>Todas as Empresas (${notes.length})</option>
                 <option value="geral" ${selectedComp === 'geral' ? 'selected' : ''}>Sem empresa vinculada / Geral (${semEmpresaCount})</option>
@@ -7877,7 +7877,7 @@ function renderObsidianTab(companies) {
               <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Tema / Tag</label>
               <select
                 onchange="state.obsidianState.selectedTagFilter = this.value; render();"
-                class="w-full px-3 py-2 rounded-xl bg-[#F8F9FA] dark:bg-[#0F172A] border border-[#E5E7EB] dark:border-slate-700 text-[#1F2937] dark:text-white text-xs font-semibold focus:outline-none focus:border-purple-500 cursor-pointer"
+                class="w-full px-3 py-2 rounded-xl bg-[#F4F7FA] dark:bg-[#0A1C2B] border border-[#E6ECF2] dark:border-slate-700 text-[#0F2537] dark:text-white text-xs font-semibold focus:outline-none focus:border-[#0C4B6E] cursor-pointer"
               >
                 <option value="todas" ${selectedTag === 'todas' ? 'selected' : ''}>Todos os Temas (${notes.length})</option>
                 <option value="sem_tag" ${selectedTag === 'sem_tag' ? 'selected' : ''}>Sem tema definido (${semTagCount})</option>
@@ -7890,20 +7890,20 @@ function renderObsidianTab(companies) {
         </div>
       ` : ''}
 
-      <!-- MODO GRAFO DE LIGAÇÕES INTERATIVO (CANVAS COM PONTOS VINCULADOS ESTILO OBSIDIAN) -->
+      <!-- MODO GRAFO DE LIGAÇÕES INTERATIVO (AZUL PETRÓLEO PROFUNDO + DOURADO + BRANCO) -->
       ${oState.viewGraph ? `
-        <div class="bg-[#0B0F19] border border-purple-900/40 rounded-3xl p-6 shadow-2xl relative overflow-hidden animate-fadeIn">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3.5 border-b border-purple-900/30 mb-4 gap-3">
+        <div class="bg-[#071521] border border-[#0E5075]/60 rounded-3xl p-6 shadow-2xl relative overflow-hidden animate-fadeIn">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-3.5 border-b border-[#0E5075]/45 mb-4 gap-3">
             <div>
-              <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-purple-400">
-                <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+              <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#F4B41A]">
+                <span class="w-2 h-2 rounded-full bg-[#F4B41A] animate-pulse"></span>
                 <span>VISUALIZAÇÃO EM GRÁFICO (GRAPH VIEW NEURAL)</span>
               </div>
-              <p class="text-[11px] text-gray-400 mt-0.5">Explore a teia neural de notas, empresas e temas. Clique, arraste ou aproxime para interagir.</p>
+              <p class="text-[11px] text-slate-300/80 mt-0.5">Explore a teia neural de notas, empresas e temas. Clique em qualquer ponto para filtrar ou abrir.</p>
             </div>
 
             <div class="flex items-center gap-2.5">
-              <span class="px-3 py-1 rounded-full text-[10.5px] font-mono font-bold bg-purple-950/70 text-purple-300 border border-purple-800/40 shadow-xs">
+              <span class="px-3 py-1 rounded-full text-[10.5px] font-mono font-bold bg-[#0C4B6E]/60 text-[#F8C434] border border-[#F4B41A]/35 shadow-xs">
                 ${notes.length} Notas &bull; ${todasTags.length} Temas &bull; ${Object.keys(empresasComNotas).length} Empresas
               </span>
               <button
@@ -7916,12 +7916,12 @@ function renderObsidianTab(companies) {
             </div>
           </div>
 
-          <div class="relative w-full h-[580px] rounded-2xl bg-[#070A11] border border-purple-950/80 overflow-hidden select-none">
+          <div class="relative w-full h-[580px] rounded-2xl bg-[#051019] border border-[#0E5075]/60 overflow-hidden select-none">
             <canvas id="obsidian-graph-canvas" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
 
-            <div class="absolute top-4 left-4 bg-[#0F1423]/90 backdrop-blur-md p-3.5 rounded-2xl border border-purple-900/40 text-gray-300 shadow-xl space-y-2.5 w-52 pointer-events-auto">
-              <div class="flex items-center justify-between border-b border-purple-900/40 pb-1.5">
-                <span class="text-[10px] font-black uppercase tracking-wider text-purple-400 flex items-center gap-1">
+            <div class="absolute top-4 left-4 bg-[#0A1C2B]/92 backdrop-blur-md p-3.5 rounded-2xl border border-[#0E5075]/60 text-slate-200 shadow-xl space-y-2.5 w-52 pointer-events-auto">
+              <div class="flex items-center justify-between border-b border-[#0E5075]/50 pb-1.5">
+                <span class="text-[10px] font-black uppercase tracking-wider text-[#F4B41A] flex items-center gap-1">
                   <span>⚙️</span>
                   <span>CONFIGURAÇÕES DA REDE</span>
                 </span>
@@ -7931,61 +7931,61 @@ function renderObsidianTab(companies) {
                   type="text"
                   id="graph-search-input"
                   placeholder="🔍 Buscar nó no grafo..."
-                  class="w-full px-2.5 py-1 rounded-lg bg-[#070A11] border border-purple-900/50 text-[10.5px] text-white focus:outline-none focus:ring-1 focus:ring-purple-500"
+                  class="w-full px-2.5 py-1 rounded-lg bg-[#051019] border border-[#0E5075]/60 text-[10.5px] text-white focus:outline-none focus:ring-1 focus:ring-[#F4B41A]"
                 />
               </div>
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-gray-400">Gravidade / Força:</span>
-                  <span id="label-graph-gravity" class="font-mono text-purple-300">1.0</span>
+                  <span class="text-slate-400">Gravidade / Força:</span>
+                  <span id="label-graph-gravity" class="font-mono text-[#F8C434]">1.0</span>
                 </div>
-                <input type="range" id="slider-graph-gravity" min="0.2" max="2.5" step="0.1" value="1.0" class="w-full accent-purple-500 h-1 bg-purple-950 rounded cursor-pointer" />
+                <input type="range" id="slider-graph-gravity" min="0.2" max="2.5" step="0.1" value="1.0" class="w-full accent-[#F4B41A] h-1 bg-[#0C4B6E]/60 rounded cursor-pointer" />
               </div>
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between text-[10px]">
-                  <span class="text-gray-400">Distância das Ligações:</span>
-                  <span id="label-graph-distance" class="font-mono text-purple-300">90px</span>
+                  <span class="text-slate-400">Distância das Ligações:</span>
+                  <span id="label-graph-distance" class="font-mono text-[#F8C434]">90px</span>
                 </div>
-                <input type="range" id="slider-graph-distance" min="40" max="180" step="5" value="90" class="w-full accent-purple-500 h-1 bg-purple-950 rounded cursor-pointer" />
+                <input type="range" id="slider-graph-distance" min="40" max="180" step="5" value="90" class="w-full accent-[#F4B41A] h-1 bg-[#0C4B6E]/60 rounded cursor-pointer" />
               </div>
-              <div class="pt-1.5 border-t border-purple-900/40 flex items-center justify-between text-[10px]">
+              <div class="pt-1.5 border-t border-[#0E5075]/50 flex items-center justify-between text-[10px]">
                 <label class="flex items-center gap-1 cursor-pointer">
-                  <input type="checkbox" id="check-graph-labels" checked class="accent-purple-500 rounded" />
+                  <input type="checkbox" id="check-graph-labels" checked class="accent-[#F4B41A] rounded" />
                   <span>Rótulos</span>
                 </label>
                 <label class="flex items-center gap-1 cursor-pointer">
-                  <input type="checkbox" id="check-graph-physics" checked class="accent-purple-500 rounded" />
+                  <input type="checkbox" id="check-graph-physics" checked class="accent-[#F4B41A] rounded" />
                   <span>Física</span>
                 </label>
               </div>
             </div>
 
-            <div class="absolute bottom-4 right-4 flex items-center gap-1.5 bg-[#0F1423]/90 backdrop-blur-md p-1.5 rounded-xl border border-purple-900/40 text-white shadow-xl pointer-events-auto">
-              <button type="button" id="btn-graph-zoom-in" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-xs font-bold transition" title="Aproximar (+)">+</button>
-              <button type="button" id="btn-graph-zoom-out" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-xs font-bold transition" title="Afastar (-)">-</button>
-              <button type="button" id="btn-graph-reset" class="px-2 h-7 rounded-lg bg-white/5 hover:bg-white/15 flex items-center justify-center text-[10.5px] font-bold transition" title="Centralizar Câmera">🎯 Centralizar</button>
+            <div class="absolute bottom-4 right-4 flex items-center gap-1.5 bg-[#0A1C2B]/92 backdrop-blur-md p-1.5 rounded-xl border border-[#0E5075]/60 text-white shadow-xl pointer-events-auto">
+              <button type="button" id="btn-graph-zoom-in" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-[#0C4B6E] flex items-center justify-center text-xs font-bold transition" title="Aproximar (+)">+</button>
+              <button type="button" id="btn-graph-zoom-out" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-[#0C4B6E] flex items-center justify-center text-xs font-bold transition" title="Afastar (-)">-</button>
+              <button type="button" id="btn-graph-reset" class="px-2 h-7 rounded-lg bg-white/5 hover:bg-[#0C4B6E] flex items-center justify-center text-[10.5px] font-bold transition" title="Centralizar Câmera">🎯 Centralizar</button>
             </div>
 
-            <div id="graph-hover-tooltip" class="hidden absolute pointer-events-none z-50 bg-[#151D2A]/95 backdrop-blur-md p-3 rounded-xl border border-purple-500/50 shadow-2xl text-[11px] text-white max-w-xs transition-opacity duration-150"></div>
+            <div id="graph-hover-tooltip" class="hidden absolute pointer-events-none z-50 bg-[#0A1C2B]/95 backdrop-blur-md p-3 rounded-xl border border-[#F4B41A]/55 shadow-2xl text-[11px] text-white max-w-xs transition-opacity duration-150"></div>
 
-            <div class="absolute bottom-4 left-4 bg-[#0F1423]/90 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-purple-900/40 text-[10.5px] text-gray-300 space-y-1.5 pointer-events-none shadow-xl">
-              <div class="font-bold text-[10px] text-purple-400 uppercase tracking-wider flex items-center gap-1">
+            <div class="absolute bottom-4 left-4 bg-[#0A1C2B]/92 backdrop-blur-md px-3.5 py-2.5 rounded-2xl border border-[#0E5075]/60 text-[10.5px] text-slate-200 space-y-1.5 pointer-events-none shadow-xl">
+              <div class="font-bold text-[10px] text-[#F4B41A] uppercase tracking-wider flex items-center gap-1">
                 <span>💡</span>
                 <span>LEGENDA DA REDE</span>
               </div>
               <div class="flex flex-wrap items-center gap-3">
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#A855F7]"></span><span>Tema / Assunto</span></div>
-                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span><span>Empresa</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F4B41A]"></span><span>Tema / Assunto</span></div>
+                <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#38A3C7]"></span><span>Empresa</span></div>
                 <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white"></span><span>Anotação</span></div>
               </div>
             </div>
 
             ${notes.length === 0 ? `
-              <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-black/70 backdrop-blur-xs">
-                <div class="w-16 h-16 rounded-3xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-3xl mb-3 border border-purple-500/30">🧠</div>
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[#051019]/80 backdrop-blur-xs">
+                <div class="w-16 h-16 rounded-3xl bg-[#F4B41A]/15 text-[#F4B41A] flex items-center justify-center text-3xl mb-3 border border-[#F4B41A]/35">🧠</div>
                 <h4 class="text-base font-black text-white">Seu Cérebro está vazio no momento</h4>
-                <p class="text-xs text-gray-400 max-w-sm mt-1 mb-4">Clique em "+ Nova Nota" para criar a primeira anotação.</p>
-                <button onclick="state.obsidianState.viewGraph = false; criarNovaNotaObsidian();" class="px-5 py-2.5 rounded-xl font-black text-xs text-white bg-purple-600 hover:bg-purple-500 transition cursor-pointer">+ Criar Minha Primeira Nota</button>
+                <p class="text-xs text-slate-400 max-w-sm mt-1 mb-4">Clique em "+ Nova Nota" para criar a primeira anotação.</p>
+                <button onclick="state.obsidianState.viewGraph = false; criarNovaNotaObsidian();" class="btn-amber-gold px-5 py-2.5 text-xs cursor-pointer">+ Criar Minha Primeira Nota</button>
               </div>
             ` : ''}
           </div>
@@ -8000,14 +8000,14 @@ function renderObsidianTab(companies) {
           <!-- Cabeçalho da Lista: Notas (qtd) + Ordenação -->
           <div class="flex items-center justify-between px-1">
             <div class="flex items-center gap-2">
-              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                Notas <span class="font-mono text-slate-400 font-semibold">(${notasFiltradas.length})</span>
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#0F2537] dark:text-slate-300">
+                Notas <span class="font-mono text-[#64748B] font-semibold">(${notasFiltradas.length})</span>
               </h2>
               ${activeFiltersCount > 0 || search ? `
                 <button
                   type="button"
                   onclick="state.obsidianState.selectedCompanyFilter = 'todas'; state.obsidianState.selectedTagFilter = 'todas'; state.obsidianState.searchQuery = ''; render();"
-                  class="text-[11px] font-semibold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer"
+                  class="text-[11px] font-bold text-[#0C4B6E] dark:text-[#F4B41A] hover:underline cursor-pointer"
                 >
                   Limpar
                 </button>
@@ -8017,7 +8017,7 @@ function renderObsidianTab(companies) {
             <button
               type="button"
               onclick="window.toggleObsidianSort()"
-              class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-[#1F2937] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer"
+              class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-[#0C4B6E] dark:hover:text-[#F4B41A] hover:bg-white dark:hover:bg-white/5 transition cursor-pointer"
               title="Alterar ordenação da lista de notas"
             >
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -8038,31 +8038,31 @@ function renderObsidianTab(companies) {
               return `
                 <div
                   onclick="selecionarNotaObsidian('${n.id}')"
-                  class="p-4 rounded-2xl border transition-all duration-150 cursor-pointer flex flex-col gap-2 ${
+                  class="p-4 rounded-2xl border transition-all duration-200 cursor-pointer flex flex-col gap-2 ${
                     isSelected
-                      ? 'bg-[#F5F3FF] dark:!bg-[#1E1B3A] border-purple-400/80 dark:border-purple-500/80 shadow-sm ring-1 ring-purple-400/30 dark:ring-purple-500/30'
-                      : 'bg-white dark:bg-[#141D2F] border-[#E5E7EB] dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-xs'
+                      ? 'bg-[#FFF6DC]/70 dark:!bg-[#0D2C42] border-[#F4B41A] border-l-4 border-l-[#F4B41A] shadow-[0_6px_20px_rgba(10,61,98,0.08)]'
+                      : 'bg-white dark:bg-[#0F2436] border-[#E6ECF2] dark:border-slate-700/70 hover:border-[#0C4B6E]/35 dark:hover:border-[#F4B41A]/45 hover:shadow-xs'
                   }"
                 >
                   <!-- 1. Empresa discreta à esquerda + Data/Hora em cinza claro à direita -->
                   <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-semibold truncate max-w-[195px] ${
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] font-bold truncate max-w-[195px] ${
                       isSelected
-                        ? 'bg-purple-100/90 dark:bg-purple-500/25 text-purple-800 dark:text-purple-200 border border-purple-200/80 dark:border-purple-400/30'
-                        : 'bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700/70'
+                        ? 'bg-[#0C4B6E] text-white border border-[#0C4B6E]'
+                        : 'bg-[#EEF4F8] dark:bg-[#0A1C2B] text-[#0C4B6E] dark:text-[#54B2D4] border border-[#0C4B6E]/15 dark:border-slate-700'
                     }">
                       <span class="truncate">${escapeHtml(n.empresaNome || 'Geral')}</span>
                     </span>
-                    <span class="text-[10px] font-mono ${isSelected ? 'text-purple-600/80 dark:text-purple-300/80' : 'text-slate-400 dark:text-slate-500'} shrink-0">${escapeHtml(n.dataAtualizacao || '')}</span>
+                    <span class="text-[10px] font-mono ${isSelected ? 'text-[#0C4B6E] dark:text-[#F8C434] font-semibold' : 'text-slate-400 dark:text-slate-500'} shrink-0">${escapeHtml(n.dataAtualizacao || '')}</span>
                   </div>
 
                   <!-- 2. Título em negrito escuro -->
-                  <h4 class="font-bold text-[13.5px] text-[#1F2937] dark:text-white leading-snug line-clamp-1">
+                  <h4 class="font-extrabold text-[13.5px] text-[#0F2537] dark:text-white leading-snug line-clamp-1">
                     ${escapeHtml(n.titulo || 'Sem título')}
                   </h4>
 
                   <!-- 3. Prévia limitada a 2 linhas -->
-                  <p class="text-xs ${isSelected ? 'text-slate-600 dark:text-slate-300' : 'text-slate-500 dark:text-slate-400'} line-clamp-2 leading-relaxed">
+                  <p class="text-xs ${isSelected ? 'text-[#0F2537]/80 dark:text-slate-200' : 'text-[#64748B] dark:text-slate-400'} line-clamp-2 leading-relaxed">
                     ${escapeHtml(previewText || 'Sem conteúdo registrado.')}
                   </p>
 
@@ -8070,12 +8070,12 @@ function renderObsidianTab(companies) {
                   ${(n.tags || []).length > 0 ? `
                     <div class="flex flex-wrap gap-1 pt-0.5">
                       ${(n.tags || []).map(t => `
-                        <span class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full ${
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
                           selectedTag === t.toLowerCase().trim()
-                            ? 'bg-purple-600 text-white'
+                            ? 'bg-[#0C4B6E] text-[#F8C434]'
                             : isSelected
-                            ? 'bg-white/90 dark:bg-purple-950/70 text-purple-700 dark:text-purple-200 border border-purple-200/70 dark:border-purple-500/30'
-                            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                            ? 'bg-white/95 dark:bg-[#072A40] text-[#0C4B6E] dark:text-[#F8C434] border border-[#F4B41A]/55'
+                            : 'bg-[#F4F7FA] dark:bg-[#0A1C2B] text-[#0C4B6E] dark:text-slate-300 border border-[#E6ECF2] dark:border-slate-700'
                         }">
                           #${escapeHtml(t)}
                         </span>
@@ -8085,9 +8085,9 @@ function renderObsidianTab(companies) {
                 </div>
               `;
             }).join('') : `
-              <div class="p-8 text-center bg-white dark:bg-[#141D2F] border border-dashed border-[#E5E7EB] dark:border-slate-800 rounded-2xl text-xs text-slate-400 space-y-2">
+              <div class="p-8 text-center bg-white dark:bg-[#0F2436] border border-dashed border-[#E6ECF2] dark:border-slate-700 rounded-2xl text-xs text-slate-400 space-y-2">
                 <div class="text-2xl">📝</div>
-                <div class="font-semibold text-slate-600 dark:text-slate-300">Nenhuma nota encontrada</div>
+                <div class="font-semibold text-[#0F2537] dark:text-slate-200">Nenhuma nota encontrada</div>
                 <p class="text-[11px]">Ajuste os filtros ou clique em "+ Nova Nota" para começar.</p>
               </div>
             `}
@@ -8097,25 +8097,25 @@ function renderObsidianTab(companies) {
         <!-- COLUNA DIREITA (8/12 = ~67%): LEITOR ESTILO DOCUMENTO (SEM CAIXA CINZA EM VOLTA DO TEXTO) -->
         <div class="lg:col-span-8">
           ${activeNote ? `
-            <article class="bg-white dark:bg-[#141D2F] border border-[#E5E7EB] dark:border-slate-800 rounded-2xl shadow-2xs overflow-hidden">
+            <article class="bg-white dark:bg-[#0F2436] border border-[#E6ECF2] dark:border-slate-700/80 rounded-2xl shadow-[0_4px_20px_rgba(10,61,98,0.05)] overflow-hidden">
 
               <!-- Barra Superior do Documento: Breadcrumb + Metadados à esquerda | Editar & Excluir à direita -->
-              <div class="px-6 sm:px-8 py-4 border-b border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="px-6 sm:px-8 py-4 border-b border-[#E6ECF2] dark:border-slate-700/70 bg-[#F4F7FA]/55 dark:bg-[#0A1C2B]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="min-w-0">
-                  <nav class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
+                  <nav class="flex items-center gap-1.5 text-xs text-[#64748B] dark:text-slate-400 font-medium truncate">
                     <span>${activeNote.empresaId ? 'Empresas' : 'Obsidian'}</span>
                     <span class="text-slate-300 dark:text-slate-600">›</span>
                     ${activeNote.empresaId ? `
                       <button
                         type="button"
                         onclick="openCompanySummaryDrawer(${activeNote.empresaId})"
-                        class="font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline truncate cursor-pointer"
+                        class="font-bold text-[#0C4B6E] dark:text-[#F4B41A] hover:underline truncate cursor-pointer"
                         title="Abrir Resumo Geral da Empresa"
                       >
                         ${escapeHtml(activeNote.empresaNome || 'Empresa')}
                       </button>
                     ` : `
-                      <span class="font-semibold text-slate-700 dark:text-slate-200">Geral</span>
+                      <span class="font-bold text-[#0F2537] dark:text-slate-200">Geral</span>
                     `}
                   </nav>
                   <div class="flex items-center gap-2 text-[10.5px] text-slate-400 dark:text-slate-500 font-mono mt-0.5">
@@ -8129,7 +8129,7 @@ function renderObsidianTab(companies) {
                   <button
                     type="button"
                     onclick="state.obsidianState.isEditing = true; render();"
-                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-slate-800/80 text-[#1F2937] dark:text-slate-100 hover:border-purple-400 hover:text-purple-700 dark:hover:text-purple-300 transition cursor-pointer flex items-center gap-1.5"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#0C4B6E]/25 dark:border-[#F4B41A]/35 bg-white dark:bg-[#0F2436] text-[#0C4B6E] dark:text-[#F8C434] hover:bg-[#FFF6DC] hover:border-[#F4B41A] dark:hover:bg-[#F4B41A]/15 transition cursor-pointer flex items-center gap-1.5 shadow-2xs"
                   >
                     <span>✏️</span>
                     <span>Editar Nota</span>
@@ -8137,7 +8137,7 @@ function renderObsidianTab(companies) {
                   <button
                     type="button"
                     onclick="excluirNotaObsidian('${activeNote.id}')"
-                    class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E5E7EB] dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:border-rose-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/70 dark:hover:bg-rose-500/10 transition cursor-pointer flex items-center gap-1"
+                    class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-[#E6ECF2] dark:border-slate-700 bg-white dark:bg-[#0F2436] text-slate-500 dark:text-slate-400 hover:border-rose-300 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50/70 dark:hover:bg-rose-500/10 transition cursor-pointer flex items-center gap-1"
                     title="Excluir Nota"
                   >
                     <span>🗑️</span>
@@ -8149,8 +8149,8 @@ function renderObsidianTab(companies) {
               <!-- CORPO DO DOCUMENTO (DIRETO NO FUNDO BRANCO, TIPOGRAFIA CONFORTÁVEL) -->
               <div class="px-6 sm:px-10 py-7 sm:py-8">
                 <!-- Título Grande (24px–28px) + Badge Discreta da Empresa -->
-                <header class="pb-5 border-b border-slate-100 dark:border-slate-800/80">
-                  <h2 class="text-2xl md:text-[26px] font-extrabold text-[#1F2937] dark:text-white leading-tight tracking-[-0.025em]">
+                <header class="pb-5 border-b border-[#E6ECF2] dark:border-slate-700/70">
+                  <h2 class="text-2xl md:text-[26px] font-extrabold text-[#0F2537] dark:text-white leading-tight tracking-[-0.025em]">
                     ${escapeHtml(activeNote.titulo || 'Sem título')}
                   </h2>
 
@@ -8159,13 +8159,13 @@ function renderObsidianTab(companies) {
                       <button
                         type="button"
                         onclick="openCompanySummaryDrawer(${activeNote.empresaId})"
-                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-[#E5E7EB] dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition cursor-pointer"
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-[#EEF4F8] dark:bg-[#0C4B6E]/35 text-[#0C4B6E] dark:text-[#54B2D4] border border-[#0C4B6E]/20 dark:border-[#54B2D4]/30 hover:bg-[#FFF6DC] hover:border-[#F4B41A] hover:text-[#0F2537] transition cursor-pointer"
                       >
                         <span>🏢</span>
                         <span>${escapeHtml(activeNote.empresaNome || 'Empresa')}</span>
                       </button>
                     ` : `
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#F8F9FA] dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-[#E5E7EB] dark:border-slate-700">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#F4F7FA] dark:bg-[#0A1C2B] text-slate-600 dark:text-slate-300 border border-[#E6ECF2] dark:border-slate-700">
                         <span>🏢</span>
                         <span>Sem empresa vinculada (Geral)</span>
                       </span>
@@ -8179,13 +8179,13 @@ function renderObsidianTab(companies) {
                 </div>
 
                 <!-- Temas Vinculados -->
-                <div class="pt-5 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2 flex-wrap">
-                  <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">Temas vinculados:</span>
+                <div class="pt-5 border-t border-[#E6ECF2] dark:border-slate-700/70 flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-semibold text-[#64748B] dark:text-slate-400">Temas vinculados:</span>
                   ${(activeNote.tags || []).length > 0 ? (activeNote.tags || []).map(t => `
                     <button
                       type="button"
                       onclick="state.obsidianState.selectedTagFilter = '${escapeHtml(t.toLowerCase().trim())}'; render();"
-                      class="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200 bg-[#F8F9FA] dark:bg-slate-800 hover:bg-purple-50 dark:hover:bg-purple-500/15 hover:text-purple-700 dark:hover:text-purple-300 px-2.5 py-0.5 rounded-full border border-[#E5E7EB] dark:border-slate-700 transition cursor-pointer"
+                      class="text-xs font-mono font-bold text-[#0F2537] dark:text-[#F8C434] bg-[#FFF6DC] dark:bg-[#F4B41A]/15 hover:bg-[#0C4B6E] hover:text-white px-2.5 py-0.5 rounded-full border border-[#F4B41A]/60 dark:border-[#F4B41A]/35 transition cursor-pointer"
                       title="Filtrar notas com #${escapeHtml(t)}"
                     >
                       #${escapeHtml(t)}
@@ -8196,9 +8196,9 @@ function renderObsidianTab(companies) {
                 </div>
 
                 <!-- Conexões Cruzadas por Tema -->
-                <section class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80 space-y-3">
+                <section class="mt-6 pt-6 border-t border-[#E6ECF2] dark:border-slate-700/70 space-y-3">
                   <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                    <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-[#0C4B6E] dark:text-[#F4B41A] flex items-center gap-1.5">
                       <span>💡</span>
                       <span>CONEXÕES CRUZADAS POR TEMA (${conexoesCruzadas.length})</span>
                     </h3>
@@ -8209,19 +8209,19 @@ function renderObsidianTab(companies) {
                       ${conexoesCruzadas.map(c => `
                         <div
                           onclick="selecionarNotaObsidian('${c.notaId}')"
-                          class="p-3 rounded-xl border border-[#E5E7EB] dark:border-slate-800 bg-[#F8F9FA] dark:bg-slate-800/40 hover:border-purple-400 dark:hover:border-purple-500/50 hover:bg-purple-50/40 dark:hover:bg-purple-500/10 transition cursor-pointer flex items-center justify-between gap-2"
+                          class="p-3 rounded-xl border border-[#E6ECF2] dark:border-slate-700/80 bg-[#F4F7FA] dark:bg-[#0A1C2B] hover:border-[#F4B41A] hover:bg-[#FFF6DC]/55 dark:hover:bg-[#0C4B6E]/35 transition cursor-pointer flex items-center justify-between gap-2"
                         >
                           <div class="min-w-0">
-                            <div class="text-xs font-bold text-[#1F2937] dark:text-slate-100 truncate">
+                            <div class="text-xs font-bold text-[#0F2537] dark:text-white truncate">
                               ${escapeHtml(c.titulo)}
                             </div>
                             <div class="text-[10.5px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5 truncate">
                               <span class="truncate">${escapeHtml(c.empresaNome || 'Geral')}</span>
                               <span>&bull;</span>
-                              <span class="font-mono text-purple-600 dark:text-purple-400 font-semibold shrink-0">#${escapeHtml(c.tag)}</span>
+                              <span class="font-mono text-[#0C4B6E] dark:text-[#F4B41A] font-bold shrink-0">#${escapeHtml(c.tag)}</span>
                             </div>
                           </div>
-                          <span class="text-xs font-bold text-purple-600 dark:text-purple-400 shrink-0">→</span>
+                          <span class="text-xs font-bold text-[#0C4B6E] dark:text-[#F4B41A] shrink-0">→</span>
                         </div>
                       `).join('')}
                     </div>
@@ -8235,14 +8235,14 @@ function renderObsidianTab(companies) {
 
             </article>
           ` : `
-            <div class="p-14 text-center bg-white dark:bg-[#141D2F] border border-dashed border-[#E5E7EB] dark:border-slate-800 rounded-2xl space-y-3">
+            <div class="p-14 text-center bg-white dark:bg-[#0F2436] border border-dashed border-[#E6ECF2] dark:border-slate-700 rounded-2xl space-y-3">
               <div class="text-3xl">🧠</div>
-              <h3 class="text-sm font-bold text-[#1F2937] dark:text-white">Nenhuma anotação selecionada</h3>
+              <h3 class="text-sm font-bold text-[#0F2537] dark:text-white">Nenhuma anotação selecionada</h3>
               <p class="text-xs text-slate-400 max-w-sm mx-auto">Selecione uma nota na coluna à esquerda ou crie uma nova para começar a organizar sua base de conhecimento.</p>
               <button
                 type="button"
                 onclick="criarNovaNotaObsidian()"
-                class="mt-2 px-4 py-2 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-500 text-white transition cursor-pointer"
+                class="btn-amber-gold mt-2 px-4 py-2 text-xs cursor-pointer"
               >
                 + Nova Nota
               </button>
@@ -8253,26 +8253,32 @@ function renderObsidianTab(companies) {
       </div>
 
       <!-- MODAL CENTRALIZADO COM FUNDO BORRADO PARA EDIÇÃO / CRIAÇÃO DE NOTA OBSIDIAN -->
-      ${oState.isEditing && activeNote ? `
+      ${oState.isEditing && activeNote ? (() => {
+        const selectedTagsLower = (activeNote.tags || []).map(t => t.toLowerCase().trim());
+        const availableTags = todasTags.filter(t => !selectedTagsLower.includes(t));
+        const hasLinkedCompany = Boolean(activeNote.empresaId);
+        const companyDisplayVal = hasLinkedCompany ? (activeNote.empresaNome || '') : '';
+
+        return `
         <div
-          class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/65 backdrop-blur-md animate-fadeIn"
+          class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#071521]/70 backdrop-blur-md animate-fadeIn"
           onclick="state.obsidianState.isEditing = false; render();"
         >
           <div
-            class="w-full max-w-3xl max-h-[90vh] rounded-3xl bg-white dark:bg-[#151D2A] border border-purple-500/30 shadow-2xl flex flex-col overflow-hidden"
+            class="w-full max-w-3xl max-h-[90vh] rounded-3xl bg-white dark:bg-[#0F2436] border border-[#0C4B6E]/25 dark:border-[#F4B41A]/30 shadow-2xl flex flex-col overflow-hidden"
             onclick="event.stopPropagation()"
           >
-            <!-- Cabeçalho Fixo do Modal Obsidian -->
-            <div class="px-6 py-4 border-b border-gray-100 dark:border-gray-800 bg-gradient-to-r from-purple-500/10 via-white to-white dark:from-purple-950/40 dark:via-[#151D2A] dark:to-[#151D2A] flex items-center justify-between gap-3 shrink-0">
+            <!-- Cabeçalho Fixo do Modal Obsidian (Azul Petróleo Profundo + Dourado) -->
+            <div class="px-6 py-4 border-b border-[#0E5075]/40 bg-gradient-to-r from-[#072A40] to-[#0E5075] flex items-center justify-between gap-3 shrink-0">
               <div class="flex items-center gap-3 min-w-0">
-                <span class="w-9 h-9 rounded-2xl bg-purple-600/15 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base shrink-0">
+                <span class="w-9 h-9 rounded-2xl bg-[#F4B41A]/20 text-[#F8C434] border border-[#F4B41A]/40 flex items-center justify-center text-base shrink-0">
                   🧠
                 </span>
                 <div class="min-w-0">
-                  <h3 class="text-sm sm:text-base font-black text-gray-900 dark:text-white truncate">
+                  <h3 class="text-sm sm:text-base font-black text-white truncate">
                     Editar Anotação & Conexões
                   </h3>
-                  <div class="flex items-center gap-2 text-[11px] text-gray-400 font-mono">
+                  <div class="flex items-center gap-2 text-[11px] text-white/70 font-mono">
                     <span>ID: ${activeNote.id}</span>
                     <span>&bull;</span>
                     <span>Atualizado em ${activeNote.dataAtualizacao || ''}</span>
@@ -8283,7 +8289,7 @@ function renderObsidianTab(companies) {
               <button
                 type="button"
                 onclick="state.obsidianState.isEditing = false; render();"
-                class="w-8 h-8 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-500 dark:text-gray-300 flex items-center justify-center text-sm font-bold transition cursor-pointer shrink-0"
+                class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-sm font-bold transition cursor-pointer shrink-0"
                 title="Fechar (ESC)"
               >
                 ✕
@@ -8294,29 +8300,29 @@ function renderObsidianTab(companies) {
             <div class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
               <!-- Título da Nota -->
               <div>
-                <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
+                <label class="block text-[10.5px] font-black text-[#64748B] dark:text-slate-400 uppercase tracking-wider mb-1.5">
                   Título da Nota
                 </label>
                 <input
                   type="text"
                   id="obsidian-edit-title"
                   value="${escapeHtml((activeNote.titulo === 'Nova Anotação Contábil' ? '' : activeNote.titulo) || '')}"
-                  placeholder="Nova Anotação Contábil — Ex: Simulação Tributária, Particularidades..."
-                  class="w-full px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
+                  placeholder="Ex: Simulação Tributária, Notas de VA e VT, Particularidades..."
+                  class="w-full px-4 py-2.5 rounded-xl bg-[#F4F7FA] dark:bg-[#0A1C2B] border border-[#E6ECF2] dark:border-slate-700 text-[#0F2537] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-sm font-extrabold focus:outline-none focus:border-[#0C4B6E] focus:bg-white dark:focus:bg-[#0A1C2B] transition"
                 />
               </div>
 
               <!-- 1. Vincular Empresa e 2. Temas & Assuntos -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                 
-                <!-- 1. VINCULAR EMPRESA -->
+                <!-- 1. VINCULAR EMPRESA (CAMPO LIMPO COM PLACEHOLDER ILUSTRATIVO) -->
                 <div class="space-y-1.5 min-w-0">
                   <div class="flex items-center justify-between gap-2">
-                    <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    <label class="block text-[10.5px] font-black text-[#64748B] dark:text-slate-400 uppercase tracking-wider">
                       1. Vincular Empresa
                     </label>
-                    <span class="text-[10px] text-purple-500 font-bold truncate">
-                      ${activeNote.empresaId ? 'Empresa vinculada' : 'Sem empresa (Geral)'}
+                    <span class="text-[10px] font-bold truncate ${hasLinkedCompany ? 'text-[#0C4B6E] dark:text-[#F4B41A]' : 'text-slate-400'}">
+                      ${hasLinkedCompany ? '✓ Vinculada' : 'Opcional (Geral)'}
                     </span>
                   </div>
                   
@@ -8324,49 +8330,61 @@ function renderObsidianTab(companies) {
                     <input
                       type="text"
                       id="obsidian-company-input-search"
-                      value="${escapeHtml(activeNote.empresaNome || 'Sem empresa vinculada (Geral)')}"
-                      placeholder="Filtrar empresa por código, nome ou CNPJ..."
+                      value="${escapeHtml(companyDisplayVal)}"
+                      placeholder="Sem empresa (Geral) — digite para buscar..."
                       onfocus="window.openObsidianCompanyList()"
                       oninput="window.filterObsidianCompanyList(this.value)"
-                      class="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
+                      class="w-full pl-3.5 ${hasLinkedCompany ? 'pr-9' : 'pr-8'} py-2.5 rounded-xl bg-[#F4F7FA] dark:bg-[#0A1C2B] border border-[#E6ECF2] dark:border-slate-700 text-[#0F2537] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 placeholder:font-normal text-xs font-bold focus:outline-none focus:border-[#0C4B6E] focus:bg-white dark:focus:bg-[#0A1C2B] transition"
                     />
+                    ${hasLinkedCompany ? `
+                      <button
+                        type="button"
+                        onclick="window.clearObsidianCompanySelection(event)"
+                        class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-rose-500 transition cursor-pointer font-bold text-xs"
+                        title="Remover empresa vinculada"
+                      >✕</button>
+                    ` : `
+                      <span class="pointer-events-none absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                      </span>
+                    `}
                     <input type="hidden" id="obsidian-edit-empresa" value="${activeNote.empresaId || ''}" />
                     
                     <div
                       id="obsidian-company-dropdown-list"
-                      class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-60 overflow-y-auto rounded-xl bg-white dark:bg-[#151D2A] border border-gray-200 dark:border-gray-700 shadow-2xl z-50 p-1 divide-y divide-gray-100 dark:divide-gray-800"
+                      class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-56 overflow-y-auto rounded-xl bg-white dark:bg-[#0F2436] border border-[#E6ECF2] dark:border-slate-700 shadow-2xl z-50 p-1 divide-y divide-[#E6ECF2]/70 dark:divide-slate-800"
                     >
                       <div
-                        onclick="window.selectObsidianCompany('', 'Sem empresa vinculada (Geral)')"
-                        class="p-2 rounded-lg text-xs font-semibold hover:bg-purple-50 dark:hover:bg-purple-950/40 text-gray-700 dark:text-gray-300 cursor-pointer flex items-center justify-between"
+                        onclick="window.selectObsidianCompany('', '')"
+                        class="p-2 rounded-lg text-xs font-semibold hover:bg-[#FFF6DC] dark:hover:bg-[#0C4B6E]/35 text-slate-600 dark:text-slate-300 cursor-pointer flex items-center justify-between"
                       >
                         <span>Sem empresa vinculada (Geral)</span>
-                        ${!activeNote.empresaId ? '<span class="text-purple-500 font-bold">✓</span>' : ''}
+                        ${!hasLinkedCompany ? '<span class="text-[#0C4B6E] dark:text-[#F4B41A] font-bold">✓</span>' : ''}
                       </div>
                       ${companies.map(c => `
                         <div
                           onclick="window.selectObsidianCompany('${c.id}', '${escapeHtml(c.nome).replace(/'/g, "\\'")}')"
-                          class="p-2 rounded-lg text-xs hover:bg-purple-50 dark:hover:bg-purple-950/40 text-gray-800 dark:text-gray-200 cursor-pointer flex items-center justify-between transition"
+                          class="p-2 rounded-lg text-xs hover:bg-[#FFF6DC] dark:hover:bg-[#0C4B6E]/35 text-[#0F2537] dark:text-slate-200 cursor-pointer flex items-center justify-between transition"
                         >
                           <div class="min-w-0 pr-2">
-                            <div class="font-bold truncate">${c.codigo ? `<span class="text-amber-500 font-mono">${c.codigo}</span> - ` : ''}${escapeHtml(c.nome)}</div>
-                            <div class="text-[10px] text-gray-400 truncate">${c.cnpj || ''} &bull; ${c.regime || ''}</div>
+                            <div class="font-bold truncate">${c.codigo ? `<span class="text-[#B45309] dark:text-[#F4B41A] font-mono">${c.codigo}</span> - ` : ''}${escapeHtml(c.nome)}</div>
+                            <div class="text-[10px] text-slate-400 truncate">${c.cnpj || ''} &bull; ${c.regime || ''}</div>
                           </div>
-                          ${Number(activeNote.empresaId) === Number(c.id) ? '<span class="text-purple-500 font-bold">✓</span>' : ''}
+                          ${Number(activeNote.empresaId) === Number(c.id) ? '<span class="text-[#0C4B6E] dark:text-[#F4B41A] font-bold">✓</span>' : ''}
                         </div>
                       `).join('')}
                     </div>
                   </div>
                 </div>
 
-                <!-- 2. TEMAS & ASSUNTOS (SELEÇÃO EM MODO LISTA VERTICAL) -->
+                <!-- 2. TEMAS & ASSUNTOS (CAMPO LIMPO + LISTA APENAS DOS DISPONÍVEIS, FECHA AO CLICAR) -->
                 <div class="space-y-1.5 min-w-0">
                   <div class="flex items-center justify-between gap-2">
-                    <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                    <label class="block text-[10.5px] font-black text-[#64748B] dark:text-slate-400 uppercase tracking-wider">
                       2. Temas & Assuntos
                     </label>
-                    <span class="text-[10px] text-purple-400 font-mono shrink-0">
-                      ${(activeNote.tags || []).length} selecionado(s)
+                    <span class="text-[10px] text-[#0C4B6E] dark:text-[#F4B41A] font-mono font-bold shrink-0">
+                      ${(activeNote.tags || []).length} vinculado(s)
                     </span>
                   </div>
 
@@ -8376,73 +8394,65 @@ function renderObsidianTab(companies) {
                         <input
                           type="text"
                           id="obsidian-edit-tags"
-                          value="${escapeHtml((activeNote.tags || []).join(', '))}"
-                          placeholder="Buscar ou digitar novo tema..."
+                          value=""
+                          autocomplete="off"
+                          placeholder="${availableTags.length > 0 ? 'Escolher tema ou digitar novo...' : 'Digite um novo tema e pressione Enter...'}"
                           onfocus="window.openObsidianTagSuggestions()"
                           oninput="window.filterObsidianTagSuggestions(this.value)"
-                          class="w-full pl-3.5 pr-8 py-2.5 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200/90 dark:border-gray-800 text-gray-900 dark:text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 transition"
+                          onkeydown="if(event.key === 'Enter') { event.preventDefault(); window.adicionarTemaDigitadoAoBanco(); }"
+                          class="w-full pl-3.5 pr-8 py-2.5 rounded-xl bg-[#F4F7FA] dark:bg-[#0A1C2B] border border-[#E6ECF2] dark:border-slate-700 text-[#0F2537] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs font-mono focus:outline-none focus:border-[#0C4B6E] focus:bg-white dark:focus:bg-[#0A1C2B] transition"
                         />
-                        <button
-                          type="button"
-                          onclick="window.toggleObsidianTagSuggestions(event)"
-                          class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-purple-500 transition cursor-pointer"
-                          title="Abrir lista de temas"
-                        >
-                          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                        </button>
+                        ${availableTags.length > 0 ? `
+                          <button
+                            type="button"
+                            onclick="window.toggleObsidianTagSuggestions(event)"
+                            class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-400 hover:text-[#0C4B6E] dark:hover:text-[#F4B41A] transition cursor-pointer"
+                            title="Ver temas disponíveis"
+                          >
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                          </button>
+                        ` : ''}
                       </div>
                       <button
                         type="button"
                         onclick="window.adicionarTemaDigitadoAoBanco()"
-                        class="px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black transition shrink-0 cursor-pointer shadow-xs flex items-center gap-1 whitespace-nowrap"
-                        title="Salvar novo tema para reutilizar sempre"
+                        class="btn-amber-gold px-3.5 py-2.5 text-xs shrink-0 cursor-pointer flex items-center gap-1 whitespace-nowrap"
+                        title="Adicionar o tema digitado à nota"
                       >
                         <span>+</span>
-                        <span>Salvar Tema</span>
+                        <span>Adicionar</span>
                       </button>
                     </div>
 
-                    <!-- Dropdown de Temas em Modo Lista Vertical -->
+                    <!-- Dropdown de Temas Disponíveis (Apenas os ainda NÃO vinculados, fecha ao selecionar) -->
                     <div
                       id="obsidian-tag-suggestions-dropdown"
-                      class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-60 overflow-y-auto rounded-xl bg-white dark:bg-[#141D2F] border border-slate-200 dark:border-slate-700 shadow-2xl z-50 overflow-hidden"
+                      class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-52 overflow-y-auto rounded-xl bg-white dark:bg-[#0F2436] border border-[#E6ECF2] dark:border-slate-700 shadow-2xl z-50"
                     >
-                      <div class="px-3 py-2 bg-slate-50/90 dark:bg-[#0F172A]/90 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        <span>🏷️ Selecione os temas da nota</span>
-                        <span class="font-mono">${todasTags.length} disponível(is)</span>
+                      <div class="px-3 py-2 bg-[#F4F7FA] dark:bg-[#0A1C2B] border-b border-[#E6ECF2] dark:border-slate-800 flex items-center justify-between text-[10px] font-bold text-[#64748B] uppercase tracking-wider">
+                        <span>🏷️ Temas disponíveis</span>
+                        <span class="font-mono">${availableTags.length}</span>
                       </div>
-                      <div id="obsidian-tag-suggestions-items" class="p-1.5 divide-y divide-slate-100 dark:divide-slate-800/70">
-                        ${todasTags.length > 0 ? todasTags.map(tag => {
-                          const jaTem = (activeNote.tags || []).map(t => t.toLowerCase().trim()).includes(tag);
+                      <div id="obsidian-tag-suggestions-items" class="p-1 divide-y divide-[#E6ECF2]/60 dark:divide-slate-800/70">
+                        ${availableTags.length > 0 ? availableTags.map(tag => {
                           const qtdTag = tagCounts[tag] || 0;
                           return `
                             <button
                               type="button"
                               data-tag-name="${escapeHtml(tag)}"
-                              onclick="window.toggleTagNaNota('${escapeHtml(tag)}', true)"
-                              class="w-full px-3 py-2 rounded-lg text-left transition flex items-center justify-between gap-2 cursor-pointer ${
-                                jaTem
-                                  ? 'bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-200'
-                                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5'
-                              }"
+                              onclick="window.toggleTagNaNota('${escapeHtml(tag)}', false)"
+                              class="w-full px-3 py-2 rounded-lg text-left transition flex items-center justify-between gap-2 cursor-pointer text-[#0F2537] dark:text-slate-200 hover:bg-[#FFF6DC] dark:hover:bg-[#0C4B6E]/40"
                             >
-                              <div class="flex items-center gap-2.5 min-w-0">
-                                <span class="w-4 h-4 rounded-md border flex items-center justify-center text-[10px] font-black shrink-0 ${
-                                  jaTem
-                                    ? 'bg-purple-600 border-purple-600 text-white'
-                                    : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-[#0F172A] text-transparent'
-                                }">✓</span>
+                              <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-4 h-4 rounded-md bg-[#EEF4F8] dark:bg-[#0C4B6E]/40 text-[#0C4B6E] dark:text-[#F4B41A] flex items-center justify-center text-[11px] font-black shrink-0">+</span>
                                 <span class="font-mono text-xs font-bold truncate">#${escapeHtml(tag)}</span>
                               </div>
-                              <div class="flex items-center gap-2 shrink-0">
-                                <span class="text-[10px] font-mono text-slate-400">${qtdTag} nota${qtdTag === 1 ? '' : 's'}</span>
-                                ${jaTem ? '<span class="text-[10px] font-bold text-purple-600 dark:text-purple-300">Selecionado</span>' : ''}
-                              </div>
+                              <span class="text-[10px] font-mono text-slate-400 shrink-0">${qtdTag} nota${qtdTag === 1 ? '' : 's'}</span>
                             </button>
                           `;
                         }).join('') : `
                           <div class="p-3 text-center text-[11px] text-slate-400 italic">
-                            Nenhum tema criado ainda. Digite um nome acima e clique em "+ Salvar Tema".
+                            Todos os temas existentes já estão nesta nota. Digite acima para criar um novo.
                           </div>
                         `}
                       </div>
@@ -8453,66 +8463,59 @@ function renderObsidianTab(companies) {
               </div>
 
               <!-- Chips dos Temas Vinculados à Nota (Compacto + Remoção em 1 Clique) -->
-              <div class="flex items-center justify-between gap-2 flex-wrap px-3.5 py-2.5 rounded-xl bg-slate-50/80 dark:bg-[#0F172A]/60 border border-slate-200/80 dark:border-slate-800">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mr-1">Temas vinculados:</span>
-                  ${(activeNote.tags || []).length > 0 ? (activeNote.tags || []).map(tag => `
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-purple-600 text-white shadow-2xs">
-                      <span>#${escapeHtml(tag)}</span>
-                      <button
-                        type="button"
-                        onclick="window.toggleTagNaNota('${escapeHtml(tag)}', false)"
-                        class="hover:text-rose-200 font-black leading-none cursor-pointer"
-                        title="Remover tema"
-                      >×</button>
-                    </span>
-                  `).join('') : `
-                    <span class="text-[11px] text-slate-400 italic">Nenhum tema selecionado — clique no campo "Temas & Assuntos" acima para escolher na lista.</span>
-                  `}
-                </div>
-                <button
-                  type="button"
-                  onclick="window.toggleObsidianTagSuggestions(event)"
-                  class="text-[11px] font-bold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer shrink-0"
-                >
-                  Escolher da lista ▾
-                </button>
+              <div class="flex items-center gap-1.5 flex-wrap px-3.5 py-2.5 rounded-xl bg-[#F4F7FA] dark:bg-[#0A1C2B]/80 border border-[#E6ECF2] dark:border-slate-700/80">
+                <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#64748B] mr-1">Temas vinculados:</span>
+                ${(activeNote.tags || []).length > 0 ? (activeNote.tags || []).map(tag => `
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#FFF6DC] dark:bg-[#F4B41A]/20 text-[#0F2537] dark:text-[#F8C434] border border-[#F4B41A]/70 shadow-2xs">
+                    <span>#${escapeHtml(tag)}</span>
+                    <button
+                      type="button"
+                      onclick="window.toggleTagNaNota('${escapeHtml(tag)}', false)"
+                      class="text-[#0C4B6E] dark:text-[#F8C434] hover:text-rose-600 font-black leading-none cursor-pointer"
+                      title="Remover tema"
+                    >×</button>
+                  </span>
+                `).join('') : `
+                  <span class="text-[11px] text-slate-400 italic">Nenhum tema vinculado ainda.</span>
+                `}
               </div>
 
               <!-- Conteúdo da Nota -->
               <div>
-                <label class="block text-[10.5px] font-black text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
+                <label class="block text-[10.5px] font-black text-[#64748B] dark:text-slate-400 uppercase tracking-wider mb-1.5">
                   Conteúdo da Nota (Markdown)
                 </label>
                 <textarea
                   id="obsidian-edit-content"
                   rows="10"
-                  placeholder="Digite aqui os detalhes, pareceres, simulações ou decisões..."
-                  class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-[#11121C] border border-gray-200 dark:border-gray-800 text-gray-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-purple-500/40 leading-relaxed resize-y"
+                  placeholder="Digite aqui os detalhes, pareceres, simulações, links ou decisões..."
+                  class="w-full px-4 py-3 rounded-xl bg-[#F4F7FA] dark:bg-[#0A1C2B] border border-[#E6ECF2] dark:border-slate-700 text-[#0F2537] dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 text-xs font-mono focus:outline-none focus:border-[#0C4B6E] focus:bg-white dark:focus:bg-[#0A1C2B] leading-relaxed resize-y"
                 >${escapeHtml((activeNote.conteudo === 'Digite aqui os detalhes, pareceres, simulações ou decisões...' ? '' : activeNote.conteudo) || '')}</textarea>
               </div>
             </div>
 
             <!-- Rodapé Fixo do Modal Obsidian -->
-            <div class="px-6 py-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50/70 dark:bg-[#121620] flex items-center justify-end gap-3 shrink-0">
+            <div class="px-6 py-4 border-t border-[#E6ECF2] dark:border-slate-700/80 bg-[#F4F7FA]/80 dark:bg-[#0A1C2B] flex items-center justify-end gap-3 shrink-0">
               <button
                 type="button"
                 onclick="state.obsidianState.isEditing = false; render();"
-                class="px-5 py-2.5 rounded-xl text-xs font-bold text-gray-500 dark:text-gray-400 hover:bg-gray-200/70 dark:hover:bg-white/10 transition cursor-pointer"
+                class="px-5 py-2.5 rounded-xl text-xs font-bold text-[#64748B] dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-white/10 transition cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="button"
                 onclick="salvarNotaEditadaObsidian('${activeNote.id}')"
-                class="px-6 py-2.5 rounded-xl text-xs font-black bg-purple-600 hover:bg-purple-500 text-white transition shadow-md shadow-purple-600/25 cursor-pointer"
+                class="btn-petrol-exec px-5 py-2.5 text-xs flex items-center gap-2.5 cursor-pointer"
               >
-                Salvar Nota & Conexões
+                <span>Salvar Nota & Conexões</span>
+                <span class="btn-petrol-exec-badge text-[11px] font-black">✓</span>
               </button>
             </div>
           </div>
         </div>
-      ` : ''}
+        `;
+      })() : ''}
 
     </div>
   `;
@@ -8526,33 +8529,45 @@ window.openObsidianCompanyList = () => {
 
 window.filterObsidianCompanyList = (query) => {
   const d = document.getElementById('obsidian-company-dropdown-list');
+  const hiddenInput = document.getElementById('obsidian-edit-empresa');
+  const qRaw = String(query || '').trim();
+  if (!qRaw && hiddenInput) {
+    hiddenInput.value = '';
+  }
   if (!d) return;
   d.classList.remove('hidden');
-  const q = (query || '').toLowerCase().trim();
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const q = norm(qRaw);
   const items = d.querySelectorAll('div[onclick]');
   items.forEach(el => {
-    const text = el.textContent.toLowerCase();
+    const text = norm(el.textContent);
     if (!q || text.includes(q)) el.classList.remove('hidden');
     else el.classList.add('hidden');
   });
 };
 
 window.selectObsidianCompany = (compId, compNome) => {
-  const inputSearch = document.getElementById('obsidian-company-input-search');
-  const hiddenInput = document.getElementById('obsidian-edit-empresa');
+  const note = syncObsidianDraftFieldsToActiveNote();
   const d = document.getElementById('obsidian-company-dropdown-list');
-  if (inputSearch) inputSearch.value = compNome;
-  if (hiddenInput) hiddenInput.value = compId;
   if (d) d.classList.add('hidden');
 
-  // Atualiza a nota ativa
-  if (state.obsidianState && state.obsidianState.notes) {
-    const note = state.obsidianState.notes.find(n => n.id === state.obsidianState.selectedNoteId);
-    if (note) {
-      note.empresaId = compId ? Number(compId) : null;
-      note.empresaNome = compNome;
-    }
+  if (note) {
+    note.empresaId = compId ? Number(compId) : null;
+    note.empresaNome = compId ? compNome : 'Sem empresa vinculada (Geral)';
+    render();
   }
+};
+
+window.clearObsidianCompanySelection = (e) => {
+  if (e) e.stopPropagation();
+  window.selectObsidianCompany('', '');
+  setTimeout(() => {
+    const inp = document.getElementById('obsidian-company-input-search');
+    if (inp) {
+      inp.focus();
+      window.openObsidianCompanyList();
+    }
+  }, 20);
 };
 
 window.openObsidianTagSuggestions = () => {
@@ -8572,13 +8587,12 @@ window.filterObsidianTagSuggestions = (val) => {
   d.classList.remove('hidden');
   const itemsWrap = document.getElementById('obsidian-tag-suggestions-items');
   if (!itemsWrap) return;
-  // Filtra pelo último termo digitado após a vírgula
-  const parts = String(val || '').split(',');
-  const lastTerm = (parts[parts.length - 1] || '').replace(/^#+/, '').toLowerCase().trim();
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const term = norm(String(val || '').replace(/^#+/, ''));
   const rows = itemsWrap.querySelectorAll('button[data-tag-name]');
   rows.forEach(btn => {
-    const tagName = (btn.getAttribute('data-tag-name') || '').toLowerCase();
-    if (!lastTerm || tagName.includes(lastTerm)) {
+    const tagName = norm(btn.getAttribute('data-tag-name') || '');
+    if (!term || tagName.includes(term)) {
       btn.classList.remove('hidden');
     } else {
       btn.classList.add('hidden');
@@ -8613,44 +8627,50 @@ function syncObsidianDraftFieldsToActiveNote() {
 }
 
 window.toggleTagNaNota = (tag, keepDropdownOpen = false) => {
-  const tagsEl = document.getElementById('obsidian-edit-tags');
-  if (!tagsEl) return;
-  let currentTags = tagsEl.value.split(',').map(t => t.replace('#', '').trim().toLowerCase()).filter(Boolean);
-  const targetTag = tag.toLowerCase().trim();
+  const note = syncObsidianDraftFieldsToActiveNote();
+  if (!note) return;
+
+  const targetTag = String(tag || '').replace(/^#+/, '').trim().toLowerCase();
+  if (!targetTag) return;
+
+  let currentTags = (note.tags || []).map(t => String(t).replace(/^#+/, '').trim().toLowerCase()).filter(Boolean);
   if (currentTags.includes(targetTag)) {
     currentTags = currentTags.filter(t => t !== targetTag);
   } else {
     currentTags.push(targetTag);
   }
-  tagsEl.value = currentTags.join(', ');
+  note.tags = Array.from(new Set(currentTags));
 
-  const note = syncObsidianDraftFieldsToActiveNote();
-  if (note) {
-    note.tags = currentTags;
-    render();
-    if (keepDropdownOpen) {
-      setTimeout(() => {
-        const d = document.getElementById('obsidian-tag-suggestions-dropdown');
-        if (d) d.classList.remove('hidden');
-      }, 0);
-    }
+  render();
+  if (keepDropdownOpen) {
+    setTimeout(() => {
+      const d = document.getElementById('obsidian-tag-suggestions-dropdown');
+      if (d) d.classList.remove('hidden');
+    }, 0);
   }
 };
 
 window.adicionarTemaDigitadoAoBanco = () => {
   const tagsEl = document.getElementById('obsidian-edit-tags');
-  if (!tagsEl || !tagsEl.value.trim()) return;
-  const newTags = tagsEl.value.split(',').map(t => t.replace('#', '').trim().toLowerCase()).filter(Boolean);
+  if (!tagsEl || !tagsEl.value.trim()) {
+    window.openObsidianTagSuggestions();
+    return;
+  }
+  const newTags = tagsEl.value.split(',').map(t => t.replace(/^#+/, '').trim().toLowerCase()).filter(Boolean);
+  if (newTags.length === 0) return;
+
   if (!state.obsidianState.savedTags) state.obsidianState.savedTags = [];
   newTags.forEach(t => {
     if (!state.obsidianState.savedTags.includes(t)) {
       state.obsidianState.savedTags.push(t);
     }
   });
+
   const note = syncObsidianDraftFieldsToActiveNote();
   if (note) {
-    note.tags = Array.from(new Set([...(note.tags || []), ...newTags]));
+    note.tags = Array.from(new Set([...(note.tags || []).map(x => String(x).trim().toLowerCase()), ...newTags]));
   }
+  tagsEl.value = '';
   salvarObsidianStorage();
   render();
 };
@@ -8691,7 +8711,6 @@ window.salvarNotaEditadaObsidian = (id) => {
 
   const titleEl = document.getElementById('obsidian-edit-title');
   const empEl = document.getElementById('obsidian-edit-empresa');
-  const compSearchEl = document.getElementById('obsidian-company-input-search');
   const tagsEl = document.getElementById('obsidian-edit-tags');
   const contentEl = document.getElementById('obsidian-edit-content');
 
@@ -8700,19 +8719,26 @@ window.salvarNotaEditadaObsidian = (id) => {
     const val = empEl.value ? Number(empEl.value) : null;
     note.empresaId = val;
     const cObj = val ? state.companies.find(c => Number(c.id) === val) : null;
-    note.empresaNome = cObj ? cObj.nome : (compSearchEl ? compSearchEl.value : 'Sem empresa vinculada (Geral)');
+    note.empresaNome = cObj ? cObj.nome : 'Sem empresa vinculada (Geral)';
   }
-  if (tagsEl) {
-    const parsedTags = tagsEl.value.split(',').map(t => t.replace('#', '').trim().toLowerCase()).filter(Boolean);
-    note.tags = parsedTags;
-    // Salva na lista global de temas para que nunca suma e fique disponível para as próximas
-    if (!state.obsidianState.savedTags) state.obsidianState.savedTags = [];
-    parsedTags.forEach(t => {
-      if (!state.obsidianState.savedTags.includes(t)) {
-        state.obsidianState.savedTags.push(t);
-      }
-    });
-  }
+
+  // Mantém os temas já vinculados e incorpora qualquer tema ainda digitado no campo
+  const pendingTags = (tagsEl && tagsEl.value.trim())
+    ? tagsEl.value.split(',').map(t => t.replace(/^#+/, '').trim().toLowerCase()).filter(Boolean)
+    : [];
+  const mergedTags = Array.from(new Set([
+    ...(note.tags || []).map(t => String(t).replace(/^#+/, '').trim().toLowerCase()).filter(Boolean),
+    ...pendingTags
+  ]));
+  note.tags = mergedTags;
+
+  if (!state.obsidianState.savedTags) state.obsidianState.savedTags = [];
+  mergedTags.forEach(t => {
+    if (!state.obsidianState.savedTags.includes(t)) {
+      state.obsidianState.savedTags.push(t);
+    }
+  });
+
   if (contentEl) note.conteudo = contentEl.value;
   note.dataAtualizacao = new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
@@ -8764,7 +8790,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
   let gravityFactor = 1.0;
   let linkDistance = 90;
 
-  // Monta nós: Temas (Roxos), Empresas (Ciano), Notas (Brancos)
+  // Monta nós: Temas (Dourados), Empresas (Azul Petróleo Claro), Notas (Brancos)
   const nodes = [];
   const links = [];
 
@@ -8781,7 +8807,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
       y: Math.sin(angle) * r,
       vx: 0,
       vy: 0,
-      color: '#A855F7',
+      color: '#F4B41A',
       radius: 11,
       connections: 0
     });
@@ -8803,7 +8829,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
       y: Math.sin(angle) * r,
       vx: 0,
       vy: 0,
-      color: '#38BDF8',
+      color: '#38A3C7',
       radius: 9,
       connections: 0
     });
@@ -8833,7 +8859,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     if (note.empresaId) {
       const empNode = nodes.find(n => n.id === 'emp-' + note.empresaId);
       if (empNode) {
-        links.push({ source: nNode, target: empNode, color: 'rgba(56, 189, 248, 0.45)' });
+        links.push({ source: nNode, target: empNode, color: 'rgba(56, 163, 199, 0.5)' });
         empNode.connections++;
         nNode.connections++;
       }
@@ -8843,7 +8869,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
     (note.tags || []).forEach(t => {
       const tagNode = nodes.find(n => n.id === 'tag-' + t.toLowerCase().trim());
       if (tagNode) {
-        links.push({ source: nNode, target: tagNode, color: 'rgba(168, 85, 247, 0.55)' });
+        links.push({ source: nNode, target: tagNode, color: 'rgba(244, 180, 26, 0.55)' });
         tagNode.connections++;
         nNode.connections++;
       }
@@ -8961,7 +8987,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
       ctx.beginPath();
       ctx.moveTo(l.source.x, l.source.y);
       ctx.lineTo(l.target.x, l.target.y);
-      ctx.strokeStyle = isHighlighted ? 'rgba(216, 180, 254, 0.9)' : l.color;
+      ctx.strokeStyle = isHighlighted ? 'rgba(248, 196, 52, 0.95)' : l.color;
       ctx.lineWidth = isHighlighted ? 2.2 : 1.2;
       ctx.stroke();
     });
@@ -8975,7 +9001,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
       if (isHovered || matchesSearch) {
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.radius + 6, 0, 2 * Math.PI);
-        ctx.strokeStyle = '#D8B4FE';
+        ctx.strokeStyle = '#F8C434';
         ctx.lineWidth = 2.5;
         ctx.stroke();
       }
@@ -8983,7 +9009,7 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
       // Brilho suave
       ctx.beginPath();
       ctx.arc(n.x, n.y, n.radius + 3, 0, 2 * Math.PI);
-      ctx.fillStyle = n.color === '#FFFFFF' ? 'rgba(255,255,255,0.18)' : n.color === '#A855F7' ? 'rgba(168,85,247,0.25)' : 'rgba(56,189,248,0.25)';
+      ctx.fillStyle = n.color === '#FFFFFF' ? 'rgba(255,255,255,0.18)' : n.color === '#F4B41A' ? 'rgba(244,180,26,0.28)' : 'rgba(56,163,199,0.26)';
       ctx.fill();
 
       // Ponto Central Sólido
@@ -9094,15 +9120,15 @@ window.drawObsidianInteractiveGraph = (notes, companies, tags) => {
 
       if (found.type === 'tag') {
         tooltipEl.innerHTML = `
-          <div class="font-extrabold text-purple-400 text-xs">🏷️ ${escapeHtml(found.label)}</div>
-          <div class="text-gray-300 mt-1">• ${found.connections} conexão(ões) ativas na rede</div>
-          <div class="text-purple-300 text-[10px] font-bold mt-1.5">👉 Clique para filtrar notas deste tema</div>
+          <div class="font-extrabold text-[#F4B41A] text-xs">🏷️ ${escapeHtml(found.label)}</div>
+          <div class="text-slate-300 mt-1">• ${found.connections} conexão(ões) ativas na rede</div>
+          <div class="text-[#F8C434] text-[10px] font-bold mt-1.5">👉 Clique para filtrar notas deste tema</div>
         `;
       } else if (found.type === 'empresa') {
         tooltipEl.innerHTML = `
-          <div class="font-extrabold text-cyan-400 text-xs">🏢 ${escapeHtml(found.label)}</div>
-          <div class="text-gray-300 mt-1">• ${found.connections} nota(s) vinculadas</div>
-          <div class="text-cyan-300 text-[10px] font-bold mt-1.5">👉 Clique para filtrar notas desta empresa</div>
+          <div class="font-extrabold text-[#54B2D4] text-xs">🏢 ${escapeHtml(found.label)}</div>
+          <div class="text-slate-300 mt-1">• ${found.connections} nota(s) vinculadas</div>
+          <div class="text-[#54B2D4] text-[10px] font-bold mt-1.5">👉 Clique para filtrar notas desta empresa</div>
         `;
       } else {
         tooltipEl.innerHTML = `
