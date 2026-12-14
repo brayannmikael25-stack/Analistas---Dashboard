@@ -59,7 +59,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 
   <!-- Initial Database -->
-  <script src="initial_database.js"></script>
+  <!-- Carregamento sempre atualizado da base de dados (ignora cache do navegador) -->
+  <script>
+    document.write('<script src="initial_database.js?v=' + Date.now() + '"><\/script>');
+  </script>
 
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
