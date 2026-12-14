@@ -21331,17 +21331,90 @@ function renderEmpresasTab(companies) {
         </div>
 
         <div class="flex items-center gap-2 flex-wrap">
-          <button
-            onclick="exportBackupJSON()"
-            class="px-3 py-2 rounded-xl font-semibold text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-[#141D2F] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center gap-1.5 border border-slate-200/90 dark:border-slate-800 shadow-2xs cursor-pointer"
-            title="Exportar arquivo de Backup completo"
-          >
-            <span>💾</span>
-            <span class="hidden sm:inline">Exportar JSON</span>
-          </button>
+          <!-- Menu Dropdown de Exportação (PDF, Excel .xlsx, Planilha .csv e JSON) -->
+          <div id="empresas-export-menu-wrapper" class="relative">
+            <button
+              type="button"
+              onclick="window.toggleEmpresasExportMenu(event)"
+              class="px-3.5 py-2 rounded-xl font-bold text-xs text-[#0F2537] dark:text-slate-100 bg-white dark:bg-[#0F2436] hover:bg-[#FFF6DC] dark:hover:bg-[#0C4B6E]/35 hover:border-[#F4B41A] transition flex items-center gap-1.5 border border-[#E6ECF2] dark:border-slate-700 shadow-2xs cursor-pointer"
+              title="Exportar lista de empresas em PDF, Excel ou Planilha CSV"
+            >
+              <span>📤</span>
+              <span>Exportar</span>
+              <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+
+            <div
+              id="empresas-export-dropdown"
+              class="hidden absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-[#0F2436] border border-[#E6ECF2] dark:border-slate-700 shadow-2xl z-50 overflow-hidden animate-fadeIn"
+              onclick="event.stopPropagation()"
+            >
+              <div class="px-3.5 py-2.5 bg-[#F4F7FA] dark:bg-[#0A1C2B] border-b border-[#E6ECF2] dark:border-slate-800 flex items-center justify-between">
+                <span class="text-[10.5px] font-extrabold uppercase tracking-wider text-[#0C4B6E] dark:text-[#F4B41A]">Exportar Empresas</span>
+                <span class="text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400">
+                  ${(state.selectedCompaniesIds || []).length > 0
+                    ? `${state.selectedCompaniesIds.length} selecionada(s)`
+                    : hasAnyFilter
+                    ? `${fList.length} filtrada(s)`
+                    : `${fList.length} empresa(s)`}
+                </span>
+              </div>
+              <div class="p-1.5 space-y-1">
+                <button
+                  type="button"
+                  onclick="window.exportEmpresasPDF()"
+                  class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-[#0F2537] dark:text-slate-100 hover:bg-[#FFF6DC] dark:hover:bg-[#0C4B6E]/40 transition flex items-center gap-2.5 cursor-pointer"
+                >
+                  <span class="w-8 h-8 rounded-lg bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-200/70 dark:border-rose-500/30 flex items-center justify-center text-sm shrink-0">📄</span>
+                  <div class="min-w-0">
+                    <div class="font-bold leading-tight">Exportar em PDF</div>
+                    <div class="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">Relatório formatado para impressão</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="window.exportEmpresasExcel()"
+                  class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-[#0F2537] dark:text-slate-100 hover:bg-[#FFF6DC] dark:hover:bg-[#0C4B6E]/40 transition flex items-center gap-2.5 cursor-pointer"
+                >
+                  <span class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-200/70 dark:border-emerald-500/30 flex items-center justify-center text-sm shrink-0">📊</span>
+                  <div class="min-w-0">
+                    <div class="font-bold leading-tight">Exportar em Excel (.xlsx)</div>
+                    <div class="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">Planilha completa do Microsoft Excel</div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="window.exportEmpresasCSV()"
+                  class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-[#0F2537] dark:text-slate-100 hover:bg-[#FFF6DC] dark:hover:bg-[#0C4B6E]/40 transition flex items-center gap-2.5 cursor-pointer"
+                >
+                  <span class="w-8 h-8 rounded-lg bg-[#EEF4F8] dark:bg-[#0C4B6E]/35 text-[#0C4B6E] dark:text-[#54B2D4] border border-[#0C4B6E]/20 flex items-center justify-center text-sm shrink-0">📑</span>
+                  <div class="min-w-0">
+                    <div class="font-bold leading-tight">Exportar Planilha (.csv)</div>
+                    <div class="text-[10.5px] text-slate-500 dark:text-slate-400 font-normal">Compatível com Google Sheets e Excel</div>
+                  </div>
+                </button>
+
+                <div class="my-1 border-t border-[#E6ECF2] dark:border-slate-800"></div>
+
+                <button
+                  type="button"
+                  onclick="window.closeEmpresasExportMenu(); exportBackupJSON()"
+                  class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition flex items-center gap-2.5 cursor-pointer"
+                >
+                  <span class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 flex items-center justify-center text-sm shrink-0">💾</span>
+                  <div class="min-w-0">
+                    <div class="font-bold leading-tight">Backup Completo (.json)</div>
+                    <div class="text-[10.5px] text-slate-400 font-normal">Cópia de segurança do sistema</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
 
           <label
-            class="px-3 py-2 rounded-xl font-semibold text-xs text-slate-700 dark:text-slate-200 bg-white dark:bg-[#141D2F] hover:bg-slate-50 dark:hover:bg-slate-800 transition flex items-center gap-1.5 border border-slate-200/90 dark:border-slate-800 shadow-2xs cursor-pointer"
+            class="px-3 py-2 rounded-xl font-semibold text-xs text-[#0F2537] dark:text-slate-200 bg-white dark:bg-[#0F2436] hover:bg-[#F4F7FA] dark:hover:bg-white/5 transition flex items-center gap-1.5 border border-[#E6ECF2] dark:border-slate-700 shadow-2xs cursor-pointer"
             title="Importar arquivo gerado em outro computador"
           >
             <span>📥</span>
@@ -21713,12 +21786,32 @@ function renderEmpresasTab(companies) {
           <div class="flex items-center gap-1.5">
             <button
               type="button"
+              onclick="window.exportEmpresasPDF()"
+              class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
+              title="Exportar empresas selecionadas em PDF"
+            >
+              <span>📄</span>
+              <span>PDF</span>
+            </button>
+
+            <button
+              type="button"
               onclick="window.exportSelectedCompaniesExcel()"
               class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
-              title="Exportar apenas as empresas selecionadas para Excel"
+              title="Exportar empresas selecionadas para Excel (.xlsx)"
             >
               <span>📊</span>
-              <span>Exportar Excel</span>
+              <span>Excel</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="window.exportEmpresasCSV()"
+              class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center gap-1.5 cursor-pointer"
+              title="Exportar empresas selecionadas em planilha CSV"
+            >
+              <span>📑</span>
+              <span>CSV</span>
             </button>
 
             <button
@@ -21768,29 +21861,277 @@ window.toggleSelectAllCompanies = (checked) => {
   render();
 };
 
-window.exportSelectedCompaniesExcel = () => {
+window.toggleEmpresasExportMenu = (e) => {
+  if (e) e.stopPropagation();
+  const dd = document.getElementById('empresas-export-dropdown');
+  if (dd) dd.classList.toggle('hidden');
+};
+
+window.closeEmpresasExportMenu = () => {
+  const dd = document.getElementById('empresas-export-dropdown');
+  if (dd) dd.classList.add('hidden');
+};
+
+document.addEventListener('click', (e) => {
+  const wrap = document.getElementById('empresas-export-menu-wrapper');
+  const dd = document.getElementById('empresas-export-dropdown');
+  if (dd && wrap && !wrap.contains(e.target)) {
+    dd.classList.add('hidden');
+  }
+});
+
+function getEmpresasParaExportacao() {
   const selectedIds = (state.selectedCompaniesIds || []).map(id => String(id));
-  if (selectedIds.length === 0) return;
-  const rows = (state.companies || [])
-    .filter(c => selectedIds.includes(String(c.id)))
-    .map(c => ({
-      "Código": c.codigo || c.id,
-      "Grupo": c.grupo || "GERAL",
-      "Empresa": c.nome,
-      "CNPJ": c.cnpj,
-      "Classe": c.classe || "A",
-      "Regime Tributário": c.regime || "",
-      "Responsável": c.colaborador || "",
-      "Segmento": c.segmento || "",
-      "Mês Fechamento": c.fechamento || ""
-    }));
-  if (rows.length === 0) return;
+  if (selectedIds.length > 0) {
+    return {
+      list: (state.companies || []).filter(c => selectedIds.includes(String(c.id))),
+      scopeLabel: `${selectedIds.length} empresa(s) selecionada(s)`
+    };
+  }
+
+  const normTxt = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const list = (state.companies || []).filter(c => {
+    if (state.empresasOnlyMine && !isCompanyInMyPortfolio(c)) return false;
+    if (state.crudFilters?.responsavel && state.crudFilters.responsavel !== 'todos' && c.colaborador !== state.crudFilters.responsavel) return false;
+    if (state.crudFilters?.regime && state.crudFilters.regime !== 'todos' && c.regime !== state.crudFilters.regime) return false;
+    if (state.crudFilters?.classe && state.crudFilters.classe !== 'todos' && c.classe !== state.crudFilters.classe) return false;
+    if (state.crudFilters?.grupo && state.crudFilters.grupo !== 'todos' && c.grupo !== state.crudFilters.grupo) return false;
+    if (state.crudFilters?.segmento && state.crudFilters.segmento !== 'todos' && c.segmento !== state.crudFilters.segmento) return false;
+    if (state.empresasSearch && state.empresasSearch.trim()) {
+      const q = normTxt(state.empresasSearch);
+      const hay = normTxt(`${c.nome} ${c.cnpj} ${c.codigo} ${c.grupo} ${c.colaborador} ${c.segmento} ${c.regime}`);
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const filtersDesc = [];
+  if (state.empresasOnlyMine) filtersDesc.push('Minha Carteira');
+  if (state.crudFilters?.responsavel && state.crudFilters.responsavel !== 'todos') filtersDesc.push(`Colaborador: ${state.crudFilters.responsavel}`);
+  if (state.crudFilters?.regime && state.crudFilters.regime !== 'todos') filtersDesc.push(`Regime: ${state.crudFilters.regime}`);
+  if (state.crudFilters?.classe && state.crudFilters.classe !== 'todos') filtersDesc.push(`Classe ${state.crudFilters.classe}`);
+  if (state.crudFilters?.grupo && state.crudFilters.grupo !== 'todos') filtersDesc.push(`Grupo: ${state.crudFilters.grupo}`);
+  if (state.crudFilters?.segmento && state.crudFilters.segmento !== 'todos') filtersDesc.push(`Segmento: ${state.crudFilters.segmento}`);
+  if (state.empresasSearch && state.empresasSearch.trim()) filtersDesc.push(`Busca: "${state.empresasSearch.trim()}"`);
+
+  return {
+    list,
+    scopeLabel: filtersDesc.length > 0 ? filtersDesc.join(' • ') : 'Base cadastral completa'
+  };
+}
+
+function buildEmpresasExportRows(list) {
+  return (list || []).map(c => {
+    const st = getFechamentoStatus(c.fechamento);
+    let fechFmt = '—';
+    if (c.fechamento && /^\d{4}-\d{2}$/.test(c.fechamento)) {
+      const [y, m] = c.fechamento.split('-');
+      fechFmt = `${m}/${y}`;
+    } else if (c.fechamento) {
+      fechFmt = String(c.fechamento);
+    }
+    return {
+      "Código": c.codigo || c.id || '',
+      "Empresa": c.nome || '',
+      "CNPJ": c.cnpj || '',
+      "Grupo": c.grupo || 'GERAL',
+      "Classe": c.classe ? `Classe ${c.classe}` : 'Classe A',
+      "Regime Tributário": c.regime || '',
+      "Responsável": c.colaborador || '',
+      "Segmento": c.segmento || '',
+      "Últ. Fechamento": fechFmt,
+      "Situação Fechamento": st ? st.label : ''
+    };
+  });
+}
+
+window.exportEmpresasExcel = () => {
+  window.closeEmpresasExportMenu();
+  const { list } = getEmpresasParaExportacao();
+  if (!list || list.length === 0) {
+    window.showToast('Nenhuma empresa encontrada para exportar.', 'warning', 'Lista vazia');
+    return;
+  }
+  const rows = buildEmpresasExportRows(list);
   const ws = XLSX.utils.json_to_sheet(rows);
+  ws['!cols'] = [
+    { wch: 10 }, { wch: 42 }, { wch: 20 }, { wch: 16 }, { wch: 11 },
+    { wch: 24 }, { wch: 16 }, { wch: 22 }, { wch: 15 }, { wch: 18 }
+  ];
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, "Empresas Selecionadas");
+  XLSX.utils.book_append_sheet(wb, ws, 'Empresas');
   const d = new Date().toISOString().split('T')[0];
-  XLSX.writeFile(wb, `Control_Empresas_Selecionadas_${d}.xlsx`);
-  window.showToast(`${rows.length} empresa(s) selecionada(s) exportada(s) para Excel.`, 'success', 'Excel gerado');
+  XLSX.writeFile(wb, `Control_Empresas_${d}.xlsx`);
+  window.showToast(`Excel (.xlsx) gerado com ${rows.length} empresa(s).`, 'success', 'Excel exportado');
+};
+
+window.exportEmpresasCSV = () => {
+  window.closeEmpresasExportMenu();
+  const { list } = getEmpresasParaExportacao();
+  if (!list || list.length === 0) {
+    window.showToast('Nenhuma empresa encontrada para exportar.', 'warning', 'Lista vazia');
+    return;
+  }
+  const rows = buildEmpresasExportRows(list);
+  const headers = Object.keys(rows[0]);
+  const escapeCsvCell = (val) => {
+    const str = String(val ?? '').replace(/\r?\n/g, ' ');
+    return `"${str.replace(/"/g, '""')}"`;
+  };
+  const csvLines = [
+    headers.map(escapeCsvCell).join(';'),
+    ...rows.map(r => headers.map(h => escapeCsvCell(r[h])).join(';'))
+  ];
+  const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date().toISOString().split('T')[0];
+  a.href = url;
+  a.download = `Control_Empresas_${d}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  window.showToast(`Planilha CSV gerada com ${rows.length} empresa(s).`, 'success', 'Planilha exportada');
+};
+
+window.exportEmpresasPDF = () => {
+  window.closeEmpresasExportMenu();
+  const { list, scopeLabel } = getEmpresasParaExportacao();
+  if (!list || list.length === 0) {
+    window.showToast('Nenhuma empresa encontrada para exportar em PDF.', 'warning', 'Lista vazia');
+    return;
+  }
+
+  const rows = buildEmpresasExportRows(list);
+  const nowStr = new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const regimeCounts = {};
+  list.forEach(c => {
+    const rg = c.regime || 'Outros';
+    regimeCounts[rg] = (regimeCounts[rg] || 0) + 1;
+  });
+
+  const regimePillsHtml = Object.entries(regimeCounts).map(([rg, cnt]) => `
+    <div class="stat-pill">
+      <span class="stat-label">${escapeHtml(rg)}</span>
+      <span class="stat-val">${cnt}</span>
+    </div>
+  `).join('');
+
+  const tableRowsHtml = rows.map((r, idx) => {
+    const stText = r['Situação Fechamento'];
+    const stClass = stText === 'Em dia' ? 'badge-ok' : stText.includes('1m') ? 'badge-warn' : 'badge-crit';
+    return `
+      <tr class="${idx % 2 === 1 ? 'zebra' : ''}">
+        <td class="mono center">${escapeHtml(r['Código'])}</td>
+        <td>
+          <div class="emp-name">${escapeHtml(r['Empresa'])}</div>
+          <div class="emp-sub">${escapeHtml(r['CNPJ'])}${r['Grupo'] && r['Grupo'] !== '-' ? ' • ' + escapeHtml(r['Grupo']) : ''}</div>
+        </td>
+        <td class="center">${escapeHtml(r['Classe'])}</td>
+        <td>${escapeHtml(r['Regime Tributário'])}</td>
+        <td>${escapeHtml(r['Responsável'])}</td>
+        <td>${escapeHtml(r['Segmento'])}</td>
+        <td class="mono center">${escapeHtml(r['Últ. Fechamento'])}</td>
+        <td class="center"><span class="badge ${stClass}">${escapeHtml(stText || '—')}</span></td>
+      </tr>
+    `;
+  }).join('');
+
+  const printWin = window.open('', '_blank', 'width=1120,height=820');
+  if (!printWin) {
+    window.showToast('Permita pop-ups no navegador para gerar o PDF.', 'warning', 'Pop-up bloqueado');
+    return;
+  }
+
+  printWin.document.write(`
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Control Contabilidade - Relatório de Empresas</title>
+      <style>
+        @page { size: A4 landscape; margin: 12mm; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Inter, Arial, sans-serif; color: #0F2537; background: #FFFFFF; margin: 0; padding: 18px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .header { background: linear-gradient(135deg, #072A40 0%, #0C4B6E 100%); color: #FFFFFF; padding: 18px 22px; border-radius: 12px; border-left: 5px solid #F4B41A; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
+        .header h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+        .header .sub { font-size: 11px; color: rgba(255,255,255,0.82); margin-top: 4px; }
+        .header .meta { text-align: right; font-size: 11px; color: rgba(255,255,255,0.88); }
+        .header .total-tag { display: inline-block; background: #F4B41A; color: #0F2537; font-weight: 800; padding: 3px 10px; border-radius: 999px; font-size: 11px; margin-bottom: 4px; }
+        .stats-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+        .stat-pill { background: #F4F7FA; border: 1px solid #E6ECF2; border-left: 3px solid #0C4B6E; border-radius: 8px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; font-size: 11px; }
+        .stat-label { color: #64748B; font-weight: 600; }
+        .stat-val { color: #0F2537; font-weight: 800; font-family: Consolas, monospace; font-size: 12px; }
+        table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+        thead tr { background: #0C4B6E; color: #FFFFFF; }
+        th { padding: 8px 8px; text-align: left; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+        td { padding: 7px 8px; border-bottom: 1px solid #E6ECF2; vertical-align: middle; }
+        tr.zebra td { background: #F9FBFD; }
+        .emp-name { font-weight: 700; color: #0F2537; font-size: 11px; }
+        .emp-sub { font-size: 9.5px; color: #64748B; font-family: Consolas, monospace; margin-top: 1px; }
+        .mono { font-family: Consolas, monospace; }
+        .center { text-align: center; }
+        .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
+        .badge-ok { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+        .badge-warn { background: #FFF6DC; color: #92400E; border: 1px solid #F4B41A; }
+        .badge-crit { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
+        .footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #E6ECF2; display: flex; justify-content: space-between; font-size: 9.5px; color: #64748B; }
+        .no-print { text-align: right; margin-bottom: 10px; }
+        .no-print button { background: #0C4B6E; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+        @media print { .no-print { display: none; } body { padding: 0; } }
+      </style>
+    </head>
+    <body>
+      <div class="no-print">
+        <button onclick="window.print()">🖨️ Salvar como PDF / Imprimir</button>
+      </div>
+      <div class="header">
+        <div>
+          <h1>CONTROL CONTABILIDADE — Cadastro de Empresas</h1>
+          <div class="sub">Filtro aplicado: ${escapeHtml(scopeLabel)}</div>
+        </div>
+        <div class="meta">
+          <div class="total-tag">${list.length} empresa(s)</div>
+          <div>Emitido em ${nowStr}</div>
+        </div>
+      </div>
+      <div class="stats-bar">${regimePillsHtml}</div>
+      <table>
+        <thead>
+          <tr>
+            <th class="center" style="width:56px;">Cód.</th>
+            <th>Empresa / CNPJ / Grupo</th>
+            <th class="center" style="width:72px;">Classe</th>
+            <th>Regime Tributário</th>
+            <th>Responsável</th>
+            <th>Segmento</th>
+            <th class="center" style="width:86px;">Fechamento</th>
+            <th class="center" style="width:94px;">Situação</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${tableRowsHtml}
+        </tbody>
+      </table>
+      <div class="footer">
+        <span>Control Contabilidade — Gestão Contábil & Fiscal</span>
+        <span>Total listado: ${list.length} empresa(s)</span>
+      </div>
+      <script>
+        window.onload = function() {
+          setTimeout(function() { window.print(); }, 250);
+        };
+      </script>
+    </body>
+    </html>
+  `);
+  printWin.document.close();
+  window.showToast(`Relatório PDF preparado com ${list.length} empresa(s). Escolha "Salvar como PDF" na janela de impressão.`, 'success', 'PDF gerado');
+};
+
+window.exportSelectedCompaniesExcel = () => {
+  window.exportEmpresasExcel();
 };
 
 window.bulkDeleteSelectedCompanies = async () => {
